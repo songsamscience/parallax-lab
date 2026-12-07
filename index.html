@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="1.2">
+<meta name="version" content="1.2.1">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
@@ -340,9 +340,18 @@ mark{background:color-mix(in oklab,var(--ok) 28%,transparent);color:inherit;padd
 .textlink:is(:hover,:focus-visible) .yt-body{fill:var(--yt-red)}.textlink:is(:hover,:focus-visible) .yt-play{fill:var(--yt-play)}
 
 /* 창 */
-.toast{position:fixed;left:50%;top:calc(var(--top-h) + 10px);transform:translateX(-50%);z-index:60;max-width:min(380px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r-2);background:var(--text-1);color:var(--surface-0);font-size:13px;line-height:1.5;box-shadow:var(--shadow-3)}
+.toasts{position:fixed;left:50%;top:calc(var(--top-h) + 10px);transform:translateX(-50%);z-index:60;width:max-content;max-width:min(380px,calc(100vw - 24px));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;max-width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r-2);background:var(--text-1);color:var(--surface-0);font-size:13px;line-height:1.5;box-shadow:var(--shadow-3)}
 .toast.error{background:var(--danger-soft);color:var(--text-1);border:1px solid var(--danger)}
 .toast-act{flex:none;min-height:32px;padding:0 10px;border:1px solid currentColor;border-radius:var(--r-1);background:transparent;font:700 13px/1 var(--font-ui);cursor:pointer}
+/* 지난 기록 제안 — 넓은 화면: 왼쪽 레일 아래 빈자리에 작은 카드(레일 단추는 위로 비켜 감) · ≤600px: 화면 맨 위 흐름 안 */
+.keep-offer{position:fixed;left:6px;bottom:10px;z-index:26;width:calc(var(--rail-w) - 12px);display:flex;flex-direction:column;gap:6px;padding:8px 5px;border:1px solid var(--line-2);border-top:3px solid var(--brand-pink);border-radius:var(--r-2);background:var(--surface-2);color:var(--text-1);box-shadow:var(--shadow-2);font:600 12px/1.35 var(--font-ui);text-align:center;word-break:keep-all}
+.keep-offer p{margin:0}
+.keep-offer .ko-long{display:none}
+.keep-offer button{min-height:30px;padding:0 3px;border-radius:var(--r-1);font:700 12px/1 var(--font-ui);white-space:nowrap;cursor:pointer}
+.keep-offer #keepYes{border:1px solid var(--text-1);background:var(--text-1);color:var(--surface-0)}
+.keep-offer #keepNo{border:1px solid var(--line-2);background:transparent;color:var(--text-2)}
+.keep-on .rail{padding-bottom:150px}
 .toast-x{flex:none;width:30px;height:30px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}
 dialog{padding:0;border:1px solid var(--line-2);border-radius:var(--r-3);background:var(--surface-1);color:var(--text-1);width:min(560px,calc(100% - 32px));max-height:88dvh;box-shadow:var(--edge-hi),var(--shadow-3)}
 dialog.wide{width:min(740px,calc(100% - 32px))}
@@ -469,14 +478,19 @@ dialog.drawer.sheet{--lift:0px}
   figure.mini{border-radius:0;border-left:0;border-right:0}
   .qtext{padding:0 10px}
   dialog.drawer{width:100%;border-radius:0}
-  .toast{top:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
+  .toasts{top:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
+  .keep-offer{position:static;width:auto;margin:8px 10px 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;text-align:left;box-shadow:none}
+  .keep-offer p{flex:1 1 150px}
+  .keep-offer .ko-long{display:inline}
+  .keep-offer button{padding:0 12px}
+  .keep-on .rail{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
   .starlist{grid-template-columns:1fr 1fr}
 }
-@media (max-width:360px){.word{font-size:12px}.seg button{padding:0 8px}}
+@media (max-width:360px){.word{font-size:12px}.seg button{padding:0 8px}.keep-offer p{flex-basis:100%}.keep-offer #keepYes{margin-left:auto}}
 /* 시연·녹화용(LabDemo) — 손가락 점 · 깨끗한 화면 */
 .demo-cursor{position:fixed;left:-17px;top:-17px;z-index:200;width:34px;height:34px;border-radius:50%;background:hsl(0 0% 100% / .38);border:2.5px solid hsl(220 30% 12% / .78);box-shadow:0 0 0 2px hsl(0 0% 100% / .55),0 4px 14px hsl(220 40% 5% / .45);pointer-events:none;transition:transform .42s cubic-bezier(.3,.1,.2,1),background .12s}
 .demo-cursor.down{background:hsl(330 75% 70% / .55);width:30px;height:30px;left:-15px;top:-15px;transition:background .12s}
-.demo-clean .topbar,.demo-clean .rail,.demo-clean .toast,.demo-clean .skip{display:none!important}
+.demo-clean .topbar,.demo-clean .rail,.demo-clean .toast,.demo-clean .keep-offer,.demo-clean .skip{display:none!important}
 .demo-clean .appbody{grid-template-columns:minmax(0,1fr);height:100dvh;padding-bottom:0}
 .demo-clean .focus-ring{display:none}
 /* 사용자 설정 */
@@ -510,12 +524,13 @@ dialog.drawer.sheet{--lift:0px}
   .pv-fig{max-width:118mm;margin:4px 0 6px;border:1px solid var(--line-2)}
   .pv-fig svg{display:block;width:100%;height:auto}
   .pv-tags{margin:0 0 4px;font-size:8.5pt;color:var(--text-2)}
+  .pv-fignote{margin:-3px 0 4px;font-size:8.5pt;color:var(--text-2)}
   .pv-ans.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
   .pv-ans h4{font:800 9.5pt/1.3 var(--font-ui);margin:0 0 3px}
   .pv-ans>div{border:1px solid var(--line-2);border-radius:4px;padding:6px 8px}
   .pv-ans p{margin:0}
   .pv-empty{color:var(--text-2)}
-  .pv mark{background:none;font-weight:800;text-decoration:underline}
+  .pv mark{background:none;font-weight:800;text-decoration:underline;padding:0;border-radius:0}
   .lines i{display:block;height:24px;border-bottom:1px solid var(--line-2)}
   .ws-rev{font:700 9.5pt/1.3 var(--font-ui);margin:8px 0 0;color:var(--text-2)}
   .pv-key{break-before:page}
@@ -551,6 +566,7 @@ dialog.drawer.sheet{--lift:0px}
 </header>
 <div class="appbody">
   <nav class="rail" id="rail" aria-label="실험 화면"></nav>
+  <div class="keep-offer" id="keepToast" role="region" aria-label="이 기기에 남긴 지난 기록" hidden></div>
   <main id="main" tabindex="-1"></main>
 </div>
 <dialog id="modal" class="sheet" aria-labelledby="modalTitle">
@@ -561,14 +577,14 @@ dialog.drawer.sheet{--lift:0px}
   <header class="dialog-head"><h2 id="drawerTitle">이론</h2><button class="btn small dh-btn" id="dHelp">도움말</button><button class="btn small dh-btn" id="dReport">학습 리포트</button><button class="icon-btn" id="closeDrawer" aria-label="닫기"></button></header>
   <div class="dialog-body" id="drawerBody"></div>
 </dialog>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="toasts"><div class="toast" id="toast" role="status" aria-live="polite" hidden></div></div>
 <div class="sr-only" id="live" aria-live="polite"></div>
 <div id="offscreen" aria-hidden="true"></div>
 <div class="printview" id="printview"></div>
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '1.2', APP_DATE = '2026-12-07';
+const APP_VERSION = '1.2.1', APP_DATE = '2026-12-07';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -1714,6 +1730,8 @@ class OrbitLab extends Scene {
   }
   drawMap() {
     const P = this.P, k = this.kz(), s = this.s, sx = x => this.sx(x), sy = y => this.sy(y), mini = this.mini;
+    // 작은 그림의 지구 자리 이름: 기본 A·B, 이론 카드는 E₁·E₂(o.eNames) — 아래 첨자는 띠의 X₁·X₂처럼 tspan으로
+    const en = this.o.eNames || ['A', 'B'], subL = t => t.replace(/>([A-Z])([₁₂])</, (q, a, d) => `>${a}<tspan dy="3" font-size="10">${'₁₂'.indexOf(d) + 1}</tspan><`);
     let h = `<g clip-path="url(#${P}-cm)">`;
     // 먼 별들이 붙은 띠(경계)
     const by = this.mapTop;
@@ -1730,11 +1748,11 @@ class OrbitLab extends Scene {
       if (!mini) [[3, '4월', -17], [9, '10월', 18]].forEach(([i, t, o]) => { const a = 2 * Math.PI * i / 12; h += label(Sx + Math.cos(a) * (R + o), Sy - Math.sin(a) * (R + o) + 4, t, { fill: T('--on-stage-2'), cls: 't12' }); });
       // A · B 자리
       const nmd = this.o.names;                          // 간이 실험(별 이름 A·B)에서는 관측 위치를 버튼과 같은 (가)·(나)로
-      [[0, mini ? (nmd ? '(가) 1월' : 'A') : 'A · 1월', '--a-glow'], [6, mini ? (nmd ? '(나) 7월' : 'B') : 'B · 7월', '--b-glow']].forEach(([m, t, c]) => { const e = this.earthAt(m), X = sx(e[0]) + (m ? -1 : 1) * (mini ? 14 : 16), Y = sy(e[1]) + (mini ? 18 : 26); h += label(X, Y, t, { anchor: m ? 'end' : 'start', fill: T(c), halo: T('--space-1'), cls: mini ? 't13' : 't15' }); });
+      [[0, mini ? (nmd ? '(가) 1월' : en[0]) : 'A · 1월', '--a-glow'], [6, mini ? (nmd ? '(나) 7월' : en[1]) : 'B · 7월', '--b-glow']].forEach(([m, t, c]) => { const e = this.earthAt(m), X = sx(e[0]) + (m ? -1 : 1) * (mini ? 14 : 16), Y = sy(e[1]) + (mini ? 18 : 26); h += subL(label(X, Y, t, { anchor: m ? 'end' : 'start', fill: T(c), halo: T('--space-1'), cls: mini ? 't13' : 't15' })); });
     } else if (mini && R > 10) {
       // 궤도가 작은 그림(이론 카드 · 화면의 간이 실험)은 월 눈금 없이 관측 자리만 궤도 바깥 옆(같은 높이)에 적는다
       const nmd = this.o.names;
-      [[0, nmd ? '(가) 1월' : 'A', '--a-glow'], [6, nmd ? '(나) 7월' : 'B', '--b-glow']].forEach(([m, t, c]) => { const e = this.earthAt(m); h += label(sx(e[0]) + (m ? -1 : 1) * 10, sy(e[1]) + 4.5, t, { anchor: m ? 'end' : 'start', fill: T(c), halo: T('--space-1'), cls: 't13' }); });
+      [[0, nmd ? '(가) 1월' : en[0], '--a-glow'], [6, nmd ? '(나) 7월' : en[1], '--b-glow']].forEach(([m, t, c]) => { const e = this.earthAt(m); h += subL(label(sx(e[0]) + (m ? -1 : 1) * 10, sy(e[1]) + 4.5, t, { anchor: m ? 'end' : 'start', fill: T(c), halo: T('--space-1'), cls: 't13' })); });
     }
     // 시선
     const Xs = this.starX(), Ys = this.starY(), E = this.E();
@@ -2067,7 +2085,7 @@ class LabMini {
     return '';
   }
   act(a, v) {
-    const L = this.L; this.changed = false;
+    const L = this.L; this.changed = false; this.edge = false;
     switch (this.kind) {
       case 'boardDist':
         if (a === 'eye') { L.setEye(v); return 'controls'; }
@@ -2079,6 +2097,7 @@ class LabMini {
           const k = this.ray.k, lim = k > 0 ? (BOARD.daMax.x - c) / k : k < 0 ? (BOARD.daMin.x - c) / k : Infinity;
           const y = Math.min(+v, lim);
           L.setDa(c + k * y, y); this.ray.x = L.s.da.x; this.ray.y = L.s.da.y;
+          this.edge = +v > lim;                                  // 손잡이를 더 밀었는데 판 끝에서 멈췄다 — 결과 문장에 까닭을 적는다
           L.draw(); return 'soft';
         }
         if (a === 'reset') { this.saved = null; this.ray = null; L.s = { sel: 'da', da: { x: 135, y: 60 }, sight: true, eye: 'L', blink: false, marks: { L: null, R: null }, lines: false, prot: false }; L.dirty = true; return 'controls'; }
@@ -2096,7 +2115,10 @@ class LabMini {
   result() {
     const L = this.L, s = L.s;
     switch (this.kind) {
-      case 'boardDist': { const m = L.model(); return `별 모형까지 ${m.y} mm · 왼쪽 구멍으로 보면 ${scaleReading(L.apparent('L'))}, 오른쪽 구멍으로 보면 ${scaleReading(L.apparent('R'))} · 시차 ${L.reading()}°`; }
+      case 'boardDist': {
+        const m = L.model(), edge = this.edge && this.ray && this.ray.x === s.da.x && this.ray.y === s.da.y;   // 그 뒤 별 모형을 끌면 안내를 거둔다
+        return `별 모형까지 ${m.y} mm · 왼쪽 구멍으로 보면 ${scaleReading(L.apparent('L'))}, 오른쪽 구멍으로 보면 ${scaleReading(L.apparent('R'))} · 시차 ${L.reading()}°${edge ? ' — 판 끝에 닿아 이 방향으로는 더 멀리 옮길 수 없어요. ‘처음으로’를 누르거나 별 모형을 안쪽으로 끌어 보세요.' : ''}`;
+      }
       case 'orbitAB': {
         if (s.play || L.target != null) return `지구와 가이아가 공전하고 있어요 — 지금 ${L.monthName()} 위치예요.`;
         const word = off => Math.abs(off) < .05 ? '가운데' : `가운데에서 ${off < 0 ? '왼쪽' : '오른쪽'}으로 ${Math.abs(off) < .6 ? '조금' : '많이'} 떨어진 곳`;
@@ -2113,6 +2135,8 @@ class LabMini {
     return '';
   }
 }
+/* 인쇄 그림 아래 작은 표기 — 화면 간이 실험 설명(MINI_META)에서 ‘가상의 별’ 문장을 그대로 가져온다 */
+function miniPrintNote(q) { const t = MINI_META[q.mini][1].split(' · ').filter(x => x.includes('가상의 별')).join(' · '); return t ? `<p class="pv-fignote">※ ${t}</p>` : ''; }
 /* 인쇄용 상황 그림(처음 상태 · 흰 바탕) */
 function miniPrintSvg(q) {
   // body가 아니라 <html>에 붙인다 — 인쇄 미디어의 ‘body>* 숨김’ 규칙에 걸리면 크기가 0이 되어 그림이 깨진다
@@ -2143,9 +2167,9 @@ const THEORY = [
   {
     id: 'annual', title: '연주 시차', fig: 'annual',
     def: '지구가 태양 주위를 공전하는 동안 6개월 간격으로(공전 궤도에서 가장 멀리 떨어진 두 지점에서) 같은 별을 관측할 때 생기는 시차의 절반을 연주 시차라고 한다.',
-    pts: ['지구가 A에 있을 때 별 X는 X₁에, 6개월 뒤 B에 있을 때는 X₂에 있는 것처럼 보인다. 이때 시차는 ∠AXB이고, 그 절반이 연주 시차다.', '<b>가까운 별일수록 연주 시차가 크고</b>, 먼 별일수록 작다.', '지구가 공전하기 때문에 연주 시차가 생긴다. 그래서 연주 시차는 지구가 공전한다는 증거가 된다.'],
+    pts: ['지구가 E₁(1월)에 있을 때 별 X는 X₁에, 6개월 뒤 E₂(7월)에 있을 때는 X₂에 있는 것처럼 보인다. 이때 시차는 ∠E₁XE₂이고, 그 절반이 연주 시차다.', '<b>가까운 별일수록 연주 시차가 크고</b>, 먼 별일수록 작다.', '지구가 공전하기 때문에 연주 시차가 생긴다. 그래서 연주 시차는 지구가 공전한다는 증거가 된다.'],
     more: '연주 시차는 태양–지구 거리(1 AU)를 한 변으로 하는 가늘고 긴 삼각형에서 별이 있는 꼭짓점의 각과 같다. 그림은 이 각이 보이도록 별을 아주 가깝게 옮겨 그린 확대 모형이다.',
-    link: '실험대 ‘연주 시차’ — A(1월)와 B(7월)에서 관측해 두 호를 확인해 보세요.',
+    link: '실험대 ‘연주 시차’ — 지구 자리 A(1월)와 B(7월)에서 관측해 두 호를 확인해 보세요.',
   },
   {
     id: 'units', title: '초(″)와 파섹(pc)', fig: 'units', unit: true,
@@ -2173,7 +2197,7 @@ function theoryFigure(id, host) {
   let L;
   if (id === 'sight') L = new EverydayLab(host, { ...o, state: { scene: 'class' } });
   else if (id === 'dist') L = new BoardLab(host, { ...o, arc: true, bothSight: true, state: { sel: 'na', sight: true } });
-  else if (id === 'annual') L = new OrbitLab(host, { ...o, state: { m: 0, dX: 2.4, showY: false, obs: { A: true, B: true } } });
+  else if (id === 'annual') L = new OrbitLab(host, { ...o, eNames: ['E₁', 'E₂'], state: { m: 0, dX: 2.4, showY: false, obs: { A: true, B: true } } });   // 지구 자리를 E₁·E₂로 — 탐구 질문 3의 별 A·B와 헷갈리지 않게
   else if (id === 'units') L = new AngleLab(host, { ...o, state: { zoom: 1, star: 'prox' } });
   else if (id === 'limit') L = new SkyLab(host, { ...o, alwaysBracket: true, state: { mode: 'bright', star: 'polaris', photo: 'overlay' } });
   if (!L) return null;
@@ -2230,19 +2254,51 @@ const store = {
   get(n, d) { try { const v = sessionStorage.getItem(KEY(n)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(n, v) {
     try { sessionStorage.setItem(KEY(n), JSON.stringify(v)); } catch (e) { }
-    // 지난 기록을 불러올지 묻는 동안(keepPending)에는 사본을 덮어쓰지 않는다 — 새 학습 기록을 남기기 시작하면 이번 세션이 새 사본이 된다
-    if (student.keepPending && LEARN_KEYS.includes(n)) { student.keepPending = false; try { sessionStorage.setItem(KEY('student'), JSON.stringify(student)); } catch (e) { } }
+    // 지난 기록을 불러올지 아직 고르지 않았으면(keepPending) 첫 학습 기록 때 지난 사본을 이전 사본 키(p-학번-prev)로 옮겨 두고(stashKept)
+    // 그때부터 이번 세션을 사본(p-학번)으로 저장한다 — 지난 기록과 오늘 기록 어느 쪽도 잃지 않는다
+    if (student.keepPending && !student.keepStash && LEARN_KEYS.includes(n)) stashKept();
     mirror();
   },
   del(n) { try { sessionStorage.removeItem(KEY(n)); } catch (e) { } },
 };
 let student = store.get('student', { sid: '', name: '', asked: false, keep: false });
 function mirror() {
-  if (!student.keep || !student.sid || student.keepPending) return;
+  if (!student.keep || !student.sid || (student.keepPending && !student.keepStash)) return;
   clearTimeout(mirror.t);
   mirror.t = setTimeout(() => { try { const b = {}; LEARN_KEYS.forEach(k => { b[k] = store.get(k, null); }); localStorage.setItem(KEY('p-' + student.sid), JSON.stringify(b)); } catch (e) { } }, 300);
 }
 const emptyRecords = () => ({ board: [], orbit: [], sky: {} });
+/* 이 기기 사본: p-학번(지금 사본) · p-학번-prev(고르기 전에 옮겨 둔 지난 사본) */
+const copyKey = (sid, prev) => KEY('p-' + sid + (prev ? '-prev' : ''));
+function readCopy(sid, prev) { try { return JSON.parse(localStorage.getItem(copyKey(sid, prev)) || 'null'); } catch (e) { return null; } }
+function hasLearn(b) {
+  if (!b) return false;
+  const r = Object.assign(emptyRecords(), b.records || {});
+  return !!(r.board.length || r.orbit.length || Object.keys(r.sky).length) || ['answers', 'revisions', 'locks', 'hints'].some(k => Object.values(b[k] || {}).some(v => v && String(v).trim()));
+}
+/* 두 기록 합치기(b가 나중) — 답안은 쓴 칸만 b 우선, 기록표는 이어 붙임(측정 판 최근 14줄, 공전은 같은 거리면 b) */
+function mergeLearn(a, b) {
+  if (!a) return b; if (!b) return a;
+  const ra = Object.assign(emptyRecords(), a.records || {}), rb = Object.assign(emptyRecords(), b.records || {});
+  const pick = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v && String(v).trim()));
+  const m = { records: { board: [...ra.board, ...rb.board].slice(-14), orbit: [...ra.orbit.filter(x => !rb.orbit.some(y => Math.abs(x.d - y.d) <= .05)), ...rb.orbit].sort((p, q) => p.d - q.d), sky: { ...ra.sky, ...rb.sky } } };
+  ['answers', 'revisions', 'locks', 'hints', 'seen'].forEach(k => { m[k] = { ...pick(a[k]), ...pick(b[k]) }; });
+  return m;
+}
+const sessionLearn = () => ({ records, answers, revisions, locks, hints, seen });
+/* 이 학번의 ‘지난 기록’ — p-학번이 이번 세션의 사본이면(이어하기 켬·이미 옮겨 둠) 이전 사본만, 아니면 이전 사본 + 사본 */
+function oldCopy(sid) {
+  const mine = student.keep && student.sid === sid && (!student.keepPending || student.keepStash);
+  return mine ? readCopy(sid, true) : mergeLearn(readCopy(sid, true), readCopy(sid));
+}
+function stashKept() {
+  if (student.keepStash || !student.sid) return;
+  try {
+    const old = oldCopy(student.sid);
+    if (hasLearn(old)) localStorage.setItem(copyKey(student.sid, true), JSON.stringify(old));
+    student.keepStash = true; sessionStorage.setItem(KEY('student'), JSON.stringify(student));
+  } catch (e) { }
+}
 const S = store.get('ui', { screen: 'every' });
 let records = Object.assign(emptyRecords(), store.get('records', {}));
 let answers = store.get('answers', {}), revisions = store.get('revisions', {}), locks = store.get('locks', {}), hints = store.get('hints', {}), seen = store.get('seen', {});
@@ -2264,6 +2320,18 @@ function toast(msg, o = {}) {
   const x = el.querySelector('.toast-x'); if (x) x.onclick = () => { el.hidden = true; };
   clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, o.error ? 7000 : (o.action ? 5000 : 2800));
 }
+
+/* 지난 기록 제안 — 넓은 화면은 왼쪽 아래(레일 빈자리)에 작게, 휴대폰 폭(≤600px)은 화면 맨 위 흐름 안에 — 조작 단추를 가리지 않는다.
+   고르기 전에도 첫 학습 기록부터 이번 세션은 저장되고 지난 사본은 p-학번-prev에 남으므로, ‘나중에’로 닫아도 잃는 기록이 없다 */
+function offerKept(sid) {
+  const el = $('#keepToast');
+  el.innerHTML = `<p><span class="ko-long">이 기기에 남긴 </span><b>지난 기록</b>이 있어요</p><button id="keepYes" title="이 기기에 남긴 지난 기록을 이번 기록과 합쳐 불러와요">이어하기</button><button id="keepNo" title="닫아도 이번 기록은 이 기기에 저장되고, 지난 기록도 그대로 남아요">나중에</button>`;
+  el.hidden = false; document.documentElement.classList.add('keep-on');
+  $('#keepYes').onclick = () => { hideOffer(); restoreKept(sid); };
+  $('#keepNo').onclick = () => { hideOffer(); toast('오늘 기록은 이 기기에 저장되고, 지난 기록도 그대로 남아 있어요. 다시 열면 또 물어볼게요.'); };
+  announce('이 기기에 남긴 지난 기록이 있어요. 이어하기 또는 나중에를 고를 수 있어요.');
+}
+function hideOffer() { const el = $('#keepToast'); if (el) el.hidden = true; document.documentElement.classList.remove('keep-on'); }
 
 /* ── 테마 · 전체화면 ── */
 function applyTheme(t) {
@@ -2736,7 +2804,7 @@ function confirmWipe(swap) {
       $('#wipeYes').onclick = () => {
         LEARN_KEYS.forEach(k => store.del(k)); store.del('student');
         records = emptyRecords(); answers = {}; revisions = {}; locks = {}; hints = {}; seen = {};
-        student = { sid: '', name: '', asked: false, keep: false };
+        student = { sid: '', name: '', asked: false, keep: false }; hideOffer();
         Object.keys(minis).forEach(k => delete minis[k]); Object.keys(keep).forEach(k => delete keep[k]); cur = { lab: null, id: null };
         closeModal(); go(swap ? 'every' : S.screen);
         toast(swap ? '다음 학생이 시작할 수 있어요' : '모든 학습 기록을 지웠어요');
@@ -2759,13 +2827,14 @@ function askStudent(purpose, cb) {
       const done = withName => {
         const sid = $('#sidIn').value.trim(), name = $('#nameIn').value.trim(), kp = $('#keepIn').checked;
         if (withName && need && (!sid || !name)) { $('#sidMsg').textContent = '리포트에는 학번과 이름이 모두 필요해요.'; return; }
-        // 사본은 미러링이 덮어쓰기 전에 먼저 읽어 둔다
-        const kept = kp && withName && sid ? (() => { try { const b = JSON.parse(localStorage.getItem(KEY('p-' + sid)) || 'null'); return b && LEARN_KEYS.some(k => b[k] != null) ? b : null; } catch (e) { return null; } })() : null;
-        const offer = kept && !QUESTIONS.some(q => answers[q.id]);
+        // 지난 사본은 미러링이 덮어쓰기 전에 먼저 읽어 둔다(이전 사본 키까지 합쳐서)
+        const keepOn = kp && withName && !!sid, old = keepOn ? oldCopy(sid) : null, offer = hasLearn(old);
+        const stashed = offer && student.keepPending && student.keepStash && student.sid === sid;   // 이름만 고치기 — 이미 옮겨 둔 상태 유지
         clearTimeout(mirror.t);
-        student = { sid: withName ? sid : '', name: withName ? name : '', asked: true, keep: kp && withName && !!sid, keepPending: !!offer };
+        student = { sid: withName ? sid : '', name: withName ? name : '', asked: true, keep: keepOn, keepPending: offer, keepStash: stashed };
+        if (offer && hasLearn(sessionLearn())) stashKept();             // 이번 세션에 이미 기록이 있으면 바로 옮겨 두고 저장 시작
         store.set('student', student); closeModal();
-        if (offer) toast('이 기기에 남긴 지난 기록이 있어요.', { action: '지난 기록 이어하기', onAction: () => restoreKept(sid, kept) });
+        if (offer) offerKept(sid); else hideOffer();
         cb();
       };
       $('#sidOk').onclick = () => done(true);
@@ -2775,11 +2844,14 @@ function askStudent(purpose, cb) {
     },
   });
 }
-function restoreKept(sid, kept) {
+function restoreKept(sid) {
   try {
-    const b = kept || JSON.parse(localStorage.getItem(KEY('p-' + sid)) || '{}');
-    LEARN_KEYS.forEach(k => { if (b[k] != null) sessionStorage.setItem(KEY(k), JSON.stringify(b[k])); });
-    if (student.keepPending) { student.keepPending = false; store.set('student', student); }
+    // 지난 기록(이전 사본 + 사본) 위에 이번 세션 기록을 더한다 — 사본을 먼저 쓰고 나서 이전 사본을 지운다
+    const m = mergeLearn(oldCopy(sid), sessionLearn());
+    LEARN_KEYS.forEach(k => sessionStorage.setItem(KEY(k), JSON.stringify(m[k] == null ? (k === 'records' ? emptyRecords() : {}) : m[k])));
+    student.keepPending = false; student.keepStash = false;
+    if (student.keep && student.sid === sid) { localStorage.setItem(copyKey(sid), JSON.stringify(m)); localStorage.removeItem(copyKey(sid, true)); }
+    store.set('student', student);
     records = Object.assign(emptyRecords(), store.get('records', {}));
     answers = store.get('answers', {}); revisions = store.get('revisions', {}); locks = store.get('locks', {}); hints = store.get('hints', {}); seen = store.get('seen', {});
     go(S.screen); toast('지난 기록을 불러왔어요.');
@@ -2921,7 +2993,7 @@ function reportHtml(o) {
     QUESTIONS.forEach((q, i) => {
       const a = (answers[q.id] || '').trim(), r = (revisions[q.id] || '').trim();
       const tags = [locks[q.id] ? '모범 답안 열람함' : a ? '열람 전 스스로 작성' : '아직 쓰지 않음', hints[q.id] ? '힌트 봄' : '', r ? '모범 답안 보고 다시 씀' : ''].filter(Boolean).join(' · ');
-      h += `<article class="pv-q">${i ? '' : '<h2>탐구 질문</h2>'}<h3>${i + 1}. ${q.title}</h3><p class="pv-qq">${q.q}</p><div class="pv-fig">${miniPrintSvg(q)}</div><p class="pv-tags">${tags}</p>
+      h += `<article class="pv-q">${i ? '' : '<h2>탐구 질문</h2>'}<h3>${i + 1}. ${q.title}</h3><p class="pv-qq">${q.q}</p><div class="pv-fig">${miniPrintSvg(q)}</div>${miniPrintNote(q)}<p class="pv-tags">${tags}</p>
         <div class="pv-ans ${r || o.model ? 'cols' : ''}"><div><h4>${r ? '처음 쓴 답안' : '내가 쓴 답안'}</h4><p>${a ? esc(a).replace(/\n/g, '<br>') : '<span class="pv-empty">쓰지 않음</span>'}</p></div>
         ${o.model ? `<div><h4>모범 답안</h4><p>${q.model}</p></div>` : ''}${r ? `<div><h4>모범 답안을 보고 다시 쓴 답안</h4><p>${esc(r).replace(/\n/g, '<br>')}</p></div>` : ''}</div></article>`;
     });
@@ -2934,7 +3006,7 @@ function worksheetHtml(teacher) {
   h += `<section class="pv-sec"><h2>1. 시차 측정 판 — 별 모형까지의 거리와 시차</h2><table class="pv-t ws"><thead><tr><th>별 모형</th><th>구멍 선에서 거리</th><th>왼쪽 구멍으로 본 위치</th><th>오른쪽 구멍으로 본 위치</th><th>시차</th></tr></thead><tbody><tr><td>(가)</td><td>128 mm</td><td></td><td></td><td></td></tr><tr><td>(나)</td><td>62 mm</td><td></td><td></td><td></td></tr></tbody></table></section>`;
   h += `<section class="pv-sec"><h2>2. 6개월 간격 사진 — 연주 시차와 거리</h2><table class="pv-t ws"><thead><tr><th>별</th><th>1월→7월 옮겨 간 각</th><th>연주 시차</th><th>더 먼 별은?</th></tr></thead><tbody><tr><td>별 A</td><td></td><td></td><td rowspan="2"></td></tr><tr><td>별 B</td><td></td><td></td></tr></tbody></table></section>`;
   h += `<section class="pv-sec"><h2>3. 탐구 질문</h2>`;
-  QUESTIONS.forEach((q, i) => { h += `<article class="pv-q"><h3>${i + 1}. ${q.title}</h3><p class="pv-qq">${q.q}</p><div class="pv-fig">${miniPrintSvg(q)}</div><div class="lines">${'<i></i>'.repeat(5)}</div><h4 class="ws-rev">모범 답안을 보고 다시 쓴 답안</h4><div class="lines">${'<i></i>'.repeat(3)}</div></article>`; });
+  QUESTIONS.forEach((q, i) => { h += `<article class="pv-q"><h3>${i + 1}. ${q.title}</h3><p class="pv-qq">${q.q}</p><div class="pv-fig">${miniPrintSvg(q)}</div>${miniPrintNote(q)}<div class="lines">${'<i></i>'.repeat(5)}</div><h4 class="ws-rev">모범 답안을 보고 다시 쓴 답안</h4><div class="lines">${'<i></i>'.repeat(3)}</div></article>`; });
   h += `</section>`;
   if (teacher) h += `<section class="pv-sec pv-key"><h2>정답지 (교사용)</h2><h3>기록표 정답</h3><p>1. ${boardKey('ga')} / ${boardKey('na')} → 구멍에 가까운 (나)의 시차가 더 크다.</p><p>2. 별 A 0.24″ · 연주 시차 0.12″ / 별 B 0.60″ · 연주 시차 0.30″ → 연주 시차가 작은 별 A가 더 멀다.</p><h3>탐구 질문 모범 답안</h3>${QUESTIONS.map((q, i) => `<p><b>${i + 1}. ${q.title}</b> ${q.model}</p>`).join('')}</section>`;
   return h + pvFoot() + '</div>';
@@ -3264,7 +3336,7 @@ function init() {
   applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   syncFull(); bind(); applyHash(true);
   // 지난 기록을 불러올지 고르기 전에 새로고침했으면 한 번 더 묻는다(그동안 사본은 그대로 둔다)
-  if (student.keepPending && student.sid) { try { const b = JSON.parse(localStorage.getItem(KEY('p-' + student.sid)) || 'null'); if (b) toast('이 기기에 남긴 지난 기록이 있어요.', { action: '지난 기록 이어하기', onAction: () => restoreKept(student.sid, b) }); } catch (e) { } }
+  if (student.keepPending && student.sid && hasLearn(oldCopy(student.sid))) offerKept(student.sid);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cur.lab) { fitSave(); cur.lab.draw(); } });
   requestAnimationFrame(loop);
 }
