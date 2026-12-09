@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.0">
+<meta name="version" content="2.1">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
@@ -156,6 +156,8 @@ svg.ic .fill{fill:currentColor;stroke:none}
 .rail button[aria-current="page"]::after{content:'';position:absolute;left:-8px;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--text-1)}
 .rail .rn{position:absolute;top:6px;left:8px;font:700 12px/1 var(--font-ui);color:var(--text-2);font-variant-numeric:tabular-nums}
 @media (hover:hover) and (pointer:fine){.rail button:hover{color:var(--text-1)}}
+/* (v2.1) 화면이 6칸이 되어, 높이가 낮은 화면(예: 1024×600)에서도 레일 6칸과 ‘지난 기록’ 카드(.keep-on)가 스크롤 없이 함께 들어가게 칸 높이만 줄인다 */
+@media (min-width:601px) and (max-height:660px){.rail button{min-height:60px;gap:4px;padding:6px 2px}}
 main{position:relative;overflow:auto;padding:10px 16px 14px;min-width:0;outline:none}
 .lab{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;height:100%;min-height:0}
 .lab-head{display:flex;align-items:center;gap:6px 14px;min-height:36px;flex-wrap:wrap}
@@ -363,6 +365,65 @@ mark{background:color-mix(in oklab,var(--ok) 28%,transparent);color:inherit;padd
 .textlink:is(:hover,:focus-visible){color:var(--text-1)}
 .textlink:is(:hover,:focus-visible) .yt-body{fill:var(--yt-red)}.textlink:is(:hover,:focus-visible) .yt-play{fill:var(--yt-play)}
 
+/* ⑤ 확인 문제(v2.1) — 실험실 2 「객관식 문제」 규칙을 이 실험실의 토큰·굵기(400/500/600/800)로. 머리는 탐구 질문 머리(.lab-head)와 같은 크기·여백, 본문은 가운데 820 px까지 */
+.mcq{height:calc(100% + 24px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;margin:-10px -16px -14px;padding:10px 16px 28px}
+.mcq-in{max-width:820px;margin:0 auto}
+.mcq-head{align-items:flex-end;margin-bottom:10px}
+.mcq-head .mh{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.qz-score{flex:none;margin-left:auto;display:flex;align-items:baseline;gap:6px;font:600 13px/1 var(--font-ui);color:var(--text-2)}
+.qz-score b{font:800 28px/1 var(--font-ui);color:var(--text-1)}
+.qdots{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.qdot{position:relative;width:32px;height:32px;border:1px solid var(--line-2);border-radius:var(--r-full);background:transparent;color:var(--text-2);font:800 12px/1 var(--font-ui);font-variant-numeric:tabular-nums;cursor:pointer}
+.qdot::before{content:'';position:absolute;inset:-6px -2px}
+.qdot.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--text-1)}
+.qdot.bad{background:var(--danger-soft);border-color:var(--danger);color:var(--text-1);border-style:dashed}
+.qdot.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--text-1)}
+@media (hover:hover) and (pointer:fine){.qdot:hover{color:var(--text-1);border-color:var(--text-2)}}
+.qz-card{padding:20px 22px;border:1px solid var(--line-1);border-radius:var(--r-3);background:var(--surface-1)}
+.qz-k{margin:0 0 8px;font:600 13px/1.3 var(--font-ui);color:var(--text-2);display:flex;align-items:center;gap:8px}
+.qtag{padding:3px 8px;border-radius:var(--r-1);background:var(--surface-2);color:var(--text-1);font:800 12px/1.3 var(--font-ui)}
+.qz-q{font:600 18px/1.55 var(--font-ui);margin:0 0 12px}
+.qz-fig{margin:4px 0 14px;max-width:520px}
+.qtable{border-collapse:collapse;font-size:15px;min-width:280px}
+.qtable th,.qtable td{padding:6px 14px;border:1px solid var(--line-2);text-align:center}
+.qtable thead th{background:var(--surface-2);font:600 13px/1.3 var(--font-ui);color:var(--text-2)}
+.qtable tbody th{font-weight:800}
+.qtable td{font-weight:600;font-variant-numeric:tabular-nums}
+.qfig{display:block;width:100%;max-width:420px;height:auto}
+.qfig .f-bg{fill:var(--space-1)}
+.qfig .f-orbit{fill:none;stroke:var(--orbit);stroke-width:1.2;stroke-dasharray:4 4}
+.qfig .f-l1{stroke:var(--a-glow);stroke-width:1.6}.qfig .f-l2{stroke:var(--b-glow);stroke-width:1.6}
+.qfig .f-wedge{fill:var(--px-glow);fill-opacity:.18}.qfig .f-arc{fill:none;stroke:var(--px-glow);stroke-width:2}
+.qfig .f-sun{fill:var(--sun-2)}.qfig .f-e1{fill:var(--a-glow)}.qfig .f-e2{fill:var(--b-glow)}.qfig .f-star{fill:var(--star-1)}
+.qfig text{font:600 13px/1 var(--font-ui);fill:var(--on-stage-1);text-anchor:middle}
+.qfig .f-val{fill:var(--px-glow);font-weight:800}
+.qfig .f-note{fill:var(--on-stage-2);font-size:12px;text-anchor:end}
+ol.opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.opt{position:relative;width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line-2);border-radius:var(--r-2);background:var(--surface-0);color:var(--text-1);font:500 15px/1.5 var(--font-ui);text-align:left;cursor:pointer;transition:background var(--dur-fast),border-color var(--dur-fast)}
+.opt .on{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--line-2);border-radius:50%;font:800 13px/1 var(--font-ui);color:var(--text-2);font-variant-numeric:tabular-nums}
+.opt.right .on{border-color:var(--ok);color:var(--ok)}.opt.wrong .on{border-color:var(--danger);color:var(--danger)}
+.opt .ot{flex:1}
+.opt .om{flex:none;display:inline-flex;align-items:center;gap:4px;font:800 13px/1 var(--font-ui)}
+.opt .om svg.ic{width:16px;height:16px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);border-width:2px;padding:7px 11px}
+.opt.right .om{color:var(--ok)}
+.opt.wrong{border-color:var(--danger);background:var(--danger-soft);border-style:dashed}
+.opt.wrong .om{color:var(--danger)}
+.opt.dim{opacity:.6}
+.opt[aria-disabled="true"]{cursor:default}
+@media (hover:hover) and (pointer:fine){.opt:not([aria-disabled="true"]):hover{border-color:var(--accent);background:var(--surface-2)}}
+.qz-fb{margin-top:12px;padding:12px 14px;border-radius:var(--r-2);border-left:4px solid var(--ok);background:var(--ok-soft)}
+.qz-fb.bad{border-left-color:var(--danger);background:var(--danger-soft)}
+.qz-fb p{margin:0;font-size:15px;line-height:1.65}
+.qz-fb .fb-h{font-weight:800;margin-bottom:2px}
+.qz-acts{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap;scroll-margin-bottom:12px}
+.qz-acts .grow{flex:1}
+.qz-wait{font-size:13px;color:var(--text-2)}
+.qz-card.result .res-big{font:800 clamp(22px,2.4vw,28px)/1.3 var(--font-ui);margin:0 0 6px}
+.res-line{margin:0 0 14px;color:var(--text-2)}
+.wrong-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.qz-foot{margin:14px 0 0}
+
 /* 창 */
 .toasts{position:fixed;left:50%;top:calc(var(--top-h) + 10px);transform:translateX(-50%);z-index:60;width:max-content;max-width:min(380px,calc(100vw - 24px));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .toast{pointer-events:auto;max-width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r-2);background:var(--text-1);color:var(--surface-0);font-size:13px;line-height:1.5;box-shadow:var(--shadow-3)}
@@ -455,6 +516,7 @@ dialog.drawer.sheet{--lift:0px}
   .qbody{grid-template-columns:minmax(0,1fr)}
   figure.mini{position:static}
   .quiz-list{overflow:visible}
+  .mcq{height:auto;overflow:visible;margin:0;padding:0 0 12px}
   .head-seg{margin-left:0}
   .stage>.scene{touch-action:pan-y}
   .stage>.scene [data-drag]{touch-action:none}
@@ -503,6 +565,11 @@ dialog.drawer.sheet{--lift:0px}
   .o3d-note{left:14px;top:50px;bottom:auto}          /* 좁은 화면: 아래 가운데 안내 문구와 겹치지 않게 시점 단추 아래로 */
   .panel-foot{bottom:calc(62px + env(safe-area-inset-bottom))}
   .quiz-list{padding:0 8px 8px}
+  .mcq-in{padding:0 8px}
+  .mcq .lab-head,.mcq .qdots{padding:0 4px}
+  .qz-card{padding:16px 14px}
+  .qz-acts{scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom))}   /* 아래 내비에 가리지 않게 */
+  .qfig text{font-size:16px}.qfig .f-note{font-size:14px}                     /* 그림이 줄어도(390 px에서 약 0.82배) 글자는 13 px·12 px 가까이 */
   .qcard summary{padding:10px;flex-wrap:wrap}
   .badges{flex-basis:100%;justify-content:flex-start;order:3}
   .two-cols{grid-template-columns:1fr}
@@ -5769,7 +5836,7 @@ void main() {
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '2.0', APP_DATE = '2026-12-08';
+const APP_VERSION = '2.1', APP_DATE = '2026-12-09';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}, "P5": {"w": 960, "h": 638}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -7466,7 +7533,7 @@ class SkyLab extends Scene {
   }
 }
 
-/* ═════════════════ 탐구 질문(3문항) · 간이 실험 · 이론 카드 ═════════════════
+/* ═════════════════ 탐구 질문(3문항) · 간이 실험 · 이론 카드 · 확인 문제(객관식 10, v2.1 — 파일 끝) ═════════════════
    간이 실험은 실험대와 같은 클래스(BoardLab · OrbitLab · SkyLab)를 mini로 새로 만들어 쓴다 — 계산은 하나(PX), 상태는 따로.
    문항 id(q1~q3)는 답안·잠금·힌트 저장 키이므로 바꾸지 않는다. */
 const QUESTIONS = [
@@ -7696,6 +7763,38 @@ function theoryFigure(id, host) {
 }
 const THEORY_SPACE = { annual: true, units: true, limit: true };
 
+/* ── 확인 문제(객관식 10) — 문항 id(m1~m10)는 답 저장 키이므로 바꾸지 않는다 ── */
+const MCQ = [
+  { id: 'm1', tag: '시차의 뜻', q: '서로 다른 두 지점에서 같은 물체를 볼 때 생기는 방향의 차이를 무엇이라고 하는가?', opts: ['광년', '시차', '공전', '자전', '파섹'], a: 1, ex: '보는 위치가 달라지면 같은 물체도 다른 방향에 보여요. 이 방향의 차이가 시차이고, 시차의 크기는 두 관측 지점과 물체가 이루는 각도로 나타내요.' },
+  { id: 'm2', tag: '일상 속 시차', q: '엄지손가락을 눈앞에 세우고 한쪽 눈씩 번갈아 감으면 엄지가 먼 배경 위에서 옮겨 보인다. 팔을 굽혀 엄지를 눈에 더 가까이 하면 어떻게 보이는가?', opts: ['더 많이 옮겨 보인다.', '더 조금 옮겨 보인다.', '옮겨 보이는 정도가 변하지 않는다.', '전혀 옮겨 보이지 않는다.', '좌우가 아니라 위아래로 옮겨 보인다.'], a: 0, ex: '두 눈은 약 6 cm 떨어진 두 관측 지점이에요. 물체가 관측 지점에 가까울수록 시차가 커서 더 많이 옮겨 보여요.' },
+  { id: 'm3', tag: '거리와 시차', q: '시차 측정 판에서 별 모형 (가)는 구멍에서 128 mm, 별 모형 (나)는 62 mm 떨어져 있다. 두 별 모형을 두 구멍으로 번갈아 보았을 때, 옳은 설명은?', opts: ['(가)의 시차가 (나)의 시차보다 크다.', '(가)와 (나)의 시차는 같다.', '(나)의 시차가 (가)의 시차보다 크다.', '구멍에서 멀리 있는 별 모형일수록 시차가 크다.', '별 모형까지의 거리와 시차는 관계가 없다.'], a: 2, ex: '시차는 관측 지점과 물체 사이의 거리가 가까울수록 크고, 멀수록 작아요. 구멍에 더 가까운 (나)의 시차가 (가)보다 커요.' },
+  { id: 'm4', tag: '6개월 간격', q: '별의 시차를 잴 때 6개월 간격으로 관측하는 까닭으로 가장 알맞은 것은?', opts: ['6개월이 지나야 별이 스스로 자리를 옮기기 때문에', '6개월마다 별의 밝기가 달라지기 때문에', '6개월 뒤에는 지구가 처음 자리로 돌아오기 때문에', '두 관측 지점 사이의 거리가 가장 멀어져 시차가 크게 나타나기 때문에', '6개월 뒤에 지구와 별 사이의 거리가 가장 가까워지기 때문에'], a: 3, ex: '6개월 뒤 지구는 공전 궤도의 반대편에 있어요. 두 관측 지점 사이의 거리가 멀수록 시차가 크게 나타나므로, 공전 궤도에서 가장 멀리 떨어진 두 지점에서 관측해요.' },
+  { id: 'm5', tag: '연주 시차 구하기', q: '그림은 지구가 E₁에 있을 때와 6개월 뒤 E₂에 있을 때 별 X를 관측한 모습이다. 시차(∠E₁XE₂)가 0.4″일 때 별 X의 연주 시차는?', fig: () => figAnnual(), opts: ['0.1″', '0.2″', '0.4″', '0.8″', '1.6″'], a: 1, ex: '6개월 간격으로 관측할 때 생기는 시차의 절반이 연주 시차예요. 0.4″의 절반은 0.2″예요.' },
+  { id: 'm6', tag: '연주 시차와 지구의 공전', q: '연주 시차에 대한 설명으로 옳은 것은?', opts: ['별이 실제로 움직여서 생긴다.', '지구가 자전하기 때문에 생긴다.', '지구에서 멀리 있는 별일수록 크다.', '6개월 간격으로 관측할 때 생기는 시차의 2배이다.', '지구가 공전한다는 증거가 된다.'], a: 4, ex: '연주 시차는 지구가 태양 주위를 공전하면서 별을 바라보는 위치가 달라져서 생겨요. 그래서 지구가 공전한다는 증거가 돼요. 별이 실제로 움직이는 것이 아니고, 가까운 별일수록 크며, 6개월 간격으로 잰 시차의 절반이에요.' },
+  { id: 'm7', tag: '연주 시차와 거리', q: '표는 별 다섯 개의 연주 시차이다. 지구에서 가장 가까운 별과 가장 먼 별을 순서대로 고른 것은?', fig: () => figTable([['베가', '0.130'], ['스피카', '0.013'], ['시리우스', '0.379'], ['알데바란', '0.049'], ['알타이르', '0.195']], ['별', '연주 시차(″)']), opts: ['시리우스, 스피카', '스피카, 시리우스', '시리우스, 알데바란', '알타이르, 스피카', '베가, 알데바란'], a: 0, ex: '연주 시차가 클수록 가까운 별이에요. 연주 시차가 가장 큰 시리우스(0.379″)가 가장 가깝고, 가장 작은 스피카(0.013″)가 가장 멀어요.' },
+  { id: 'm8', tag: '두 사진 겹쳐 보기', q: '6개월 간격으로 찍은 두 사진을 겹쳐 보았더니, 먼 별들은 그대로이고 별 A는 0.24″, 별 B는 0.60″ 옮겨 가 있었다. 이에 대한 설명으로 옳은 것은?', opts: ['별 A의 연주 시차는 0.24″이다.', '별 B의 연주 시차는 1.20″이다.', '별 A가 별 B보다 지구에서 가깝다.', '별 B가 별 A보다 지구에서 가깝다.', '두 별의 위치가 달라진 것은 두 별이 실제로 움직였기 때문이다.'], a: 3, ex: '옮겨 간 각의 절반이 연주 시차예요. 별 A는 0.12″, 별 B는 0.30″이고, 연주 시차가 큰 별 B가 지구에서 더 가까워요. 별이 실제로 움직인 것이 아니라 지구의 위치가 달라져 보이는 방향이 달라진 거예요.' },
+  { id: 'm9', tag: '거리의 단위', q: '연주 시차가 1″인 별까지의 거리는?', opts: ['1 AU', '1광년', '1 pc', '10 pc', '100 pc'], a: 2, ex: '연주 시차가 1″인 별까지의 거리를 1 pc(파섹)이라고 해요. 1 pc은 약 3.26광년이에요.' },
+  { id: 'm10', tag: '연주 시차의 한계', q: '지구에서 관측할 때 약 100 pc보다 멀리 있는 별은 연주 시차로 거리를 알기 어렵다. 그 까닭으로 가장 알맞은 것은?', opts: ['멀리 있는 별은 지구와 함께 태양 주위를 공전하기 때문에', '멀리 있는 별일수록 연주 시차가 커지기 때문에', '멀리 있는 별은 6개월마다 밝기가 달라지기 때문에', '멀리 있는 별의 빛은 지구까지 오지 않기 때문에', '연주 시차가 너무 작아 정확하게 재기 어렵기 때문에'], a: 4, ex: '별이 멀수록 연주 시차가 작아져요. 약 130 pc 떨어진 북극성은 6개월 사이에 약 0.015″밖에 옮겨 가지 않아 재기 어려워요.' },
+];
+
+/* 확인 문제 7번 표 (실험실 2의 것, 머리 줄만 인자로) */
+function figTable(rows, head) {
+  return `<table class="qtable"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td class="num">${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/* 확인 문제 5번 그림: 6개월 간격 두 관측 지점 E₁·E₂와 별 X의 시차 */
+function figAnnual() {
+  return `<svg class="qfig" viewBox="0 0 420 250" role="img" aria-label="태양 둘레 공전 궤도의 양 끝 E₁과 E₂에서 별 X를 바라본 두 시선이 별 X에서 0.4″의 각을 이룬다">
+    <rect class="f-bg" width="420" height="250" rx="10"/>
+    <ellipse class="f-orbit" cx="210" cy="205" rx="120" ry="22"/>
+    <line class="f-l1" x1="90" y1="205" x2="210" y2="48"/><line class="f-l2" x1="330" y1="205" x2="210" y2="48"/>
+    <path class="f-wedge" d="M210 48L189.3 75A34 34 0 0 0 230.7 75Z"/><path class="f-arc" d="M189.3 75A34 34 0 0 0 230.7 75"/>
+    <circle class="f-sun" cx="210" cy="205" r="9"/><circle class="f-e1" cx="90" cy="205" r="6"/><circle class="f-e2" cx="330" cy="205" r="6"/><circle class="f-star" cx="210" cy="48" r="5"/>
+    <text x="210" y="32">별 X</text><text class="f-val" x="210" y="102">0.4″</text>
+    <text x="210" y="243">태양</text><text x="90" y="232">E₁</text><text x="330" y="232">E₂</text>
+    <text class="f-note" x="410" y="20">확대 모형 (거리 비율 다름)</text></svg>`;
+}
+
 /* ═════════════════ 앱: 화면 · 기록 · 저장 · 인쇄 · 단축키 ═════════════════ */
 const LAB_ID = 'parallax-v1', LAB_TITLE = LAB_NAME, LAB_FILE = '연주시차와별까지의거리';
 const CHANNELS = { yt: 'https://www.youtube.com/@songsamscience', ig: 'https://www.instagram.com/songsamscience/' };
@@ -7732,6 +7831,7 @@ const ICONS = {
   navOrbit: '<ellipse cx="12" cy="16" rx="8" ry="3.4"/><circle cx="12" cy="16" r="1.8"/><path d="M12 3.2l.9 2 2.2.3-1.6 1.5.4 2.2-1.9-1-1.9 1 .4-2.2-1.6-1.5 2.2-.3z"/>',
   navSky: '<rect x="3" y="3.5" width="18" height="17" rx="2"/><circle cx="9" cy="10" r="1.6"/><circle cx="14.5" cy="10" r="1.6"/><path d="M9 14.5h5.5M9 13v3M14.5 13v3" /><path d="M6 6.5h.01M17.5 16.5h.01M6.5 17h.01"/>',
   navQuiz: '<path d="M4.5 19.5h4l10-10-4-4-10 10Z"/><path d="m13 7 4 4"/>',
+  navMcq: '<path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.6 6.5 1.4 1.4 2.4-2.8M3.6 12l1.4 1.4 2.4-2.8"/><circle cx="5.4" cy="17.5" r="1.5"/>',   // 확인 문제(실험실 2의 객관식 아이콘)
   yt: '<path class="yt-body" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8A27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8Z"/><path class="yt-play" d="M10 15.3V8.7l5.6 3.3Z"/>',
   ig: '<rect class="ig-line" x="3" y="3" width="18" height="18" rx="5.2"/><circle class="ig-line" cx="12" cy="12" r="4.1"/><circle class="ig-dot" cx="17.4" cy="6.6" r="1.2"/>',
 };
@@ -7740,7 +7840,7 @@ const dot = c => `<span class="dot" style="--c:var(${c})"></span>`;
 
 /* ── 저장: 학습 기록은 sessionStorage, 기기 설정만 localStorage ── */
 const KEY = n => `ssv-${LAB_ID}-${n}`;
-const LEARN_KEYS = ['records', 'answers', 'revisions', 'locks', 'hints', 'seen'];
+const LEARN_KEYS = ['records', 'answers', 'revisions', 'locks', 'hints', 'seen', 'mcq'];   // mcq(v2.1 확인 문제) — 답을 하나도 고르지 않은 처음 상태는 저장하지 않는다(saveMcq)
 const store = {
   get(n, d) { try { const v = sessionStorage.getItem(KEY(n)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(n, v) {
@@ -7765,18 +7865,25 @@ function readCopy(sid, prev) { try { return JSON.parse(localStorage.getItem(copy
 function hasLearn(b) {
   if (!b) return false;
   const r = Object.assign(emptyRecords(), b.records || {});
-  return !!(r.board.length || r.orbit.length || Object.keys(r.sky).length) || ['answers', 'revisions', 'locks', 'hints'].some(k => Object.values(b[k] || {}).some(v => v && String(v).trim()));
+  return !!(r.board.length || r.orbit.length || Object.keys(r.sky).length) || ['answers', 'revisions', 'locks', 'hints'].some(k => Object.values(b[k] || {}).some(v => v && String(v).trim())) || mcqCount(b.mcq) > 0;
 }
-/* 두 기록 합치기(b가 나중) — 답안은 쓴 칸만 b 우선, 기록표는 이어 붙임(측정 판 최근 14줄, 공전은 같은 거리면 b) */
+/* 확인 문제 기록에서 고른 답의 수 — 옛 사본(mcq 없음)·{}·null·지금 MCQ에 없는 문항 id는 0으로 센다 */
+function mcqCount(m) {
+  if (!m || typeof m !== 'object' || !m.ans || typeof m.ans !== 'object') return 0;
+  return Object.keys(m.ans).filter(id => MCQ.some(q => q.id === id) && Number.isInteger(m.ans[id]) && m.ans[id] >= 0 && m.ans[id] < 5).length;
+}
+/* 두 기록 합치기(b가 나중) — 답안은 쓴 칸만 b 우선, 기록표는 이어 붙임(측정 판 최근 14줄, 공전은 같은 거리면 b), 확인 문제는 답이 더 많은 쪽(같으면 b) */
 function mergeLearn(a, b) {
   if (!a) return b; if (!b) return a;
   const ra = Object.assign(emptyRecords(), a.records || {}), rb = Object.assign(emptyRecords(), b.records || {});
   const pick = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v && String(v).trim()));
   const m = { records: { board: [...ra.board, ...rb.board].slice(-14), orbit: [...ra.orbit.filter(x => !rb.orbit.some(y => Math.abs(x.d - y.d) <= .05)), ...rb.orbit].sort((p, q) => p.d - q.d), sky: { ...ra.sky, ...rb.sky } } };
   ['answers', 'revisions', 'locks', 'hints', 'seen'].forEach(k => { m[k] = { ...pick(a[k]), ...pick(b[k]) }; });
+  const na = mcqCount(a.mcq), nb = mcqCount(b.mcq);
+  m.mcq = !na && !nb ? null : nb >= na ? b.mcq : a.mcq;
   return m;
 }
-const sessionLearn = () => ({ records, answers, revisions, locks, hints, seen });
+const sessionLearn = () => ({ records, answers, revisions, locks, hints, seen, mcq: store.get('mcq', null) });
 /* 이 학번의 ‘지난 기록’ — p-학번이 이번 세션의 사본이면(이어하기 켬·이미 옮겨 둠) 이전 사본만, 아니면 이전 사본 + 사본 */
 function oldCopy(sid) {
   const mine = student.keep && student.sid === sid && (!student.keepPending || student.keepStash);
@@ -7793,6 +7900,7 @@ function stashKept() {
 const S = store.get('ui', { screen: 'every' });
 let records = Object.assign(emptyRecords(), store.get('records', {}));
 let answers = store.get('answers', {}), revisions = store.get('revisions', {}), locks = store.get('locks', {}), hints = store.get('hints', {}), seen = store.get('seen', {});
+let mcq = null;                      // 확인 문제 상태 {order, perm, cur, ans, done, round} — 아래 ⑤ 확인 문제 절에서 불러온다(fixMcq)
 const keep = {};                     // 화면을 옮겨도 실험 상태를 유지
 let cur = { lab: null, id: null };
 const minis = {};
@@ -7859,6 +7967,7 @@ const SCREENS = [
   { id: 'board', label: '시차 측정 판', short: '측정 판', icon: 'navBoard', title: '물체까지의 거리와 시차 (탐구)', goal: '두 구멍으로 번갈아 보고 <b>별 모형 (가)와 (나)의 시차</b>를 각도기로 재요' },
   { id: 'orbit', label: '연주 시차', short: '공전', icon: 'navOrbit', title: '지구의 공전과 연주 시차', goal: 'A(1월)와 B(7월)에서 별을 관측해 <b>시차의 절반인 연주 시차</b>를 찾아요' },
   { id: 'sky', label: '거리 비교', short: '비교', icon: 'navSky', title: '연주 시차로 별까지의 거리 비교하기 (해 보기)', goal: '6개월 간격 사진에서 <b>별이 옮겨 간 각</b>을 재고 연주 시차로 거리를 견주어요' },
+  { id: 'mcq', label: '확인 문제', short: '문제', icon: 'navMcq', title: '확인 문제', goal: '' },
   { id: 'quiz', label: '탐구 질문', short: '질문', icon: 'navQuiz', title: '탐구 질문', goal: '' },
 ];
 const SCREEN_BY = Object.fromEntries(SCREENS.map(s => [s.id, s]));
@@ -7871,11 +7980,11 @@ function go(id) {
   if (view3d.o3) view3d.o3.detach();                 // 화면을 떠나면 3D는 멈춘다(다시 오면 같은 장면을 붙인다)
   S.screen = id; store.set('ui', S); renderRail();
   cur = { lab: null, id: null };
-  ({ every: buildEvery, board: buildBoard, orbit: buildOrbit, sky: buildSky, quiz: buildQuiz })[id]();
+  ({ every: buildEvery, board: buildBoard, orbit: buildOrbit, sky: buildSky, mcq: buildMcq, quiz: buildQuiz })[id]();
   $('#main').scrollTop = 0;
 }
 function saveLab() { if (cur.lab && cur.id) keep[cur.id] = JSON.parse(JSON.stringify(cur.lab.s)); }
-function isBench() { return S.screen !== 'quiz'; }
+function isBench() { return S.screen !== 'quiz' && S.screen !== 'mcq'; }
 function labShell(id, o) {
   const sc = SCREEN_BY[id];
   return `<section class="lab lab-${id}">
@@ -8175,7 +8284,80 @@ function skyChart(rows) {
   return s + `</svg><p class="help">분홍 = 연주 시차(0.8″까지) · 회색 = 거리(25 pc까지, 넘으면 →)</p>`;
 }
 
-/* ═══════════ ⑤ 탐구 질문 ═══════════ */
+/* ═══════════ ⑤ 확인 문제 (v2.1 · 객관식 10 — 실험실 2 「객관식 문제」와 같은 방식) ═══════════
+   저장 키 mcq = {order, perm, cur, ans, done, round}. ans는 문항 id → 고른 보기(MCQ.opts 번호, 0부터).
+   답을 하나도 고르지 않은 상태는 저장하지 않는다 — 이 실험실은 학습 기록 저장이 지난 사본 옮겨 두기(stashKept)를 일으키므로
+   화면만 드나들거나 문제를 넘긴 것으로 학습 기록이 생기지 않게 한다(saveMcq). */
+function newMcq(shuffle) {
+  const perm = {};
+  MCQ.forEach(q => { const p = [0, 1, 2, 3, 4]; if (shuffle) for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } perm[q.id] = p; });
+  return { order: MCQ.map(q => q.id), perm, cur: 0, ans: {}, done: false, round: (mcq && mcq.round || 0) + 1 };
+}
+/* 불러온 기록 다듬기 — order가 배열이 아니면 새로 만들고, MCQ에 없는 문항 id·잘못된 답·보기 순서는 버린다(옛 사본·{}·null도 깨지지 않게) */
+function fixMcq(m) {
+  if (!m || typeof m !== 'object' || !Array.isArray(m.order)) return newMcq(false);
+  const has = id => MCQ.some(q => q.id === id);
+  const order = m.order.filter((id, i, a) => has(id) && a.indexOf(id) === i);
+  if (!order.length) return newMcq(false);
+  const perm = {}, ans = {}, src = m.ans && typeof m.ans === 'object' ? m.ans : {};
+  MCQ.forEach(q => { const p = m.perm && m.perm[q.id]; perm[q.id] = Array.isArray(p) && p.length === 5 && [0, 1, 2, 3, 4].every(k => p.includes(k)) ? p.slice() : [0, 1, 2, 3, 4]; });
+  Object.keys(src).forEach(id => { const v = src[id]; if (has(id) && Number.isInteger(v) && v >= 0 && v < 5) ans[id] = v; });
+  return { order, perm, cur: clamp(Number.isInteger(m.cur) ? m.cur : 0, 0, order.length - 1), ans, done: !!m.done, round: Number.isInteger(m.round) && m.round > 0 ? m.round : 1 };
+}
+mcq = fixMcq(store.get('mcq', null));
+function saveMcq() {
+  if (mcqCount(mcq)) store.set('mcq', mcq);
+  else if (store.get('mcq', null) != null) { store.del('mcq'); mirror(); }      // 다시 도전 등으로 답이 0개가 되면 기록도 비운다
+}
+const mcqQ = id => MCQ.find(q => q.id === id);
+const unitNb = s => String(s).replace(/(\d) (mm|cm|pc|AU)(?![A-Za-z])/g, '$1\u00a0$2');   // 그릴 때만: 「62 mm」·「1 pc」의 수와 단위가 줄 끝에서 갈라지지 않게(문항 글은 그대로)
+function buildMcq() {
+  const total = mcq.order.length, right = mcq.order.filter(id => mcq.ans[id] != null && mcq.ans[id] === mcqQ(id).a).length;
+  const dots = mcq.order.map((id, i) => {
+    const q = mcqQ(id), a = mcq.ans[id], st = a == null ? '' : a === q.a ? 'ok' : 'bad', now = i === mcq.cur && !mcq.done;
+    return `<button class="qdot ${st}${now ? ' cur' : ''}" data-jump="${i}" aria-label="${i + 1}번 문제${st === 'ok' ? ' · 맞음' : st === 'bad' ? ' · 틀림' : ''}"${now ? ' aria-current="step"' : ''}>${i + 1}</button>`;
+  }).join('');
+  const head = `<header class="lab-head mcq-head"><div class="mh"><h1>확인 문제</h1><p class="goal">시차와 연주 시차를 ${total}문제로 확인해요. 숫자 키 <kbd>1</kbd>~<kbd>5</kbd>로도 고를 수 있어요.</p></div>
+    <div class="qz-score"><span>맞힌 문제</span><b class="num">${right}</b><span class="num">/ ${total}</span></div></header><nav class="qdots" aria-label="문제 번호">${dots}</nav>`;
+  let body;
+  if (mcq.done) {
+    const wrong = mcq.order.map((id, i) => ({ id, i })).filter(({ id }) => mcq.ans[id] !== mcqQ(id).a);
+    body = `<section class="qz-card result"><p class="qz-k">결과</p><h2 class="res-big"><span class="num">${total}</span>문제 중 <span class="num">${right}</span>문제를 맞혔어요</h2>
+      <p class="res-line">${right === total ? '모든 문제를 맞혔어요. 탐구 질문에서 까닭을 내 문장으로 써 볼까요?' : right >= total * 0.7 ? '잘했어요! 틀린 문제의 해설을 한 번 더 읽어 보세요.' : '실험 화면에서 직접 확인하고 다시 도전해 보세요.'}</p>
+      ${wrong.length ? `<p class="qz-k">다시 볼 문제</p><div class="wrong-list">${wrong.map(({ id, i }) => `<button class="btn small" data-jump="${i}">${i + 1}번 · ${mcqQ(id).tag}</button>`).join('')}</div>` : ''}
+      <div class="qz-acts"><button class="btn primary" id="mcqRetry">${icon('reset')}<span>다시 도전하기</span></button>${wrong.length ? `<button class="btn" id="mcqWrong">틀린 문제만 다시 풀기</button>` : ''}<button class="btn ghost" data-go="quiz">탐구 질문으로</button></div>
+      <p class="qz-foot"><a class="textlink" href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 유튜브 채널 (새 창)" title="YouTube @songsamscience (새 창)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS.yt}</svg>유튜브에서 더 보기</a></p></section>`;
+  } else {
+    const i = mcq.cur, id = mcq.order[i], q = mcqQ(id), a = mcq.ans[id], answered = a != null, perm = mcq.perm[id];
+    const opts = perm.map((oi, k) => {
+      const isA = oi === q.a, chosen = a === oi;
+      const st = !answered ? '' : isA ? ' right' : chosen ? ' wrong' : ' dim';
+      return `<li><button class="opt${st}" data-opt="${oi}" ${answered ? 'aria-disabled="true"' : ''}><span class="on" aria-label="${k + 1}번">${k + 1}</span><span class="ot">${unitNb(esc(q.opts[oi]))}</span>${answered && isA ? `<span class="om">${icon('check')}정답</span>` : answered && chosen ? `<span class="om">${icon('x')}내 답</span>` : ''}</button></li>`;
+    }).join('');
+    const fb = answered ? `<div class="qz-fb ${a === q.a ? 'ok' : 'bad'}" role="status"><p class="fb-h">${a === q.a ? '맞았어요!' : `아깝네요 — 정답은 ${perm.indexOf(q.a) + 1}번이에요.`}</p><p>${unitNb(q.ex)}</p></div>` : '';
+    body = `<section class="qz-card"><p class="qz-k"><span class="qtag">${q.tag}</span> ${i + 1} / ${total}</p><h2 class="qz-q">${unitNb(esc(q.q))}</h2>${q.fig ? `<div class="qz-fig">${q.fig()}</div>` : ''}
+      <ol class="opts" aria-label="보기">${opts}</ol>${fb}
+      <div class="qz-acts">${i > 0 ? `<button class="btn ghost" id="mcqPrev">이전 문제</button>` : ''}<span class="grow"></span>${answered ? (i < total - 1 ? `<button class="btn primary" id="mcqNext"><span>다음 문제</span>${icon('chevron')}</button>` : `<button class="btn primary" id="mcqEnd"><span>결과 보기</span>${icon('chevron')}</button>`) : `<span class="qz-wait">보기를 누르면 바로 채점해요</span>`}</div></section>`;
+  }
+  $('#main').innerHTML = `<section class="mcq" aria-label="확인 문제"><div class="mcq-in">${head}${body}</div></section>`;
+}
+/* 새 문항·결과로 바뀌면 문제 번호 줄이 보이게 위로(넓은 화면은 .mcq가 새로 그려져 이미 맨 위, 좁은 화면은 쪽 전체가 스크롤) */
+function mcqTop() { const el = $('.mcq .qdots'); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); }
+function pickOpt(oi) {
+  if (mcq.done) return;
+  const id = mcq.order[mcq.cur]; if (mcq.ans[id] != null) return;
+  mcq.ans[id] = oi; saveMcq();
+  const q = mcqQ(id);
+  announce(oi === q.a ? '맞았어요.' : '틀렸어요. 해설을 확인해 보세요.');
+  const sc = $('.mcq'), y = sc ? sc.scrollTop : 0;
+  buildMcq();
+  const sc2 = $('.mcq'); if (sc2) sc2.scrollTop = y;               // 넓은 화면: 고르던 자리 그대로(새로 그려도 맨 위로 튀지 않게)
+  const nb = $('#mcqNext') || $('#mcqEnd');
+  if (nb) { nb.focus({ preventScroll: true }); nb.closest('.qz-acts').scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); }   // 해설과 다음 단추가 화면 안에 들어오게
+}
+function mcqGo(i) { mcq.cur = clamp(i, 0, mcq.order.length - 1); mcq.done = false; saveMcq(); buildMcq(); mcqTop(); }
+
+/* ═══════════ ⑥ 탐구 질문 ═══════════ */
 function buildQuiz() {
   const cards = QUESTIONS.map((q, i) => {
     const [mt, mh] = MINI_META[q.mini];
@@ -8288,9 +8470,10 @@ function openHelp() {
     <li><b>시차 측정 판</b> — (가)·(나)를 고르고, 왼쪽·오른쪽 구멍으로 본 자리를 표시한 뒤 선을 긋고 각도기로 시차를 재어 기록해요. ‘(다) 옮기기’로 별 모형을 어디든 옮겨 볼 수 있어요.</li>
     <li><b>연주 시차</b> — 지구를 끌거나 ‘공전’으로 돌려 보고, A(1월)·B(7월)에서 관측해 시차와 연주 시차를 확인해요. ‘실제 거리로 보기’는 태양 다음으로 가까운 별의 실제 거리로 바꿔 보여 줘요.${can3d() ? ' ‘3D’ 보기에서는 빈 곳을 끌어 장면을 돌려 보고, ‘지구에서’를 누르면 지구를 따라가며 별 X가 먼 별들 사이에서 옮겨 가는 모습을 볼 수 있어요.' : ''}</li>
     <li><b>거리 비교</b> — 1월·7월 사진을 번갈아 보거나 겹쳐 보고 ‘재기’로 연주 시차를 기록해요. 밝은 별 8개의 거리도 견주어 보세요.</li>
+    <li><b>확인 문제</b> — 객관식 10문제예요. 보기를 누르면 바로 채점하고 해설을 보여 줘요.</li>
     <li><b>탐구 질문</b> — 간이 실험을 해 보고 내 문장으로 답해요. 모범 답안을 열면 처음 답안 잠금 · 아래에 다시 쓰기.</li></ol>
     <h3>단축키</h3>
-    <p class="keys"><kbd>F</kbd> 전체화면(나가기: <kbd>Esc</kbd>) · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험 화면) · <kbd>Space</kbd> 번갈아 보기·공전 켜고 끄기 · <kbd>A</kbd>/<kbd>B</kbd> A·B 자리(일상 속 시차) · 끌 수 있는 것에 <kbd>Tab</kbd>으로 옮겨 간 뒤 화살표로 움직이기${can3d() ? ' · 3D 장면: 화살표로 돌리기 · <kbd>+</kbd>/<kbd>−</kbd> 확대·축소 · <kbd>Home</kbd> 처음 시점(‘지구에서’ 시점에서는 화살표로 지구 옮기기)' : ''}</p>
+    <p class="keys"><kbd>F</kbd> 전체화면(나가기: <kbd>Esc</kbd>) · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험 화면) · <kbd>Space</kbd> 번갈아 보기·공전 켜고 끄기 · <kbd>A</kbd>/<kbd>B</kbd> A·B 자리(일상 속 시차) · 끌 수 있는 것에 <kbd>Tab</kbd>으로 옮겨 간 뒤 화살표로 움직이기${can3d() ? ' · 3D 장면: 화살표로 돌리기 · <kbd>+</kbd>/<kbd>−</kbd> 확대·축소 · <kbd>Home</kbd> 처음 시점(‘지구에서’ 시점에서는 화살표로 지구 옮기기)' : ''} · 확인 문제: <kbd>1</kbd>~<kbd>5</kbd> 보기 고르기</p>
     <h3>결과 저장</h3>
     <p>실험 화면 오른쪽 위 ‘결과 저장’(<kbd>C</kbd>)을 누르면 지금 보이는 장면과 조건·결과가 담긴 PNG 한 장이 기기의 다운로드 폴더에 저장돼요(iPad는 저장 확인 창이 떠요).</p>
     <h3>모형의 조건과 한계</h3>
@@ -8318,6 +8501,7 @@ function learnSummary() {
   if (QUESTIONS.some(q => revisions[q.id])) items.push('다시 쓴 답안');
   if (QUESTIONS.some(q => locks[q.id])) items.push('모범 답안 잠금');
   if (QUESTIONS.some(q => hints[q.id])) items.push('힌트 기록');
+  const nm = mcqCount(mcq); if (nm) items.push(`확인 문제 결과 (${nm}문제 풂)`);
   if (!items.length) items.push('지울 학습 기록이 아직 없어요');
   return items;
 }
@@ -8329,7 +8513,7 @@ function confirmWipe(swap) {
     onOpen: () => {
       $('#wipeYes').onclick = () => {
         LEARN_KEYS.forEach(k => store.del(k)); store.del('student');
-        records = emptyRecords(); answers = {}; revisions = {}; locks = {}; hints = {}; seen = {};
+        records = emptyRecords(); answers = {}; revisions = {}; locks = {}; hints = {}; seen = {}; mcq = null; mcq = newMcq(false);
         student = { sid: '', name: '', asked: false, keep: false }; hideOffer();
         Object.keys(minis).forEach(k => delete minis[k]); Object.keys(keep).forEach(k => delete keep[k]); cur = { lab: null, id: null };
         closeModal(); go(swap ? 'every' : S.screen);
@@ -8374,12 +8558,16 @@ function restoreKept(sid) {
   try {
     // 지난 기록(이전 사본 + 사본) 위에 이번 세션 기록을 더한다 — 사본을 먼저 쓰고 나서 이전 사본을 지운다
     const m = mergeLearn(oldCopy(sid), sessionLearn());
-    LEARN_KEYS.forEach(k => sessionStorage.setItem(KEY(k), JSON.stringify(m[k] == null ? (k === 'records' ? emptyRecords() : {}) : m[k])));
+    LEARN_KEYS.forEach(k => {
+      if (k === 'mcq') { if (mcqCount(m.mcq)) sessionStorage.setItem(KEY(k), JSON.stringify(m.mcq)); else store.del(k); return; }   // 확인 문제: 답이 있는 기록만(빈 상태는 저장하지 않음)
+      sessionStorage.setItem(KEY(k), JSON.stringify(m[k] == null ? (k === 'records' ? emptyRecords() : {}) : m[k]));
+    });
     student.keepPending = false; student.keepStash = false;
     if (student.keep && student.sid === sid) { localStorage.setItem(copyKey(sid), JSON.stringify(m)); localStorage.removeItem(copyKey(sid, true)); }
     store.set('student', student);
     records = Object.assign(emptyRecords(), store.get('records', {}));
     answers = store.get('answers', {}); revisions = store.get('revisions', {}); locks = store.get('locks', {}); hints = store.get('hints', {}); seen = store.get('seen', {});
+    mcq = null; mcq = fixMcq(store.get('mcq', null));
     go(S.screen); toast('지난 기록을 불러왔어요.');
   } catch (e) { toast('지난 기록을 불러오지 못했어요. 새로 시작해도 실험은 그대로 할 수 있어요.', { error: true }); }
 }
@@ -8476,11 +8664,12 @@ async function capture() {
 /* ═══════════ 학습 리포트 · 빈 학습지 (인쇄) ═══════════ */
 function hasRecords() { const r = records; return r.board.length || r.orbit.length || Object.keys(r.sky).length; }
 function openReport() {
-  const hasAns = QUESTIONS.some(q => answers[q.id] || revisions[q.id]);
+  const hasAns = QUESTIONS.some(q => answers[q.id] || revisions[q.id]), nm = mcqCount(mcq);
   openModal('학습 리포트', `
     <p class="help">${student.sid ? `학번 ${esc(student.sid)} · 이름 ${esc(student.name)} <button class="linkbtn" id="rpChange">변경</button>` : '인쇄할 때 학번과 이름을 한 번 물어봐요.'}</p>
     <fieldset class="opts"><legend>학습 리포트에 넣을 내용</legend>
       ${hasRecords() ? '<label class="check"><input type="checkbox" id="opRec" checked> 실험 기록표(시차 측정 판 · 공전 모형 · 거리 비교)</label>' : ''}
+      <label class="check"><input type="checkbox" id="opMcq" ${nm ? 'checked' : 'disabled'}> 확인 문제 결과${nm ? ` (${nm}문제 풂)` : ' (아직 풀지 않았어요)'}</label>
       <label class="check"><input type="checkbox" id="opAns" checked ${hasAns ? '' : 'disabled'}> 탐구 질문 답안${hasAns ? '' : ' (아직 쓴 답안이 없어요)'}</label>
       <label class="check"><input type="checkbox" id="opModel"> 모범 답안 함께 인쇄</label></fieldset>
     <div class="dialog-actions"><button class="btn primary" id="rpPrint">${icon('report')}<span>학습 리포트 인쇄(PDF로 저장)</span></button></div>
@@ -8499,7 +8688,7 @@ function openReport() {
         });
       };
       $('#rpPrint').onclick = () => {
-        const o = { rec: !!($('#opRec') && $('#opRec').checked), ans: $('#opAns').checked && !$('#opAns').disabled, model: $('#opModel').checked };
+        const o = { rec: !!($('#opRec') && $('#opRec').checked), mcq: $('#opMcq').checked && !$('#opMcq').disabled, ans: $('#opAns').checked && !$('#opAns').disabled, model: $('#opModel').checked };
         // 저장 이름: 주제_학번_이름_YYYY-MM-DD(.pdf) — 날짜는 인쇄를 누른 순간의 기기 날짜, 머리글 날짜와 같은 값
         closeModal(); askStudent('report', () => { o.day = todayStr(); printDoc(() => reportHtml(o), `${LAB_FILE}_${student.sid}_${student.name}_${o.day}`); });
       };
@@ -8523,6 +8712,11 @@ function reportHtml(o) {
     <div class="pv-id"><span>학번 <b>${esc(student.sid)}</b></span><span>이름 <b>${esc(student.name)}</b></span><span>날짜 <b>${o.day || todayStr()}</b></span></div>
     <p class="pv-policy">모범 답안을 열면 처음 답안 잠금 · 아래에 다시 쓰기</p></header>`;
   if (o.rec) h += recSections().h;
+  if (o.mcq && mcq) {                                    // 확인 문제(v2.1) — 화면 순서대로 탐구 질문 앞
+    const ids = mcq.order, done = ids.filter(id => mcq.ans[id] != null), right = done.filter(id => mcq.ans[id] === mcqQ(id).a);
+    const wrong = ids.map((id, i) => ({ id, i })).filter(({ id }) => mcq.ans[id] != null && mcq.ans[id] !== mcqQ(id).a);
+    h += `<section class="pv-sec"><h2>확인 문제</h2><p>${ids.length}문제 중 ${done.length}문제를 풀어 <b>${right.length}문제</b>를 맞혔어요.${wrong.length ? ` 다시 볼 문제: ${wrong.map(({ id, i }) => `${i + 1}번(${mcqQ(id).tag})`).join(', ')}` : ''}</p></section>`;
+  }
   if (o.ans) {
     h += `<section class="pv-sec">`;
     QUESTIONS.forEach((q, i) => {
@@ -8605,6 +8799,14 @@ function bind() {
     if (d.sstar) { labAct(L => L.setStar(d.sstar)); return; }
     if (d.smeas) { measSky(d.smeas); return; }
     if (t.id === 'sClr') { const old = records.sky; records.sky = {}; store.set('records', records); renderSkyTable(); renderSkyPick(); toast('기록을 지웠어요.', { action: '되돌리기', onAction: () => { records.sky = old; store.set('records', records); renderSkyTable(); renderSkyPick(); } }); return; }
+    // 확인 문제
+    if (d.opt != null && t.closest('ol.opts')) { pickOpt(+d.opt); return; }
+    if (t.id === 'mcqNext') { mcqGo(mcq.cur + 1); return; }
+    if (t.id === 'mcqPrev') { mcqGo(mcq.cur - 1); return; }
+    if (t.id === 'mcqEnd') { mcq.done = true; saveMcq(); buildMcq(); mcqTop(); return; }
+    if (d.jump != null) { mcqGo(+d.jump); return; }
+    if (t.id === 'mcqRetry') { mcq = newMcq(true); saveMcq(); buildMcq(); mcqTop(); toast('보기 순서를 섞었어요. 다시 도전!'); return; }
+    if (t.id === 'mcqWrong') { const wrong = mcq.order.filter(qid => mcq.ans[qid] !== mcqQ(qid).a), n = newMcq(true); n.order = wrong; mcq = n; saveMcq(); buildMcq(); mcqTop(); return; }
     // 탐구 질문
     if (d.hint) { const p = $('#hint-' + d.hint); p.hidden = !p.hidden; t.setAttribute('aria-expanded', !p.hidden); if (!p.hidden && !hints[d.hint]) { hints[d.hint] = true; store.set('hints', hints); syncCard(d.hint); } return; }
     if (d.model) { askModel(d.model); return; }
@@ -8650,6 +8852,9 @@ function bind() {
     else if (k === 'r') openReport();
     else if (k === 'c' && isBench()) capture();
     else if (sc === 'every' && (k === 'a' || k === 'b')) labAct(L2 => L2.goTo(k.toUpperCase()));
+    else if (sc === 'mcq' && /^[1-5]$/.test(e.key)) {                 // 확인 문제: 숫자 키로 보기 고르기(입력 칸·창·서랍이 열려 있으면 위에서 이미 걸러짐)
+      if (!mcq.done) { const id = mcq.order[mcq.cur]; if (mcq.ans[id] == null) { e.preventDefault(); pickOpt(mcq.perm[id][+e.key - 1]); } }
+    }
     else if (e.key === ' ' && L && (t === document.body || t.id === 'main' || (t.closest && (t.closest('.stage') || t.closest('.toolbar') && t.tagName !== 'BUTTON')))) {
       if (sc === 'every') { e.preventDefault(); labAct(L2 => L2.toggleWalk()); }
       else if (sc === 'orbit') { e.preventDefault(); labAct(L2 => L2.togglePlay()); }
@@ -8666,7 +8871,7 @@ function bind() {
 }
 
 /* ═══════════ 시연·녹화용: 주소 해시 · window.LabDemo ═══════════
-   해시: #every · #every/camp · #every/class/pair · #board/na · #orbit · #orbit/play · #sky · #sky/bright/sirius · #quiz
+   해시: #every · #every/camp · #every/class/pair · #board/na · #orbit · #orbit/play · #sky · #sky/bright/sirius · #mcq · #mcq/3(3번 문항) · #quiz
    덧붙임: /clean(채널 줄·내비 숨김) · #demo/<시나리오>(그 화면을 열고 재생) — 예: #demo/walk/clean
    시나리오는 버튼 click()·입력 input·장면 손잡이 PointerEvent로 움직여 학생이 누를 때와 같은 코드를 지난다. */
 const HASH_OPT = {
@@ -8683,6 +8888,7 @@ function applyHash(force) {
   const scr = demo ? demo.screen : (parts.find(p => SCREEN_BY[p]) || S.screen);
   if (force || scr !== S.screen || !cur.lab) go(scr);
   if (demo) { setTimeout(() => LabDemo.play(demo.id), 600); return; }
+  if (scr === 'mcq') { const n = parts.map(p => p.replace(/^q=/, '')).find(p => /^\d+$/.test(p)); if (n) mcqGo(+n - 1); return; }   // #mcq/3(또는 #mcq&q=3) = 3번 문항
   const L = cur.lab, opt = HASH_OPT[scr]; if (!L || !opt) return;
   parts.forEach(p => { if (opt[p]) labAct(opt[p]); else if (scr === 'sky' && STAR_BY[p]) { labAct(L2 => { L2.setMode('bright'); L2.setStar(p); }); } });
   if (scr === 'orbit') {
