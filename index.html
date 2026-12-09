@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.1">
+<meta name="version" content="2.1.1">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
@@ -5836,7 +5836,7 @@ void main() {
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '2.1', APP_DATE = '2026-12-09';
+const APP_VERSION = '2.1.1', APP_DATE = '2026-12-09';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}, "P5": {"w": 960, "h": 638}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -8852,7 +8852,8 @@ function bind() {
     else if (k === 'r') openReport();
     else if (k === 'c' && isBench()) capture();
     else if (sc === 'every' && (k === 'a' || k === 'b')) labAct(L2 => L2.goTo(k.toUpperCase()));
-    else if (sc === 'mcq' && /^[1-5]$/.test(e.key)) {                 // 확인 문제: 숫자 키로 보기 고르기(입력 칸·창·서랍이 열려 있으면 위에서 이미 걸러짐)
+    // v2.1.1: 단원 이동 메뉴가 펼쳐져 있으면 숫자 키로 그 뒤에 가려진 보기를 고르지 않음
+    else if (sc === 'mcq' && /^[1-5]$/.test(e.key) && !document.querySelector('.unav-btn[aria-expanded="true"]')) {                 // 확인 문제: 숫자 키로 보기 고르기(입력 칸·창·서랍이 열려 있으면 위에서 이미 걸러짐)
       if (!mcq.done) { const id = mcq.order[mcq.cur]; if (mcq.ans[id] == null) { e.preventDefault(); pickOpt(mcq.perm[id][+e.key - 1]); } }
     }
     else if (e.key === ' ' && L && (t === document.body || t.id === 'main' || (t.closest && (t.closest('.stage') || t.closest('.toolbar') && t.tagName !== 'BUTTON')))) {
