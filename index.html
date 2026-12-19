@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.2">
+<meta name="version" content="2.3">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
@@ -5837,7 +5837,7 @@ void main() {
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '2.2', APP_DATE = '2026-12-20';
+const APP_VERSION = '2.3', APP_DATE = '2026-12-20';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}, "P5": {"w": 960, "h": 638}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -7538,12 +7538,14 @@ class SkyLab extends Scene {
 
 /* ═════════════════ ④ 거리 비교 — 3D 거리 보기(Stage3D, v2.2) ═════════════════
    SkyLab의 상태(관측 자료 gaia·bright · 고른 별 · 1월/7월 사진)와 기록(records.sky)을 읽어 그리기만 한다.
-   좌표: 지구(태양계) = 원점 근처, 별 쪽 = −z, 위 = +y. 별까지의 거리는 실제 비율(1 pc = 1)이고, 별의 방향은 보기 쉽게 모아 그린다.
-   지구 공전 궤도(반지름 S3.R)는 아주 크게 그린 모형 — 실제 1 AU는 1 pc의 약 20만분의 1이라 그대로 그리면 보이지 않는다.
+   좌표: 태양 = 원점(지구 공전 궤도의 가운데), 별 쪽 = −z, 위 = +y. 별까지의 거리는 실제 비율(1 pc = 1)이고, 별의 방향은 보기 쉽게 모아 그린다.
+   태양·지구는 화면 px 크기로 그리고(icons), 지구 공전 궤도(반지름 S3.Ro)는 아주 크게 그린 모형 — 실제 1 AU는 1 pc의 약 20만분의 1이라 그대로 그리면 보이지 않는다.
+   ‘지구에서’ 시점의 카메라는 S3.R만큼 옮긴다(사진 속 옮겨 간 정도가 화면에 맞게) — 궤도 그림(S3.Ro)과 따로 둔다.
    시점: tilt 비스듬히 · top 위에서(거리 지도) · earth 지구에서(지구에서 별 쪽을 수평으로 본다 — 6개월 간격 사진과 같은 하늘).
    ‘지구에서’ 시점에서는 먼 별들(온 하늘 · 가이아 사진의 먼 별들)을 카메라와 함께 옮겨 무한히 먼 것처럼 둔다 → 1월·7월을 바꾸면 먼 별은 그대로, 가까운 별일수록 많이 옮겨 간다. */
 const S3 = {
-  R: .32,                                   // 지구 공전 궤도 반지름(모형)
+  R: .32,                                   // ‘지구에서’ 시점에서 1월·7월에 카메라가 옮겨 가는 거리(모형)
+  Ro: .9,                                   // 그림 속 지구 공전 궤도 반지름 — 가장 가까운 별(프록시마 1.3 pc)보다 안쪽
   gaiaDeg: 11,                              // 가이아 사진 속 1″를 방향 11°로 벌려 그린다
   gaiaFar: 18,                              // 가이아 사진의 ‘아주 먼 별들’을 둔 거리(모형 — 실제로는 훨씬 멀다)
   dir: {                                    // 밝은 별 8개의 방향 [방위°(+ 오른쪽), 높이°] — 실제 하늘 방향이 아니라 한 화면에 모아 그린 자리
@@ -7552,7 +7554,67 @@ const S3 = {
   rings: { gaia: [2, 4, 6, 8, 10], near: [5, 10, 15, 20, 25], far: [25, 50, 75, 100, 125, 150] },
   fan: [220, 320],                          // 거리 고리를 그리는 부채꼴(°) — 별 쪽(−z)이 270°
 };
+/* 지구 무늬용 대륙·섬 윤곽 [경도, 위도, …] — 수업용으로 단순하게 그린 것 */
+const EARTH_LAND = [
+  [-9,43,-8.9,41,-9.5,38.8,-8.8,37,-7.5,37.2,-6.3,36.8,-5.6,36,-2,36.7,.5,38.8,3,42,6,43.2,9,44.2,12.5,44,13.5,41.5,16,39.5,15.7,38,16.6,38.4,18.5,40.2,16,41.6,13,43.7,13.7,45.6,15,44.8,19,41.8,20,39.5,22,37,23,38,22.5,40.5,24,40.8,26,40.6,27.2,37,28.5,36.7,30,36.3,32.5,36.1,36,36.8,35.8,34.6,35,33,34.4,31.5,34.9,29.5,36.5,27.5,39,22,41,17,43,13,45,12.8,49,14,52,16,55,17.5,57.5,19,59.5,22.5,56.5,24.5,56,26.2,54,24.2,51.5,24.5,50,26.5,48.5,29,48,30,50,30,51,28,54,27,56.5,27.2,57.5,25.7,61,25.2,66.5,25.4,67.5,24,70,22.5,72.8,20,73.5,16,74.5,13,76,10,77.5,8,79.5,10.3,80.2,13,80.3,15.8,82.3,16.6,85,19.5,87,21.5,90.5,22.5,92,21.5,94,18,94.5,16,97.5,16.5,98,13,98.3,8,100.3,6.5,101,3,103.5,1.4,103.5,4,102.2,6.2,100.5,7.5,99.2,10.5,100,13.5,102,12.5,103,10.5,104.8,8.7,106.7,10.4,109,11.5,109.2,13.5,108.5,15.5,106.5,17.5,105.7,19,108,21.6,110,21,111.5,21.6,114.5,22.4,116.5,23,118,24.5,119.5,26,120.5,28,121.9,30.5,121,32,120.5,33.5,119.2,35,120.5,36.5,122.5,37.2,121,37.7,119,37.2,117.5,39,119,39.3,121.5,40.8,121.2,39,122.3,39.4,124,39.8,125.3,39.5,126,37.7,126.5,34.5,127.5,34.6,129.3,35.3,129.4,37,128.4,38.5,127.5,39.8,129.7,40.9,130.7,42.3,132,43.2,135.5,43.8,137.7,45.5,140.4,48.4,140.6,50.5,141.4,52.5,140,54,137,54,135.2,54.7,137.3,56,140.5,57.8,143.5,59.3,151,59.1,154,59.3,156,57,156.5,51.2,158.5,52.9,161.5,55.5,163,58,163.5,61,167,60,170.5,60,173,61.5,177,62.5,180,65,180,68.5,175,69.8,170,70,161,69.6,155,71,145,72.2,137,71.5,129,72.5,124,73.7,113,73.7,110,74,112,75.8,104,77.7,98,76,90,75.5,86.5,73.5,80.5,73.6,78,72.3,72,72,69,73,67,71,66,69.5,60,68.7,54,68.5,48.5,67.7,44,68.5,40,67.5,41,66.5,36,64.5,33,67,38,68.5,33,69.4,25,71,17,69.2,14,68,12.5,65.5,8.5,63.3,5,62,5.3,60,5.5,58.5,7,58,10.5,59.3,12,56.5,10.5,57.7,10,56.5,8.5,56.5,8,55,8.5,53.5,5,53,4,51.5,1.5,50.2,-1,49.5,-1.5,48.7,-4.5,48.5,-2.5,47.3,-1.2,44.5,-1.8,43.4,-8,43.7],
+  [-5.9,35.8,-2,35.1,1,36.5,8.5,36.9,10,37.3,11,36.9,10.5,35.5,11,34,10.2,33.7,11.5,33.1,15.2,32.3,19.9,31,21.5,32.9,25,32,29,30.9,32,31.2,34.2,31.3,34.9,29.5,33.5,27.5,35.5,24,37.2,21,38.5,18,39.7,15.5,41.5,13.5,43.3,12.5,44,10.5,46,10.7,51,11.9,51.2,10.4,49.8,7.5,47.6,4.4,44.5,1.5,41.5,-1.7,39.6,-4.5,38.8,-6.5,39.5,-8,40.4,-10.5,40.5,-15,37,-17.5,35,-20,35.5,-23.5,32.9,-26,32.5,-28.5,30.5,-31,28,-33,25.5,-34,22.5,-34,20,-34.8,18.4,-34,18.2,-31.5,17.3,-29,15.2,-26.5,14.5,-22.5,13.4,-20.8,11.8,-17.3,12.5,-13.5,13.7,-11,13.2,-9,12.2,-6,9.8,-2.5,9.3,-.5,9.8,3,8.5,4.5,6,4.3,4.5,6.3,2,6.3,-1,5,-4.5,5.2,-7.5,4.4,-9.3,5.5,-11.5,6.9,-13.3,9.3,-15,10.9,-16.7,12.3,-17.2,14.7,-16.3,19,-17,21,-15.5,23,-14.5,26,-13,27.6,-9.8,29.5,-9.3,32.5,-6.8,34],
+  [-166,68.5,-163,70.3,-156.5,71.3,-145,70.1,-134,69.4,-124,69.3,-114,68.3,-104,68,-95,68.1,-93,69.5,-87,67.2,-85,69.6,-82,67,-81.5,63.5,-87,64.3,-90.5,63.5,-94.5,60.2,-92.5,57,-88,56.5,-82.5,52.9,-80,51.2,-79,54.5,-76.6,56.5,-77.5,60.3,-78,62.5,-74,62.3,-69.5,58.8,-67.5,58.3,-64.5,60.3,-61.5,56.5,-57.5,54.5,-55.7,52.2,-59.3,50.3,-65,50.2,-66.5,49.2,-64.5,48.8,-65.2,47.2,-61.5,45.8,-63.5,44.5,-66,44,-70.2,43.6,-70.5,41.8,-74,40.5,-75.5,38.5,-76.3,37,-75.8,35.5,-78.5,33.8,-80.5,32.2,-81.4,30.7,-80,26.7,-80.5,25.2,-82.7,27.5,-82.8,29.2,-84.5,30,-89.4,30.2,-90,29.2,-93.8,29.7,-97.2,27.6,-97.7,23,-97.2,21,-96,19.2,-94.5,18.2,-92,18.6,-90.4,21,-87,21.4,-87.5,19.5,-88.5,16,-84,15.5,-83.2,14.5,-83.7,10.9,-82.2,9.2,-79.5,9.6,-77.5,8.6,-78.4,8.2,-80.3,7.5,-81.5,8,-83.6,8.4,-85.7,10,-85.7,11.2,-87.5,13,-91.5,14,-94.6,16.2,-96.5,15.7,-101.5,17.7,-105.5,20.5,-105.3,22,-108.4,25.2,-111,27.9,-112.2,29.5,-114.7,31.7,-114.5,30,-112.2,27.3,-110.5,24.3,-109.5,23.2,-112.3,26.4,-114.2,28,-115.8,30.5,-117.2,32.6,-118.5,34,-120.6,34.6,-122.5,37.8,-124.2,40.5,-124,46,-124.7,48.4,-123.2,49.5,-127.5,51,-130,54.5,-133.5,57.8,-139.5,59.7,-146.5,60.6,-151.5,59.5,-156.5,57,-162,55,-164.8,54.4,-158.5,58,-162,59.8,-165.5,61.8,-164.8,63,-161,64.4,-166.5,64.7,-168,65.6,-164.5,66.5],
+  [-73,78,-60,82,-45,82.8,-30,83.5,-20,82,-18,79,-20,76,-22,71.5,-26,68.5,-32,68,-40,65,-43.5,60,-49,62,-52.5,66.5,-51.5,70,-55,71.5,-56,74,-60,76,-66,76.5],
+  [-62,66.5,-61.5,64,-65,62.2,-71.5,63.5,-78,64.5,-73,67.5,-78,70,-88,70.5,-86,72.5,-80,73.7,-71,71,-67,69.5],
+  [-118,72,-112,73.2,-100,73,-96,71,-104,68.8,-117.5,69,-120,71],
+  [-90,77,-80,76,-75,79,-62,82,-75,83,-90,81.5],
+  [-77.3,8.6,-75.6,10.5,-72.2,11.9,-71.5,10.8,-70,12.2,-68.2,10.5,-62.5,10.6,-60.1,8.5,-57.6,6.4,-52.5,5,-50,1.7,-48,-.7,-44.5,-2.4,-38.5,-3.7,-35.2,-5.5,-35.3,-9.6,-38.9,-13.6,-39,-16.8,-40.9,-22,-44.6,-23.4,-48.5,-26.2,-48.6,-28.5,-52.2,-33,-55.5,-34.9,-58,-34.5,-57.3,-36.3,-59.2,-38.7,-62,-39,-62.3,-40.5,-64.9,-40.8,-65.1,-43.3,-67.4,-46.5,-65.8,-47.7,-68.6,-52.3,-71.8,-53.8,-74.5,-52.5,-75.5,-48.7,-73.4,-43,-73.2,-37,-71.6,-33,-71.4,-27.5,-70.1,-21.4,-70.3,-18.3,-75.2,-15.3,-77.1,-12.2,-79,-8.4,-81.2,-6.1,-80.3,-3.4,-80.9,-1.1,-80,1,-77.1,3.9,-77.4,6.7],
+  [113.4,-22,114,-26.2,115.6,-31.6,115.3,-34,117.9,-35.1,123.6,-33.9,126.2,-32.2,131.3,-31.5,134.3,-33,135.9,-34.9,137.8,-32.6,138.2,-35.6,140.6,-38,143,-38.8,146.3,-39,150,-37.4,151,-34,153.6,-28.6,153.1,-25.8,149.7,-22.3,146.4,-18.8,145.4,-14.9,143.6,-14,142.5,-10.7,141.5,-16.5,140.2,-17.7,135.5,-14.7,136.9,-12.2,133,-11.4,130.1,-12.9,128,-15.2,126.7,-13.9,122.2,-17.4,119,-20,114.6,-21.8],
+  [-5.7,50,1.4,51.2,1.7,52.7,-1.6,55.5,-2,57.6,-3.3,58.6,-5,58.6,-6.2,56.5,-3,54.6,-4.7,53.3,-5.2,51.7],
+  [-6,52,-6.2,54,-7.5,55.3,-9,54.2,-10,52,-8,51.6],
+  [-24,64.8,-22,66.4,-14.5,66.3,-13.5,65,-18.5,63.4,-22.5,63.8],
+  [130.2,31.3,131.4,31.4,132,33.6,135.8,33.5,137.2,34.6,139.8,34.9,140.9,35.7,141,38.3,142,39.6,141.4,41.4,140,40.8,139.3,38.1,136.7,37.3,136,35.6,133,35.5,131,34.4,130,33.3],
+  [140,41.5,143.3,42,145.8,43.3,141.7,45.4,141.4,43.4,140.2,43],
+  [142,46,143.5,49.5,143,53.5,142,51],
+  [120.2,22.6,121,22,121.9,24.8,121.5,25.3,120.2,23.8],
+  [120,18.5,122.3,18.5,122,16,124,12,125.5,10,126.5,7.5,125.5,6,122,7,121.5,10,120,12,120.5,14.5],
+  [109,1.6,110.5,-3,114.5,-3.8,116.5,-3,117.5,1,119,5,117,7,113,3.2],
+  [95.2,5.6,97.5,5.2,100.3,2.2,104,-1,106,-3,105.8,-5.8,102,-4,98.5,1.7],
+  [105.2,-6.8,108.5,-6.5,111,-6.4,114.5,-7.6,114.4,-8.7,108,-7.8],
+  [119.5,-5.5,121,-2.5,123,-1,120.5,1,124.8,1.5,119.8,0,119,-3],
+  [131,-1,136,-2.2,141,-2.6,145,-4.3,147.6,-6.2,149,-9,150.5,-10.5,147.5,-10.1,146,-8.2,143.5,-9,141,-9.1,138.4,-6.8,137.9,-5.2,132.5,-3.5,133.5,-2.3],
+  [172.7,-34.4,175.9,-37.5,178.5,-37.7,175.2,-41.6,175.2,-40.3,173.8,-39.2,174.6,-38],
+  [172.7,-40.5,174.3,-41.2,172.8,-43.8,170.6,-45.9,169.3,-46.6,166.5,-46,168.3,-44,172,-41.5],
+  [49.3,-12,50.5,-15.3,48.5,-20.5,47.1,-24.9,45.4,-25.6,43.3,-22,44.4,-20,44,-17.2,47.8,-14],
+  [79.8,6.2,81.8,7.4,80,9.8],
+  [-84.9,21.9,-80,23.1,-74.2,20.2,-77.7,19.9,-81.5,22.2],
+  [-74.4,19.9,-70,19.7,-68.4,18.6,-71.7,17.8,-74.4,18.4],
+  [11,78.5,15,77,21,77.5,27,79.5,22,80.4,11,79.7],
+  [52,71.5,56,70.6,58,73,64,75.5,68,77,60,76.5,54,74],
+];
 class Sky3D {
+  /* 지구 무늬(등장방형 1024×512): 바다 · 땅(위도에 따른 색) · 사막 · 얼음 · 구름 */
+  static earthTex() {
+    if (Sky3D._etex) return Sky3D._etex;
+    const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const X = l => (l + 180) / 360 * W, Y = b => (90 - b) / 180 * H, R = rng(41);
+    const sea = x.createLinearGradient(0, 0, 0, H); [[0, '#123f73'], [.3, '#1d5c9e'], [.5, '#2a78bf'], [.7, '#1d5c9e'], [1, '#123f73']].forEach(([p, cc]) => sea.addColorStop(p, cc)); x.fillStyle = sea; x.fillRect(0, 0, W, H);
+    const sub = a => { for (let i = 0; i < a.length; i += 2) x[i ? 'lineTo' : 'moveTo'](X(a[i]), Y(a[i + 1])); x.closePath(); };
+    const land = x.createLinearGradient(0, 0, 0, H);
+    [[0, '#8f9a80'], [.14, '#5d7a52'], [.24, '#3f6e3c'], [.33, '#6b8f47'], [.41, '#9c9a58'], [.47, '#3f8a3a'], [.53, '#2f7f36'], [.6, '#8f9a55'], [.7, '#6a9a4a'], [.8, '#6f8a5a'], [1, '#8f9a80']].forEach(([p, cc]) => land.addColorStop(p, cc));
+    x.save(); x.beginPath(); EARTH_LAND.forEach(sub); x.fillStyle = land; x.fill(); x.clip();
+    /* 사막·고원(부드러운 가장자리) [경도, 위도, 가로°, 세로°] */
+    [[8, 23, 30, 9], [-6, 21, 12, 6], [29, 24, 9, 7], [47, 23, 9, 7], [58, 31, 8, 4], [100, 42, 18, 5], [64, 42, 11, 5], [86, 34, 11, 4], [132, -25, 15, 8], [21, -24, 6, 5], [-112, 35, 7, 5], [-69, -24, 3, 9], [-68, -45, 4, 5]].forEach(([l, b, rl, rb]) => {
+      x.save(); x.translate(X(l), Y(b)); x.scale(rl / 360 * W, rb / 180 * H); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(214,184,120,.92)'); g.addColorStop(.6, 'rgba(204,176,116,.6)'); g.addColorStop(1, 'rgba(204,176,116,0)'); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); });
+    for (let i = 0; i < 2600; i++) { x.fillStyle = R() < .5 ? 'rgba(20,40,20,.16)' : 'rgba(230,230,190,.1)'; x.fillRect(R() * W, R() * H, 2 + R() * 4, 1 + R() * 2); }   // 산·숲의 결
+    x.restore();
+    /* 얼음: 그린란드 · 남극 대륙 · 북극 바다 얼음 */
+    x.fillStyle = '#e9f1f7'; x.beginPath(); sub(EARTH_LAND[3]); x.fill();
+    x.beginPath(); x.moveTo(0, H); [[-180, -78], [-150, -76], [-120, -73], [-90, -72], [-75, -70], [-65, -64], [-60, -70], [-40, -77], [-20, -72], [0, -70], [30, -69], [60, -67], [90, -66], [120, -66], [150, -68], [170, -72], [180, -78]].forEach(([l, b]) => x.lineTo(X(l), Y(b))); x.lineTo(W, H); x.closePath(); x.fill();
+    x.globalAlpha = .8; for (let l = -180; l < 180; l += 6) { x.beginPath(); x.ellipse(X(l), 0, 22, Y(81 - R() * 4), 0, 0, Math.PI * 2); x.fill(); } x.globalAlpha = 1;
+    /* 구름: 적도 띠 · 중위도 폭풍 띠에 많이 */
+    for (let i = 0; i < 260; i++) {
+      const u = R(), b = u < .35 ? (R() * 2 - 1) * 9 + 4 : u < .8 ? (R() < .5 ? -1 : 1) * (38 + R() * 24) : (R() * 2 - 1) * 70, l = R() * 360 - 180, w = 10 + R() * 46, h = 2.5 + R() * 6;
+      x.fillStyle = `rgba(255,255,255,${(.14 + R() * .3).toFixed(2)})`;
+      for (const o of [0, -W, W]) { x.beginPath(); x.ellipse(X(l) + o, Y(b), w, h, (R() - .5) * .5, 0, Math.PI * 2); x.fill(); }
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (Sky3D._etex = t);
+  }
   static put(l, p) {                        // 굵은 선의 좌표를 그 자리에서 바꾼다(프레임마다 새 버퍼를 만들지 않게)
     const at = l.geometry.attributes, d = at.instanceStart.data, a = d.array, n = a.length / 6;
     for (let i = 0; i < n; i++) { const j = i * 3, q = i * 6; a[q] = p[j]; a[q + 1] = p[j + 1]; a[q + 2] = p[j + 2]; a[q + 3] = p[j + 3]; a[q + 4] = p[j + 4]; a[q + 5] = p[j + 5]; }
@@ -7621,16 +7683,25 @@ class Sky3D {
       bright: STARS.map(s => mkStar(s.id, s.name.replace(/\(.*\)/, ''), s.pc, S3.dir[s.id][0], S3.dir[s.id][1], col(s.col))),
     };
 
-    /* 지구(화면 px 크기 그대로) · 1월·7월 자리 */
-    this.eDot = dot([{ x: 0, y: 0, z: 0, size: 24, color: col('--earth-1'), a: .9 }, { x: 0, y: 0, z: 0, size: 8, color: '#ffffff', a: 1 }]); sc.add(this.eDot);
-    this.eJan = dot([{ x: S3.R, y: 0, z: 0, size: 11, color: cA, a: 1 }]); this.eJul = dot([{ x: -S3.R, y: 0, z: 0, size: 11, color: cB, a: 1 }]); sc.add(this.eJan, this.eJul);
-    this.lbE = st.label('지구', { cls: 'big', anchor: 'bottom', dy: 10 });
+    /* 태양(가운데) · 지구 공전 궤도 · 지구 — 크기는 화면 px로 맞춘다(icons). 빛은 태양 자리에서 나와 지구의 낮·밤이 보인다 */
+    sc.add(new T3.AmbientLight(0xa9c2ff, .6), new T3.PointLight(0xfff3dc, 3.1, 0, 0));   // 밤쪽도 대륙이 흐리게 보이게
+    const sun = this.sun = new T3.Group();
+    sun.add(new T3.Mesh(new T3.SphereGeometry(1, 32, 24), new T3.MeshBasicMaterial({ color: col('--sun-1') })), Stage3D.glow(col('--sun-1'), 3.4, { opacity: .9 }), Stage3D.glow(col('--sun-2'), 6.5, { opacity: .85 }), Stage3D.glow(col('--sun-3'), 12, { opacity: .3 }));
+    sc.add(sun);
+    this.orb = fd(st.ring(S3.Ro, { color: col('--orbit'), width: 1.4, opacity: .75, dashed: true, dash: .07, gap: .06, seg: 120 })); this.orb.renderOrder = 3; sc.add(this.orb);
+    const earth = this.earth = new T3.Group(), eSpin = new T3.Group(), eTilt = new T3.Group();
+    eSpin.rotation.y = rad(125); eSpin.add(new T3.Mesh(new T3.SphereGeometry(1, 48, 32), new T3.MeshStandardMaterial({ map: Sky3D.earthTex(), roughness: .82, metalness: 0 })));   // 동아시아가 카메라 쪽
+    eTilt.rotation.z = rad(-23.4); eTilt.add(eSpin);                                     // 자전축 기울기
+    earth.add(eTilt, Stage3D.glow(col('--earth-1'), 3.6, { opacity: .38 })); earth.position.x = S3.Ro; sc.add(earth);
+    this.eJan = dot([{ x: S3.Ro, y: 0, z: 0, size: 11, color: cA, a: 1 }]); this.eJul = dot([{ x: -S3.Ro, y: 0, z: 0, size: 11, color: cB, a: 1 }]); sc.add(this.eJan, this.eJul);
+    this.lbE = st.label('지구', { cls: 'big', anchor: 'right', dx: 16 });
+    this.lbSun = st.label('태양', { anchor: 'bottom', dy: 18, pos: V(0, 0, 0) });
 
     /* ‘지구에서’ 시점의 지구: 카메라가 지구 자리에 있으므로 무대 맨 아래의 낮은 둥근 호(③과 같은 모양)로 보인다 */
     const ea = this.eArc = document.createElement('div'); ea.className = 'o3d-earth'; ea.setAttribute('aria-hidden', 'true');
     ea.innerHTML = '<svg><defs><linearGradient id="s3dEarthG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col('--earth-1') + '"/><stop offset="1" stop-color="' + col('--earth-2') + '"/></linearGradient></defs><path fill="url(#s3dEarthG)" stroke="' + col('--earth-1') + '" stroke-width="1.5"/></svg><span>지구에서 본 하늘</span>';
     st.ui.insertBefore(ea, st.ui.firstChild);
-    const note = this.note = document.createElement('div'); note.className = 'o3d-note'; note.textContent = '거리는 실제 비율 · 방향과 지구 공전 궤도는 보기 쉽게 그림'; st.ui.appendChild(note);
+    const note = this.note = document.createElement('div'); note.className = 'o3d-note'; note.textContent = '거리는 실제 비율 · 별의 방향과 태양·지구는 보기 쉽게 그림'; st.ui.appendChild(note);
 
     /* 시점 단추 · 거리 범위 단추 · 처음 시점 */
     this.chips = st.chips([{ id: 'tilt', label: '비스듬히', title: '비스듬히 내려다보기' }, { id: 'top', label: '위에서', title: '위에서 내려다보기(거리 지도)' }, { id: 'earth', label: '지구에서', title: '지구에서 별 쪽 하늘 보기 — 사진과 같은 모습' }], id => this.setMode(id), { active: 'tilt', where: 'tl', label: '시점' });
@@ -7683,7 +7754,7 @@ class Sky3D {
   }
   fit() {
     const st = this.st; if (!st || !st.w || st.w < 8 || st.h < 8 || !this.lab) return;
-    const rad = Stage3D.rad, list = S3.rings[this.ringId()], R = list[list.length - 1], pts = [[0, 0, 0], [S3.R, 0, 0], [-S3.R, 0, 0]];
+    const rad = Stage3D.rad, list = S3.rings[this.ringId()], R = list[list.length - 1], pts = [[0, 0, 0], [S3.Ro, 0, 0], [-S3.Ro, 0, 0], [0, 0, S3.Ro]];
     for (let a = S3.fan[0]; a <= S3.fan[1]; a += 10) pts.push([R * Math.cos(rad(a)), 0, R * Math.sin(rad(a))]);
     for (const s of this.set()) if (s.d <= R * 1.02) pts.push([s.pos.x, s.pos.y, s.pos.z]);
     if (this.gaia) { const f = S3.gaiaFar, w = f * Math.tan(rad(14)), h = f * Math.tan(rad(7)); pts.push([-w, h, -f], [w, h, -f], [-w, -h, -f], [w, -h, -f]); }   // 먼 별 무리는 가운데만 넣어 맞춘다(별 A·B가 크게 보이게)
@@ -7751,7 +7822,22 @@ class Sky3D {
     if (this.ex !== this.exT) { this.ex += (this.exT - this.ex) * Math.min(1, dt * 9); if (Math.abs(this.exT - this.ex) < 2e-4) this.ex = this.exT; live = true; }
     if (this.cam === 'follow') this.follow();
     if (live) this.place();
+    this.icons();
     return live;
+  }
+  /* 태양·지구를 화면 px 크기로: 궤도가 화면에서 몇 px로 보이는지에 따라(멀리 볼수록 작게, 최소 크기는 남김) */
+  icons() {
+    const st = this.st, cam = st.camera; if (!st.h || !this.sun.visible) return;
+    cam.updateMatrixWorld(); const inv = this._inv || (this._inv = new THREE.Matrix4()), v = this._v || (this._v = new THREE.Vector3()); inv.copy(cam.matrixWorld).invert();
+    const t = 2 * Math.tan(Stage3D.rad(cam.fov) / 2) / st.h, wpx = p => Math.max(1e-6, -v.copy(p).applyMatrix4(inv).z) * t;   // 그 자리에서 화면 1 px의 길이
+    const nar = st.w <= 600, ws = wpx(this.sun.position), oPx = S3.Ro / ws;
+    const sPx = clamp(oPx * .55, 7, nar ? 15 : 20), ePx = clamp(oPx * .8, 9, nar ? 22 : 30);
+    this.sun.scale.setScalar(ws * sPx / 2); this.earth.scale.setScalar(wpx(this.earth.position) * ePx / 2);
+    /* 궤도가 화면에서 작으면(멀리 볼 때 · 좁은 화면) 지구가 태양에 겹치므로 이름표를 하나로 합쳐 아래에 둔다 */
+    const cmp = oPx < 15, xe = this.earth.position.x;
+    if (cmp !== this._cmp) { this._cmp = cmp; this.lbE.set(cmp ? '태양 · 지구' : '지구'); }
+    if (cmp) { this.lbE.at(0, 0, 0); this.lbE.anchor = 'bottom'; this.lbE.dx = 0; this.lbE.dy = Math.max(sPx, ePx) * .7 + 8; this.lbSun.show(false); }
+    else { this.lbE.at(xe, 0, 0); this.lbE.anchor = xe >= 0 ? 'right' : 'left'; this.lbE.dx = (xe >= 0 ? 1 : -1) * (ePx / 2 + 6); this.lbE.dy = 0; this.lbSun.dy = sPx * .7 + 8; }
   }
 
   /* ── 상태 → 장면 ── */
@@ -7770,7 +7856,9 @@ class Sky3D {
     if (k !== this._k) { this._k = k; for (const [o, op, keep] of this.fade) o.material.opacity = op * (1 - (1 - keep) * k); }
     for (const [id, r] of Object.entries(this.rings)) { const on = id === rid && k < .98; r.g.visible = on; r.lbs.forEach(l => l.show(on && far)); }
     this.bg.position.x = ex * k; this.gFar.position.x = ex * k; this.gFar.visible = gaia; this.lbFar.show(gaia && far);
-    this.eDot.position.x = ex; this.eDot.visible = far; this.lbE.show(far); this.lbE.at(ex, 0, 0);
+    const exd = ex * S3.Ro / S3.R, ico = k < .35;                    // 그림 속 지구 자리(궤도 위 1월 = 오른쪽 · 7월 = 왼쪽)
+    this.sun.visible = this.earth.visible = this.orb.visible = ico; this.earth.position.x = exd;
+    this.lbE.show(ico); this.lbSun.show(ico && !this._cmp);                    // 이름표 자리·글은 icons()가 맞춘다
     this.eJan.visible = this.eJul.visible = far && overlay;
     this.eArc.classList.toggle('is-on', !far); if (!far) { this.arcAt(this.st.w / 2); const t = `지구에서 본 하늘 · ${show === 'jul' ? '7월' : '1월'}`; const sp = this.eArc.querySelector('span'); if (sp.textContent !== t) sp.textContent = t; }
     this.rChips.el.style.display = gaia || !far ? 'none' : '';
@@ -7782,11 +7870,11 @@ class Sky3D {
         st.all.forEach(o => { o.visible = inR; });
         if (!inR) { st.lb.show(false); st.rA.show(false); st.rB.show(false); continue; }
         const isT = tg.includes(st), r = rec(st.id);
-        Sky3D.put(st.sight, [ex, 0, 0, st.pos.x, st.pos.y, st.pos.z]); st.sight.visible = far && !(isT && overlay);
+        Sky3D.put(st.sight, [exd, 0, 0, st.pos.x, st.pos.y, st.pos.z]); st.sight.visible = far && !(isT && overlay);
         st.sight.material.opacity = (isT ? .9 : .28) * (1 - k);
         st.drop.visible = st.ft.visible = far;
         const lit = isT && overlay && far; st.jan.visible = st.jul.visible = lit;
-        if (lit) { Sky3D.put(st.jan, [S3.R, 0, 0, st.pos.x, st.pos.y, st.pos.z]); Sky3D.put(st.jul, [-S3.R, 0, 0, st.pos.x, st.pos.y, st.pos.z]); }
+        if (lit) { Sky3D.put(st.jan, [S3.Ro, 0, 0, st.pos.x, st.pos.y, st.pos.z]); Sky3D.put(st.jul, [-S3.Ro, 0, 0, st.pos.x, st.pos.y, st.pos.z]); }
         const ghost = isT && overlay && !far; st.gh.visible = ghost; st.rA.show(ghost); st.rB.show(ghost); st.lb.anchor = ghost ? 'left' : 'right'; st.lb.dx = ghost ? -17 : 10;   // 7월 고리는 늘 오른쪽에 생기므로 이름표는 왼쪽으로
         st.pt.material.uniforms.uScale.value = isT ? 1.3 : 1;
         const tx = far && r ? `${st.name} ${distTxt(r)}` : isT && far ? `${st.name} · 거리 ?` : st.name;
@@ -7798,11 +7886,11 @@ class Sky3D {
     }
     this.st.invalidate();
   }
-  /* 겹치는 이름표 정리: 고른 별 → 지구 → 가까운 별부터 → 거리 고리 글 */
+  /* 겹치는 이름표 정리: 고른 별 → 지구 → 태양 → 가까운 별부터 → 거리 고리 글 */
   declutter() {
     if (!this.on || !this.lab) return;
     const tg = this.targets(), set = this.set().slice().sort((a, b) => (tg.includes(b) - tg.includes(a)) || a.d - b.d);
-    this.st.declutter([...set.filter(s => tg.includes(s)).map(s => s.lb), this.lbE, ...set.filter(s => !tg.includes(s)).map(s => s.lb), this.lbFar, ...this.rings[this.ringId()].lbs]);
+    this.st.declutter([...set.filter(s => tg.includes(s)).map(s => s.lb), this.lbE, this.lbSun, ...set.filter(s => !tg.includes(s)).map(s => s.lb), this.lbFar, ...this.rings[this.ringId()].lbs]);
   }
   /* 무대 맨 아래 지구 호(③ Orbit3D.arcGeom과 같은 모양) */
   arcGeom() { const w = this.st.w, W = Math.round(w * 1.6), H = w <= 600 ? 22 : 30; return { W, H, d: `M0 ${H + 2}L0 ${H}Q${W / 2} ${-H + 2} ${W} ${H}L${W} ${H + 2}Z` }; }
@@ -8846,7 +8934,7 @@ function openHelp() {
     <li>시차 측정 판: 구멍 사이 80 mm, 구멍에서 번호 눈금까지 180 mm, 별 모형 (가) 128 mm · (나) 62 mm. 각도기는 1° 단위로 읽어요.</li>
     <li>연주 시차 화면은 별을 태양–지구 거리의 1.4~4.4배에 둔 <b>확대 모형</b>이에요. 실제로 태양 다음으로 가까운 별도 약 27만 배 떨어져 있어 시차가 1.54″(연주 시차 0.77″)밖에 되지 않아요 — ‘실제 거리로 보기’에서 확인할 수 있어요. 별은 지구 공전 궤도면 위에 있다고 두어 좌우로만 오가요.${can3d() ? ' 3D 보기의 ‘아주 멀리 있는 별들 쪽’ 판은 먼 별들이 보이는 방향을 나타낸 것이고, 실제로 그 자리에 벽이 있는 것은 아니에요. 태양·지구·별의 크기도 보기 쉽게 키워 그렸어요.' : ''}</li>
     <li>6개월 간격 사진: 사진의 가로는 2.4″, 눈금 한 칸은 0.1″예요. 1월과 7월 사이에 별이 옮겨 간 각(시차)을 0.01″ 단위로 읽고, 0.02″보다 작으면 재기 어렵다고 두었어요(지상 관측 정밀도 약 0.01″를 바탕으로 한 교육용 기준). 별 자체의 움직임(고유 운동)은 빼고 연주 시차만 나타냈어요. 별 A·B는 교과서 활동을 위한 가상의 별이에요.</li>
-    ${canSky3d() ? '<li>3D 거리 보기: 지구에서 별까지의 거리는 실제 비율(1 pc 단위)이에요. 별들이 보이는 방향은 한 화면에 들어오게 모아 그렸고(실제 하늘의 방향과 다름), 지구 공전 궤도는 아주 크게 그렸어요 — 실제 1 AU는 1 pc의 약 20만분의 1이에요. 가이아 사진의 먼 별들은 실제로는 훨씬 더 멀어요.</li>' : ''}
+    ${canSky3d() ? '<li>3D 거리 보기: 지구에서 별까지의 거리는 실제 비율(1 pc 단위)이에요. 별들이 보이는 방향은 한 화면에 들어오게 모아 그렸고(실제 하늘의 방향과 다름), 태양(가운데)·지구와 지구 공전 궤도는 아주 크게 그렸어요 — 실제 1 AU는 1 pc의 약 20만분의 1이에요. 가이아 사진의 먼 별들은 실제로는 훨씬 더 멀어요.</li>' : ''}
     <li>밝은 별의 연주 시차는 히파르코스·가이아 관측값이에요 — 프록시마 센타우리 0.768″, 시리우스 0.379″, 알타이르 0.195″, 베가 0.130″, 아크투루스 0.089″, 알데바란 0.049″, 스피카 0.013″, 북극성 0.0075″. 1 pc = 연주 시차 1″인 별까지의 거리 ≈ 3.26광년.</li></ul>
     <h3>기록과 개인정보</h3>
     <p>정보는 서버로 전송되지 않아요. 기본적으로 현재 브라우저 세션에서만 사용하며, ‘이 기기에서 이어하기’를 선택한 경우에만 이 기기에 저장됩니다. 테마 설정만 이 기기에 남아요.</p>
