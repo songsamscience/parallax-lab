@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.1.1">
+<meta name="version" content="2.2">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
@@ -34,7 +34,7 @@
   /* 우주·밤하늘 장면 위 */
   --space-0:#03060e;--space-1:#0a1326;--space-2:#13203a;--space-grid:#2a3a58;
   --on-stage-1:#eef2f8;--on-stage-2:#aab7ca;--stage-chip-bg:#0a1326;
-  --a-glow:#62bdf0;--b-glow:#f2ac48;--px-glow:#ef93d3;
+  --a-glow:#62bdf0;--b-glow:#f2ac48;--px-glow:#ef93d3;--ann-glow:#7ed67b;
   --star-1:#fff6d8;--star-2:#ffe29a;--star-hot:#cfe2ff;--star-red:#ffb08a;--bgstar:#c9d3e6;
   --sun-1:#fff3c0;--sun-2:#ffb547;--sun-3:#f07a1e;--earth-1:#7fd0ff;--earth-2:#2f7fc6;--earth-land:#6fbf73;--orbit:#8fa3c0;
   /* 시차 측정 판(종이) */
@@ -65,7 +65,7 @@
   --accent:#e9eef6;--accent-strong:#ffffff;--accent-soft:#1f2a3d;--on-accent:#090e1a;
   --focus:#e9eef6;--scrim:#02060dcc;
   --ok:#6fdcae;--ok-soft:#1b3a33;--warn:#ffcf5c;--warn-soft:#3d3622;--danger:#ff9d8a;--danger-soft:#3d2320;--rev-soft:#18304c;
-  --a:#62bdf0;--b:#f2ac48;--px:#ec8fd0;--a-soft:#62bdf026;--b-soft:#f2ac4826;--px-soft:#ec8fd022;
+  --a:#62bdf0;--b:#f2ac48;--px:#ec8fd0;--ann:#74cf72;--a-soft:#62bdf026;--b-soft:#f2ac4826;--px-soft:#ec8fd022;
   --map-bg:#0c1322;--map-floor:#141d30;--map-wall:#3a4a63;--map-thing:#24324a;--map-thing-2:#30405b;--map-ink:#c6d1e0;--map-green:#18302a;--map-green-2:#1f3b31;
   --track:#1c2638;
   --shadow-color:222 45% 3%;
@@ -83,7 +83,7 @@
   --accent:#17243a;--accent-strong:#0b1526;--accent-soft:#e3e8f0;--on-accent:#ffffff;
   --focus:#17243a;--scrim:#0b1a2680;
   --ok:#11775a;--ok-soft:#d8f0e2;--warn:#8a5a00;--warn-soft:#fff2c8;--danger:#b3261e;--danger-soft:#fde4e1;--rev-soft:#dcebf8;
-  --a:#0b6fb0;--b:#b35f00;--px:#a3337a;--a-soft:#0b6fb01f;--b-soft:#b35f001f;--px-soft:#a3337a1a;
+  --a:#0b6fb0;--b:#b35f00;--px:#a3337a;--ann:#2e7d32;--a-soft:#0b6fb01f;--b-soft:#b35f001f;--px-soft:#a3337a1a;
   --map-bg:#f6f8fb;--map-floor:#eef1f5;--map-wall:#8d9bb0;--map-thing:#dfe5ee;--map-thing-2:#c9d2df;--map-ink:#2b3a52;--map-green:#e2efdc;--map-green-2:#cfe5c6;
   --track:#e3e8f0;
   --shadow-color:215 30% 22%;
@@ -93,7 +93,7 @@
   --edge-hi:0 0 #0000;
 }
 /* 인쇄용 상황 그림: 밤하늘 장면도 흰 바탕으로 */
-:root[data-print]{--space-0:#ffffff;--space-1:#ffffff;--space-2:#eef1f5;--space-grid:#c8d0dc;--on-stage-1:#14223a;--on-stage-2:#46566e;--stage-chip-bg:#eef1f6;--star-1:#1c2a40;--star-2:#c98a00;--star-hot:#3b6fd0;--star-red:#c0503a;--bgstar:#7d8aa0;--a-glow:#0b6fb0;--b-glow:#b35f00;--px-glow:#a3337a;--orbit:#7d8aa0;--stage-2:#eef1f5;--stage:#ffffff}
+:root[data-print]{--space-0:#ffffff;--space-1:#ffffff;--space-2:#eef1f5;--space-grid:#c8d0dc;--on-stage-1:#14223a;--on-stage-2:#46566e;--stage-chip-bg:#eef1f6;--star-1:#1c2a40;--star-2:#c98a00;--star-hot:#3b6fd0;--star-red:#c0503a;--bgstar:#7d8aa0;--a-glow:#0b6fb0;--b-glow:#b35f00;--px-glow:#a3337a;--ann-glow:#2e7d32;--orbit:#7d8aa0;--stage-2:#eef1f5;--stage:#ffffff}
 /* ③ 마감 기본층 */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;accent-color:var(--accent);height:100%}
@@ -179,8 +179,9 @@ main{position:relative;overflow:auto;padding:10px 16px 14px;min-width:0;outline:
 .stage.is-3d>svg.scene{display:none}
 .o3d .s3d-label.a{color:var(--a-glow)}
 .o3d .s3d-label.b{color:var(--b-glow)}
-.o3d .s3d-label.px{color:var(--px-glow)}
+.o3d .s3d-label.px{color:var(--px-glow)}.o3d .s3d-label.ann{color:var(--ann-glow)}
 .o3d .s3d-label.pill{padding:3px 8px}
+.o3d .s3d-label.ring{width:26px;height:26px;padding:0;border:2px solid currentColor;border-radius:50%;text-shadow:none}   /* ④ 3D ‘지구에서’ 겹쳐 보기: 1월(파랑)·7월(주황) 자리 고리 */
 .o3d-note{position:absolute;left:12px;bottom:14px;font:500 12px/1.3 var(--font-ui);color:var(--s3d-fg2);text-shadow:0 0 4px var(--s3d-halo),0 1px 2px var(--s3d-halo);white-space:nowrap}
 .o3d-earth{position:absolute;left:0;bottom:0;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 0 6px rgba(127,208,255,.45))}   /* ‘지구에서’ 시점: 무대 맨 아래 지구 호 */
 .o3d-earth.is-on{opacity:1}
@@ -278,7 +279,7 @@ input[type=range]{cursor:pointer}
 .meter span{display:block;font:600 12px/1.25 var(--font-ui);color:var(--text-2)}
 .meter b{font:800 20px/1.3 var(--font-ui);color:var(--text-1);font-variant-numeric:tabular-nums}
 .meter small{font:700 12px/1 var(--font-ui);color:var(--text-2);margin-left:2px}
-.meter.a{box-shadow:inset 3px 0 0 var(--a)}.meter.b{box-shadow:inset 3px 0 0 var(--b)}.meter.p{box-shadow:inset 3px 0 0 var(--px)}
+.meter.a{box-shadow:inset 3px 0 0 var(--a)}.meter.b{box-shadow:inset 3px 0 0 var(--b)}.meter.p{box-shadow:inset 3px 0 0 var(--px)}.meter.ann{box-shadow:inset 3px 0 0 var(--ann)}
 /* 연주 시차 화면 관측 노트(v2.0): 이름 왼쪽·값 오른쪽 한 줄 카드로 낮춰 1366×768에서 ‘실제 거리로 보기’까지 스크롤 없이 보이게 */
 .lab-orbit .meter{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:40px;padding:6px 8px 6px 11px}
 .lab-orbit .meter b{font-size:18px;white-space:nowrap}
@@ -5836,7 +5837,7 @@ void main() {
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '2.1.1', APP_DATE = '2026-12-09';
+const APP_VERSION = '2.2', APP_DATE = '2026-12-20';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}, "P5": {"w": 960, "h": 638}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -6494,7 +6495,7 @@ class EverydayLab extends Scene {
   observe() {
     const S = this.S, ox = this.ox, cls = this.s.scene === 'class';
     const atEnd = this.s.view === 'pair' || Math.abs(ox - S.A) < .06 || Math.abs(ox - S.B) < .06;
-    const ex = `시차 ${f0(this.parallax())}° · ${S.obj}까지 ${f1(this.d)} m`;
+    const ex = `A·B ${S.where}에서 ${S.obj}${josa(S.obj, '을', '를')} 보는 방향이 ${f0(this.parallax())}° 달라요. 이 각이 시차예요. (${S.obj}까지 ${f1(this.d)} m)`;
     const pair = cls ? `A 자리에서는 선생님이 ${this.hideClause(S.A, false)}, B 자리에서는 ${this.hideClause(S.B, true)}.`
       : `A 의자에서는 표지판이 ${this.campWhere(S.A)}에, B 의자에서는 ${this.campWhere(S.B)}에 보여요.`;
     if (atEnd) return { obs: pair, ex };
@@ -7030,11 +7031,11 @@ class OrbitLab extends Scene {
       const r1 = mini ? 26 : 38, r2 = mini ? 17 : 26;
       h += `<path d="${smallArc(cx, cy, r1, aA, aB)}" fill="none" stroke="${T('--px-glow')}" stroke-width="3" stroke-linecap="round"/>`;
       h += `<line${A({ x1: cx, y1: cy, x2: Sx, y2: Sy, stroke: T('--on-stage-2'), 'stroke-opacity': .6, 'stroke-dasharray': '1 4' })}/>`;
-      h += `<path d="${smallArc(cx, cy, r2, aS, aA)}" fill="none" stroke="${T('--px-glow')}" stroke-width="5" stroke-opacity=".55" stroke-linecap="round"/>`;
+      h += `<path d="${smallArc(cx, cy, r2, aS, aA)}" fill="none" stroke="${T('--ann-glow')}" stroke-width="4.5" stroke-linecap="round"/>`;   // 연주 시차(시차의 절반)는 초록 — 분홍 시차 호와 구별
       if (!mini) {
         const p = this.parX();
         h += label(cx - r1 - 10, cy + r1 * .55 + 22, `시차 ${fmtAngle(p)}`, { anchor: 'end', fill: T('--px-glow'), halo: T('--space-1'), cls: 't15 num' });
-        h += label(cx + r1 + 10, cy + r1 * .55 + 22, `연주 시차 ${fmtAngle(p / 2)}`, { anchor: 'start', fill: T('--px-glow'), halo: T('--space-1'), cls: 't15 num' });
+        h += label(cx + r1 + 10, cy + r1 * .55 + 22, `연주 시차 ${fmtAngle(p / 2)}`, { anchor: 'start', fill: T('--ann-glow'), halo: T('--space-1'), cls: 't15 num' });
       }
     }
     // 별 X · Y
@@ -7116,7 +7117,7 @@ class Orbit3D {
       st._kick = () => { if (!inLoop) kick0(); }; }
     const ct = st.controls; ct.minAzimuthAngle = Orbit3D.rad(-105); ct.maxAzimuthAngle = Orbit3D.rad(105);
     this.lim = { a0: ct.minAzimuthAngle, a1: ct.maxAzimuthAngle, p0: ct.minPolarAngle, p1: ct.maxPolarAngle, r0: ct.minDistance, r1: ct.maxDistance };
-    const sc = st.scene, cA = col('--a-glow'), cB = col('--b-glow'), cP = col('--px-glow'), c1 = col('--on-stage-1'), c2 = col('--on-stage-2');
+    const sc = st.scene, cA = col('--a-glow'), cB = col('--b-glow'), cP = col('--px-glow'), cN = col('--ann-glow'), c1 = col('--on-stage-1'), c2 = col('--on-stage-2');
     const basic = (c, op) => new T3.MeshBasicMaterial({ color: c, transparent: op != null, opacity: op == null ? 1 : op, depthWrite: op == null, side: T3.DoubleSide });
 
     /* 빛: 태양 자리의 점광원(거리와 무관한 세기) + 아주 약한 둘레 빛 */
@@ -7179,9 +7180,9 @@ class Orbit3D {
     const dotG = new T3.SphereGeometry(.06, 16, 12), ring2G = new T3.RingGeometry(.15, .185, 48);
     const hit = (c, big, sm) => { const g = new T3.Group(), d = new T3.Mesh(dotG, new T3.MeshBasicMaterial({ color: c })); if (sm) d.scale.setScalar(sm); g.add(d); if (big) g.add(new T3.Mesh(ring2G, basic(c, .95))); g.position.z = zb; sc.add(g); return g; };      // 벽 판 위 그대로(z = zb) — ‘지구에서’ 시점에서 별 X와 화면 가로 좌표가 정확히 같게(벽은 깊이를 쓰지 않아 겹쳐 깜박이지 않음)
     this.hCur = hit(c1, false, .8); this.hA = hit(cA, true); this.hB = hit(cB, true); this.hYA = hit(cA, false, .7); this.hYB = hit(cB, false, .7);
-    /* 시차(분홍 호)와 연주 시차(굵고 옅은 반쪽 호) */
+    /* 시차(분홍 호)와 연주 시차(초록 반쪽 호) */
     this.lAxis = fd(L2(2, { color: c2, width: 1.2, opacity: .6, dashed: true, dash: .03, gap: .1 }));
-    this.arc = fd(L2(25, { color: cP, width: 3, order: 5 })); this.arc2 = fd(L2(13, { color: cP, width: 5, opacity: .55, order: 4 }));
+    this.arc = fd(L2(25, { color: cP, width: 3, order: 5 })); this.arc2 = fd(L2(13, { color: cN, width: 4.5, order: 4 }));
 
     /* 이름표(HTML) */
     const lb = (t, o) => st.label(t, o);
@@ -7193,7 +7194,7 @@ class Orbit3D {
     this.lbWall = lb('아주 멀리 있는 별들 쪽', { cls: 'dim', pos: V(0, O3.wy1 + .06, zb), anchor: 'top', dy: -2 });      // 벽 위 가장자리 바로 위(벽 위의 자리 이름표와 겹치지 않게)
     this.lbX1 = lb('X₁', { cls: 'big a', anchor: 'top', dy: -3 }); this.lbX2 = lb('X₂', { cls: 'big b', anchor: 'top', dy: -3 });
     this.lbY1 = lb('Y₁', { cls: 'a', anchor: 'top', dy: -3 }); this.lbY2 = lb('Y₂', { cls: 'b', anchor: 'top', dy: -3 });
-    this.lbPar = lb('', { cls: 'num px', anchor: 'left', dx: -4 }); this.lbAnn = lb('', { cls: 'num px', anchor: 'right', dx: 4 });
+    this.lbPar = lb('', { cls: 'num px', anchor: 'left', dx: -4 }); this.lbAnn = lb('', { cls: 'num ann', anchor: 'right', dx: 4 });
     /* ‘지구에서’ 시점의 지구: 카메라가 지구 자리에 있으므로 3D 구 대신 무대 맨 아래의 낮은 둥근 호(HTML/SVG)로 보인다 */
     const ea = this.eArc = document.createElement('div'); ea.className = 'o3d-earth'; ea.setAttribute('aria-hidden', 'true');
     ea.innerHTML = '<svg><defs><linearGradient id="o3dEarthG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col('--earth-1') + '"/><stop offset="1" stop-color="' + col('--earth-2') + '"/></linearGradient></defs><path fill="url(#o3dEarthG)" stroke="' + col('--earth-1') + '" stroke-width="1.5"/></svg><span>지구에서 본 하늘</span>';
@@ -7344,7 +7345,7 @@ class Orbit3D {
     /* 별 X가 한 해 동안 오가는 범위(벽 위 점선) */
     const tk = String(s.dX);
     if (tk !== this.trailKey) { this.trailKey = tk; let lo = 1e9, hi = -1e9; for (let i = 0; i <= 48; i++) { const v = L.appX(L.earthAt(i / 4), X); if (v < lo) lo = v; if (v > hi) hi = v; } put(this.lTrail, [lo, 0, zb, hi, 0, zb]); }
-    /* 시차 ∠AXB(분홍 호)와 연주 시차(절반) — 평면 그림과 같은 규칙 */
+    /* 시차 ∠AXB(분홍 호)와 연주 시차(절반, 초록 호) — 평면 그림과 같은 규칙 */
     this.arc.visible = this.arc2.visible = this.lAxis.visible = both; this.lbPar.show(both && k < .5); this.lbAnn.show(both && k < .5);
     if (both) {
       const p = L.parX(), al = Orbit3D.rad(p / 2), r1 = .56, r2 = .38, a1 = [], a2 = [];
@@ -7436,7 +7437,8 @@ class SkyLab extends Scene {
     return ch;
   }
   /* ── 그리기 ── */
-  draw() { this.dirty = false; this.gPh.innerHTML = this.drawPhoto(); this.gIn.innerHTML = this.mini && !this.o.inset ? '' : this.drawInset(); }
+  /* onDraw: 3D 거리 보기(Sky3D)가 같은 상태를 읽어 다시 그린다. noSvg: 3D 보기 동안에는 가려진 사진을 다시 만들지 않는다 */
+  draw() { this.dirty = false; if (!this.noSvg) { this.gPh.innerHTML = this.drawPhoto(); this.gIn.innerHTML = this.mini && !this.o.inset ? '' : this.drawInset(); } if (this.onDraw) this.onDraw(); }
   starBlob(x, y, mag, col, ring) {
     const P = this.P, k = this.kas, core = Math.max(2.2, SKY.blur * k * (1.25 - clamp(mag, -1.5, 11) * .05)), glow = core * (mag < 1 ? 4.2 : 3.2);
     const g = col === '--star-hot' ? 'sgh' : col === '--star-red' ? 'sgr' : 'sg';
@@ -7518,6 +7520,7 @@ class SkyLab extends Scene {
     return h;
   }
   observe() {
+    if (this.noSvg && this.view3d) return this.view3d.observe();          // 3D 거리 보기
     const ts = this.targets(), show = this.shownPhoto();
     if (this.s.mode === 'gaia') {
       if (show === 'overlay') return { obs: `두 사진을 겹치면 먼 별들은 그대로이고 별 A와 별 B만 옮겨 가 있어요.`, ex: ts.filter(t => this.s.meas[t.id]).map(t => `${t.name} ${fx(this.measured(t), 2)}″`).join(' · ') || '재기를 눌러 옮겨 간 각을 재어 보세요' };
@@ -7529,7 +7532,336 @@ class SkyLab extends Scene {
   }
   status() {
     const o = this.observe(), gaia = this.s.mode === 'gaia';
-    return { cond: `6개월 간격 사진 · ${gaia ? '가이아 사진 속 별 A·B' : STAR_BY[this.s.star].name} · 보기: ${({ jan: '1월 사진', jul: '7월 사진', blink: '번갈아 보기', overlay: '겹쳐 보기' })[this.s.photo]} · 눈금 한 칸 0.1″`, state: o.obs + (o.ex ? ' ' + o.ex : '') };
+    return { cond: `${this.noSvg && this.view3d ? `3D 거리 보기(${this.view3d.viewName()}) · ` : ''}6개월 간격 사진 · ${gaia ? '가이아 사진 속 별 A·B' : STAR_BY[this.s.star].name} · 보기: ${({ jan: '1월 사진', jul: '7월 사진', blink: '번갈아 보기', overlay: '겹쳐 보기' })[this.s.photo]} · 눈금 한 칸 0.1″`, state: o.obs + (o.ex ? ' ' + o.ex : '') };
+  }
+}
+
+/* ═════════════════ ④ 거리 비교 — 3D 거리 보기(Stage3D, v2.2) ═════════════════
+   SkyLab의 상태(관측 자료 gaia·bright · 고른 별 · 1월/7월 사진)와 기록(records.sky)을 읽어 그리기만 한다.
+   좌표: 지구(태양계) = 원점 근처, 별 쪽 = −z, 위 = +y. 별까지의 거리는 실제 비율(1 pc = 1)이고, 별의 방향은 보기 쉽게 모아 그린다.
+   지구 공전 궤도(반지름 S3.R)는 아주 크게 그린 모형 — 실제 1 AU는 1 pc의 약 20만분의 1이라 그대로 그리면 보이지 않는다.
+   시점: tilt 비스듬히 · top 위에서(거리 지도) · earth 지구에서(지구에서 별 쪽을 수평으로 본다 — 6개월 간격 사진과 같은 하늘).
+   ‘지구에서’ 시점에서는 먼 별들(온 하늘 · 가이아 사진의 먼 별들)을 카메라와 함께 옮겨 무한히 먼 것처럼 둔다 → 1월·7월을 바꾸면 먼 별은 그대로, 가까운 별일수록 많이 옮겨 간다. */
+const S3 = {
+  R: .32,                                   // 지구 공전 궤도 반지름(모형)
+  gaiaDeg: 11,                              // 가이아 사진 속 1″를 방향 11°로 벌려 그린다
+  gaiaFar: 18,                              // 가이아 사진의 ‘아주 먼 별들’을 둔 거리(모형 — 실제로는 훨씬 멀다)
+  dir: {                                    // 밝은 별 8개의 방향 [방위°(+ 오른쪽), 높이°] — 실제 하늘 방향이 아니라 한 화면에 모아 그린 자리
+    prox: [-16, -6], sirius: [12, 4], altair: [-6, 7], vega: [20, -4], arct: [-21, 3], alde: [5, -7], spica: [-11, -2], polaris: [15, 9],
+  },
+  rings: { gaia: [2, 4, 6, 8, 10], near: [5, 10, 15, 20, 25], far: [25, 50, 75, 100, 125, 150] },
+  fan: [220, 320],                          // 거리 고리를 그리는 부채꼴(°) — 별 쪽(−z)이 270°
+};
+class Sky3D {
+  static put(l, p) {                        // 굵은 선의 좌표를 그 자리에서 바꾼다(프레임마다 새 버퍼를 만들지 않게)
+    const at = l.geometry.attributes, d = at.instanceStart.data, a = d.array, n = a.length / 6;
+    for (let i = 0; i < n; i++) { const j = i * 3, q = i * 6; a[q] = p[j]; a[q + 1] = p[j + 1]; a[q + 2] = p[j + 2]; a[q + 3] = p[j + 3]; a[q + 4] = p[j + 4]; a[q + 5] = p[j + 5]; }
+    d.needsUpdate = true; l.geometry.computeBoundingSphere();
+  }
+  constructor() {
+    const T3 = THREE, V = (x, y, z) => new T3.Vector3(x, y, z), col = n => TOK.raw(n) || '#ffffff', rad = Stage3D.rad;
+    this.host = document.createElement('div'); this.host.className = 'o3d sky3d';
+    this.lab = null; this.on = false; this.mode = 'tilt'; this.cam = 'free'; this.k = 0; this.ck = 0; this.moved = false; this.fov0 = 40;
+    this.range = 'near'; this.ex = S3.R; this.exT = S3.R; this.onPick = null; this.fade = []; this._c = V(0, 0, 0); this._f = V(0, 0, 0); this._q = new T3.Quaternion();
+    this.views = { tilt: { theta: -22, phi: 60, r: 30, target: [0, 0, -6] }, top: { theta: 0, phi: 2.5, r: 30, target: [0, 0, -6] } };
+    const st = this.st = new Stage3D(this.host, {
+      label: '별까지의 거리 3D 장면 — 지구와 별들을 실제 거리 비율로 세운 모습',
+      fov: this.fov0, near: .01, far: 5000, view: this.views.tilt, minR: 1.5, maxR: 700, minPhi: 2, maxPhi: 90,
+      onResize: () => this.fit(), onFrame: dt => this.frame(dt), onAfterRender: () => this.declutter(),
+    });
+    /* 공용 Stage3D 우회(③ Orbit3D와 같음): 그리기 고리 안에서 _kick()이 rAF를 겹쳐 예약하지 않게 한다 */
+    { const loop0 = st._loop, kick0 = st._kick.bind(st); let inLoop = false;
+      st._loop = ts => { inLoop = true; try { loop0(ts); } finally { inLoop = false; } };
+      st._kick = () => { if (!inLoop) kick0(); }; }
+    const ct = st.controls; this.lim = { p0: ct.minPolarAngle, p1: ct.maxPolarAngle, r0: ct.minDistance, r1: ct.maxDistance };
+    const sc = st.scene, c1 = col('--on-stage-1'), c2 = col('--on-stage-2'), cA = col('--a-glow'), cB = col('--b-glow');
+    const basic = (c, op) => new T3.MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, side: T3.DoubleSide });
+    const L2 = (n, o) => { const l = st.line(new Array(n * 3).fill(0), o); l.frustumCulled = false; if (o.order == null) l.renderOrder = 2; sc.add(l); return l; };
+    const fd = (o, keep) => { this.fade.push([o, o.material.opacity, keep || 0]); return o; };   // ‘지구에서’ 시점에서 옅어지는 것 [물체, 처음 불투명도, 남는 비율]
+    const dot = (list, o) => { const p = Stage3D.stars(list, o); p.renderOrder = 6; return p; };
+
+    /* 온 하늘의 아주 먼 별(은은하게) — ‘지구에서’ 시점에서는 카메라와 함께 옮긴다 */
+    this.bg = new T3.Group(); const sky = Stage3D.stars({ n: 560, r: 1400, seed: 11, size: [1, 2.6] }, { opacity: .55 }); sky.renderOrder = -30; this.bg.add(sky); sc.add(this.bg);
+
+    /* 거리 고리(부채꼴 바닥 + 고리 + 거리 글) — 자료마다 한 벌씩 미리 만들어 두고 켜고 끈다 */
+    this.rings = {};
+    for (const [id, list] of Object.entries(S3.rings)) {
+      const g = new T3.Group(), R = list[list.length - 1], a0 = S3.fan[0], a1 = S3.fan[1];
+      const floor = fd(new T3.Mesh(new T3.CircleGeometry(R, 72, rad(360 - a1), rad(a1 - a0)), basic(c2, .07)));
+      floor.rotation.x = -Math.PI / 2; floor.renderOrder = -10; g.add(floor);
+      const lbs = [];
+      list.forEach((r, i) => {
+        const l = fd(st.ring(r, { arc: S3.fan, color: c2, width: i === list.length - 1 ? 1.6 : 1.2, opacity: .5, seg: 96 })); l.renderOrder = -9; g.add(l);
+        const a = rad(a1); lbs.push(st.label(`${r} pc`, { cls: 'dim', pos: V(r * Math.cos(a), 0, r * Math.sin(a)), anchor: 'left', dx: 5 }));
+      });
+      [a0, a1].forEach(a => { const l = fd(st.line([0, 0, 0, R * Math.cos(rad(a)), 0, R * Math.sin(rad(a))], { color: c2, width: 1, opacity: .3 })); l.renderOrder = -9; g.add(l); });
+      sc.add(g); this.rings[id] = { g, lbs };
+    }
+
+    /* 가이아 사진의 아주 먼 별들(사진 속 배경 별과 같은 구실) */
+    const gf = this.gFar = new T3.Group(), Rf = rng(23), far = [];
+    for (let i = 0; i < 110; i++) { const az = rad((Rf() * 2 - 1) * 21), el = rad((Rf() * 2 - 1) * 17), d = S3.gaiaFar * (1 + Rf() * .06), b = Rf(); far.push({ x: d * Math.sin(az) * Math.cos(el), y: d * Math.sin(el), z: -d * Math.cos(az) * Math.cos(el), size: 2 + b * 3, color: col('--bgstar'), a: .45 + b * .5 }); }
+    gf.add(Stage3D.stars(far)); sc.add(gf);
+    this.lbFar = st.label('아주 먼 별들 — 실제로는 훨씬 더 멀어요', { cls: 'dim', pos: V(0, S3.gaiaFar * Math.tan(rad(17)) + .4, -S3.gaiaFar), anchor: 'top', dy: -4 });
+
+    /* 별: 자료(gaia · bright)마다 한 벌. 지구에서 별까지 시선 · 바닥으로 내린 점선 · 바닥 점 · 1월·7월 시선 · 이름표 */
+    const mkStar = (id, name, d, az, el, c) => {
+      const pos = V(d * Math.sin(rad(az)) * Math.cos(rad(el)), d * Math.sin(rad(el)), -d * Math.cos(rad(az)) * Math.cos(rad(el))), foot = V(pos.x, 0, pos.z);
+      const pt = dot([{ x: pos.x, y: pos.y, z: pos.z, size: 26, color: c, a: .95 }, { x: pos.x, y: pos.y, z: pos.z, size: 7, color: '#ffffff', a: 1 }]);
+      const drop = fd(L2(2, { color: c2, width: 1, opacity: .55, dashed: true, dash: .12, gap: .12 })); Sky3D.put(drop, [pos.x, pos.y, pos.z, foot.x, 0, foot.z]); drop.computeLineDistances();
+      const ft = dot([{ x: foot.x, y: 0, z: foot.z, size: 5, color: c2, a: .8 }]);
+      const sight = L2(2, { color: c1, width: 1.2, opacity: .32 }), jan = fd(L2(2, { color: cA, width: 1.6, opacity: .95 })), jul = fd(L2(2, { color: cB, width: 1.6, opacity: .95 }));
+      const lb = st.label(name, { anchor: 'right', dx: 10, pos }), rA = st.label('', { cls: 'ring a', anchor: 'center', pos }), rB = st.label('', { cls: 'ring b', anchor: 'center', pos: pos.clone().add(V(2 * S3.R, 0, 0)) });
+      const gh = dot([{ x: pos.x + 2 * S3.R, y: pos.y, z: pos.z, size: 18, color: cB, a: .55 }]);
+      sc.add(pt, ft, gh);
+      return { id, name, d, pos, foot, pt, drop, ft, sight, jan, jul, lb, rA, rB, gh, all: [pt, drop, ft, sight, jan, jul, gh] };
+    };
+    this.sets = {
+      gaia: [GAIA.A, GAIA.B].map(g => mkStar(g.id, g.name, 1 / g.p, g.x * S3.gaiaDeg, g.y * S3.gaiaDeg, col('--star-2'))),
+      bright: STARS.map(s => mkStar(s.id, s.name.replace(/\(.*\)/, ''), s.pc, S3.dir[s.id][0], S3.dir[s.id][1], col(s.col))),
+    };
+
+    /* 지구(화면 px 크기 그대로) · 1월·7월 자리 */
+    this.eDot = dot([{ x: 0, y: 0, z: 0, size: 24, color: col('--earth-1'), a: .9 }, { x: 0, y: 0, z: 0, size: 8, color: '#ffffff', a: 1 }]); sc.add(this.eDot);
+    this.eJan = dot([{ x: S3.R, y: 0, z: 0, size: 11, color: cA, a: 1 }]); this.eJul = dot([{ x: -S3.R, y: 0, z: 0, size: 11, color: cB, a: 1 }]); sc.add(this.eJan, this.eJul);
+    this.lbE = st.label('지구', { cls: 'big', anchor: 'bottom', dy: 10 });
+
+    /* ‘지구에서’ 시점의 지구: 카메라가 지구 자리에 있으므로 무대 맨 아래의 낮은 둥근 호(③과 같은 모양)로 보인다 */
+    const ea = this.eArc = document.createElement('div'); ea.className = 'o3d-earth'; ea.setAttribute('aria-hidden', 'true');
+    ea.innerHTML = '<svg><defs><linearGradient id="s3dEarthG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col('--earth-1') + '"/><stop offset="1" stop-color="' + col('--earth-2') + '"/></linearGradient></defs><path fill="url(#s3dEarthG)" stroke="' + col('--earth-1') + '" stroke-width="1.5"/></svg><span>지구에서 본 하늘</span>';
+    st.ui.insertBefore(ea, st.ui.firstChild);
+    const note = this.note = document.createElement('div'); note.className = 'o3d-note'; note.textContent = '거리는 실제 비율 · 방향과 지구 공전 궤도는 보기 쉽게 그림'; st.ui.appendChild(note);
+
+    /* 시점 단추 · 거리 범위 단추 · 처음 시점 */
+    this.chips = st.chips([{ id: 'tilt', label: '비스듬히', title: '비스듬히 내려다보기' }, { id: 'top', label: '위에서', title: '위에서 내려다보기(거리 지도)' }, { id: 'earth', label: '지구에서', title: '지구에서 별 쪽 하늘 보기 — 사진과 같은 모습' }], id => this.setMode(id), { active: 'tilt', where: 'tl', label: '시점' });
+    this.rChips = st.chips([{ id: 'near', label: '25 pc까지', title: '가까운 별 6개' }, { id: 'far', label: '150 pc까지', title: '밝은 별 8개 모두' }], id => this.setRange(id), { active: 'near', where: 'tr', label: '거리 범위' });
+    const rv = st.resetView.bind(st);
+    st.resetView = ms => { if (this.cam === 'follow' || this.mode !== 'tilt') this.setMode('tilt', ms); else { this.moved = false; this.chips.set('tilt'); rv(ms); } };
+    st.home = Object.assign({}, this.views.tilt);
+    ct.addEventListener('start', () => { this._v0 = this.cam === 'free' ? st.getView() : null; });
+    ct.addEventListener('end', () => { const a = this._v0; this._v0 = null; if (!a || this.cam !== 'free') return; const v = st.getView(); if (Math.abs(v.theta - a.theta) > .4 || Math.abs(v.phi - a.phi) > .4 || Math.abs(v.r - a.r) / a.r > .01) { this.moved = true; this.chips.set(''); } });
+    /* 휠·두 손가락 확대: 쪽 전체가 스크롤되는 좁은 배치(≤860px)에서는 캔버스를 한 번 누른 뒤(초점)부터(③과 같음) */
+    const mq = matchMedia('(max-width:860px)'), wheel = () => { ct.enableZoom = this.cam === 'free' && (!mq.matches || document.activeElement === st.canvas); };
+    st.canvas.addEventListener('focus', wheel); st.canvas.addEventListener('blur', wheel); st.canvas.addEventListener('pointerdown', () => { if (document.activeElement !== st.canvas) st.canvas.focus({ preventScroll: true }); });
+    if (mq.addEventListener) mq.addEventListener('change', wheel); this._wheel = wheel; wheel();
+    /* ‘지구에서’ 시점: 화살표·확대 키는 쓰지 않는다(카메라가 지구에 붙어 있음). Home은 처음 시점 */
+    st.canvas.addEventListener('keydown', ev => { if (this.cam === 'follow' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', '_'].includes(ev.key)) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
+    /* 별 누르기: 화면에서 가장 가까운 별(22px 안)을 고른다 — 별 점은 화면 px 크기라 3D 맞히기 대신 화면 거리로 */
+    st.onTap = (d, h, ev) => { const s = this.nearest(ev); if (s && this.onPick && this.lab && this.lab.s.mode === 'bright') this.onPick(s.id); };
+    st.canvas.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse' || ev.buttons) return; const s = this.lab && this.lab.s.mode === 'bright' ? this.nearest(ev) : null; st.canvas.style.cursor = s ? 'pointer' : ''; });
+  }
+
+  /* ── 붙이기·떼기 ── */
+  attach(el, lab) { this.lab = lab; if (this.host.parentNode !== el) el.appendChild(this.host); this.on = true; this.st.resize(); this.sync(true); this.fit(); this.st.start(); }
+  detach() { if (!this.on && !this.host.parentNode) return; this.on = false; this.st.stop(); this.host.remove(); }
+
+  get gaia() { return !!this.lab && this.lab.s.mode === 'gaia'; }
+  set() { return this.sets[this.gaia ? 'gaia' : 'bright']; }
+  ringId() { return this.gaia ? 'gaia' : this.range; }
+  targets() { return this.gaia ? this.sets.gaia : this.sets.bright.filter(s => s.id === this.lab.s.star); }
+  nearest(ev) {
+    const st = this.st, b = st.canvas.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top; let best = null, bd = 22;
+    for (const s of this.set()) { const p = st.toScreen(s.pos); if (!p.visible) continue; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = s; } }
+    return best;
+  }
+
+  /* ── 시점 ── 무대 크기에 맞춰 장면이 가득 들어오는 거리를 구한다(③ Orbit3D.fitR과 같은 방식) */
+  fitR(v, pts, m) {
+    const st = this.st, T3 = THREE, cam = this._cam || (this._cam = new T3.PerspectiveCamera()), rad = Stage3D.rad;
+    cam.fov = this.fov0; cam.aspect = st.w / st.h; cam.near = .01; cam.far = 5000; cam.updateProjectionMatrix();
+    const tg = new T3.Vector3().fromArray(v.target), q = new T3.Vector3();
+    const ok = r => { cam.position.setFromSphericalCoords(r, rad(v.phi), rad(v.theta)).add(tg); cam.lookAt(tg); cam.updateMatrixWorld(true);
+      for (const a of pts) { q.set(a[0], a[1], a[2]).project(cam); if (q.z > 1 || q.x < -m.x || q.x > m.x || q.y > m.t || q.y < -m.b) return false; } return true; };
+    let lo = 1.5, hi = 700; for (let i = 0; i < 22; i++) { const r = (lo + hi) / 2; if (ok(r)) hi = r; else lo = r; } return hi;
+  }
+  /* 맞춘 시점에서 장면의 위아래 가운데가 허용 칸의 가운데에서 얼마나 벗어났는지(NDC) */
+  vc(v, pts, m) {
+    const cam = this._cam, rad = Stage3D.rad, tg = new THREE.Vector3().fromArray(v.target), q = new THREE.Vector3();
+    cam.position.setFromSphericalCoords(v.r, rad(v.phi), rad(v.theta)).add(tg); cam.lookAt(tg); cam.updateMatrixWorld(true);
+    let lo = 9, hi = -9; for (const a of pts) { q.set(a[0], a[1], a[2]).project(cam); lo = Math.min(lo, q.y); hi = Math.max(hi, q.y); }
+    return (lo + hi) / 2 - (m.t - m.b) / 2;
+  }
+  fit() {
+    const st = this.st; if (!st || !st.w || st.w < 8 || st.h < 8 || !this.lab) return;
+    const rad = Stage3D.rad, list = S3.rings[this.ringId()], R = list[list.length - 1], pts = [[0, 0, 0], [S3.R, 0, 0], [-S3.R, 0, 0]];
+    for (let a = S3.fan[0]; a <= S3.fan[1]; a += 10) pts.push([R * Math.cos(rad(a)), 0, R * Math.sin(rad(a))]);
+    for (const s of this.set()) if (s.d <= R * 1.02) pts.push([s.pos.x, s.pos.y, s.pos.z]);
+    if (this.gaia) { const f = S3.gaiaFar, w = f * Math.tan(rad(14)), h = f * Math.tan(rad(7)); pts.push([-w, h, -f], [w, h, -f], [-w, -h, -f], [w, -h, -f]); }   // 먼 별 무리는 가운데만 넣어 맞춘다(별 A·B가 크게 보이게)
+    const m = { x: 1 - 2 * 34 / st.w, t: 1 - 2 * (st.w <= 600 ? 92 : 58) / st.h, b: 1 - 2 * 48 / st.h };
+    /* 표적을 앞뒤로 옮겨 가며 맞춘 뒤, 가장 가까이 들어오는 자리 가운데 위아래 여백이 고른 자리를 고른다 */
+    const best = base => {
+      const cs = []; for (let f = .1; f <= .801; f += .05) { const v = Object.assign({}, base, { target: [0, 0, -R * f] }); v.r = this.fitR(v, pts, m); v.c = this.vc(v, pts, m); cs.push(v); }
+      const r0 = Math.min(...cs.map(v => v.r)); let out = null, sc = 1e9; for (const v of cs) { const k = v.r / r0 + 1.4 * Math.abs(v.c); if (k < sc) { sc = k; out = v; } }
+      delete out.c; return out;
+    };
+    const nar = st.w / st.h < 1.05;
+    this.views = { tilt: best({ theta: nar ? -12 : -16, phi: nar ? 50 : 52 }), top: best({ theta: 0, phi: 2.5 }) };
+    st.home = Object.assign({}, this.views.tilt);
+    if (this.cam === 'follow') this.follow(); else if (!this.moved && this.views[this.mode]) st.setView(this.views[this.mode], this._fitMs || 0);
+    this._fitMs = 0;
+  }
+  setRange(id, quiet) {
+    if (!['near', 'far'].includes(id)) id = 'near';
+    this.range = id; this.rChips.set(id); this.moved = false; this._fitMs = quiet ? 0 : 650;
+    this.place(); this.fit();
+  }
+  setMode(id, ms) {
+    const st = this.st, cam = st.camera, ct = st.controls; if (!['tilt', 'top', 'earth'].includes(id)) id = 'tilt';
+    if (ms == null) ms = 850; if (Stage3D.reduced()) ms = 0;
+    this.mode = id; this.moved = false; this.chips.set(id); this.host.classList.toggle('is-follow', id === 'earth');
+    if (this.tw) { this.tw.cancel(); this.tw = null; }
+    if (st._viewTween) { st._viewTween.cancel(); st._viewTween = null; }
+    const k0 = this.k;
+    if (id === 'earth') {
+      if (this.cam !== 'follow') {
+        this.cam = 'follow'; ct.enabled = false; ct.minPolarAngle = .001; ct.maxPolarAngle = Math.PI - .001; ct.minDistance = .001; ct.maxDistance = 1e5;
+        this.from = { pos: cam.position.clone(), quat: cam.quaternion.clone(), fov: cam.fov };
+        const run = kk => { this.ck = kk; this.k = k0 + (1 - k0) * kk; this.follow(); this.place(); };
+        this.ck = 0; if (ms) this.tw = st.tween(ms, run, { done: () => { this.tw = null; run(1); } }); else run(1);
+      }
+    } else {
+      const v = this.views[id];
+      if (this.cam === 'follow') {
+        this.ck = 1; this.follow(); this.cam = 'free';
+        const f0 = cam.fov, back = kk => { cam.fov = f0 + (this.fov0 - f0) * kk; cam.updateProjectionMatrix(); this.k = k0 * (1 - kk); this.place(); };
+        const fin = () => { this.release(); st.setView(v, 0); };
+        if (ms) { this.tw = st.tween(ms, back, { done: () => { this.tw = null; fin(); } }); st.setView(v, ms); } else { back(1); fin(); }
+      } else st.setView(v, ms);
+    }
+    this._wheel(); this.place(); st.invalidate();
+    if (this.onMode) this.onMode(id);
+  }
+  release() {
+    const st = this.st, cam = st.camera, ct = st.controls, l = this.lim;
+    this.k = 0; this.ck = 0; cam.fov = this.fov0; cam.updateProjectionMatrix();
+    ct.minPolarAngle = l.p0; ct.maxPolarAngle = l.p1; ct.minDistance = l.r0; ct.maxDistance = l.r1; ct.enabled = true; this._wheel(); this.place();
+  }
+  /* ‘지구에서’: 지구 자리에서 −z(별 쪽)를 수평으로 본다. 화각은 별들이 다 들어오게 */
+  follow() {
+    const st = this.st, cam = st.camera; if (!st.w) return;
+    const rad = Stage3D.rad, g = this.gaia, H = g ? 22 : 34, Vt = g ? 17 : 14, asp = st.w / st.h, k = this.ck;
+    const fov = 2 * Math.atan(Math.max(Math.tan(rad(Vt)), Math.tan(rad(H)) / asp)) * 180 / Math.PI, C = this._c.set(this.ex, 0, 0);
+    if (k >= 1) { cam.position.copy(C); cam.quaternion.identity(); cam.fov = fov; }
+    else { const a = this.from; cam.position.lerpVectors(a.pos, C, k); cam.quaternion.copy(a.quat).slerp(this._q.identity(), k); cam.fov = a.fov + (fov - a.fov) * k; }
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    st.controls.target.copy(cam.position).add(this._f.set(0, 0, -10).applyQuaternion(cam.quaternion));
+  }
+  frame(dt) {
+    let live = false;
+    if (this.ex !== this.exT) { this.ex += (this.exT - this.ex) * Math.min(1, dt * 9); if (Math.abs(this.exT - this.ex) < 2e-4) this.ex = this.exT; live = true; }
+    if (this.cam === 'follow') this.follow();
+    if (live) this.place();
+    return live;
+  }
+
+  /* ── 상태 → 장면 ── */
+  sync(now) {
+    const L = this.lab; if (!L || !this.on) return;
+    const s = L.s, show = L.shownPhoto(), gaia = this.gaia;
+    if (s.mode !== this._modeKey) { const first = this._modeKey == null; this._modeKey = s.mode; this.moved = false; this._fitMs = first ? 0 : 650; this.fit(); }
+    if (!gaia && s.star !== this._starKey) { const first = this._starKey == null; this._starKey = s.star; if (STAR_BY[s.star] && STAR_BY[s.star].pc > 25 && this.range === 'near') this.setRange('far', first); }
+    this.exT = show === 'jul' ? -S3.R : S3.R; if (now) this.ex = this.exT;
+    this.place(); this.st.invalidate();
+  }
+  /* 지구 자리·‘지구에서’ 정도(k)에 따라 자리·보이기·글을 맞춘다 */
+  place() {
+    const L = this.lab; if (!L || !this.on) return;
+    const s = L.s, gaia = this.gaia, k = this.k, far = k < .5, ex = this.ex, overlay = s.photo === 'overlay', show = L.shownPhoto(), rid = this.ringId();
+    if (k !== this._k) { this._k = k; for (const [o, op, keep] of this.fade) o.material.opacity = op * (1 - (1 - keep) * k); }
+    for (const [id, r] of Object.entries(this.rings)) { const on = id === rid && k < .98; r.g.visible = on; r.lbs.forEach(l => l.show(on && far)); }
+    this.bg.position.x = ex * k; this.gFar.position.x = ex * k; this.gFar.visible = gaia; this.lbFar.show(gaia && far);
+    this.eDot.position.x = ex; this.eDot.visible = far; this.lbE.show(far); this.lbE.at(ex, 0, 0);
+    this.eJan.visible = this.eJul.visible = far && overlay;
+    this.eArc.classList.toggle('is-on', !far); if (!far) { this.arcAt(this.st.w / 2); const t = `지구에서 본 하늘 · ${show === 'jul' ? '7월' : '1월'}`; const sp = this.eArc.querySelector('span'); if (sp.textContent !== t) sp.textContent = t; }
+    this.rChips.el.style.display = gaia || !far ? 'none' : '';
+    const tg = this.targets(), rec = id => records.sky[id] || null, Rmax = S3.rings[rid].slice(-1)[0] * 1.05;
+    for (const [id, set] of Object.entries(this.sets)) {
+      const on = id === (gaia ? 'gaia' : 'bright');
+      for (const st of set) {
+        const inR = on && (!far || gaia || st.d <= Rmax);
+        st.all.forEach(o => { o.visible = inR; });
+        if (!inR) { st.lb.show(false); st.rA.show(false); st.rB.show(false); continue; }
+        const isT = tg.includes(st), r = rec(st.id);
+        Sky3D.put(st.sight, [ex, 0, 0, st.pos.x, st.pos.y, st.pos.z]); st.sight.visible = far && !(isT && overlay);
+        st.sight.material.opacity = (isT ? .9 : .28) * (1 - k);
+        st.drop.visible = st.ft.visible = far;
+        const lit = isT && overlay && far; st.jan.visible = st.jul.visible = lit;
+        if (lit) { Sky3D.put(st.jan, [S3.R, 0, 0, st.pos.x, st.pos.y, st.pos.z]); Sky3D.put(st.jul, [-S3.R, 0, 0, st.pos.x, st.pos.y, st.pos.z]); }
+        const ghost = isT && overlay && !far; st.gh.visible = ghost; st.rA.show(ghost); st.rB.show(ghost); st.lb.anchor = ghost ? 'left' : 'right'; st.lb.dx = ghost ? -17 : 10;   // 7월 고리는 늘 오른쪽에 생기므로 이름표는 왼쪽으로
+        st.pt.material.uniforms.uScale.value = isT ? 1.3 : 1;
+        const tx = far && r ? `${st.name} ${distTxt(r)}` : isT && far ? `${st.name} · 거리 ?` : st.name;
+        if (st.lb.text !== tx) st.lb.set(tx);
+        const cls = 's3d-label' + (isT ? ' big' : r && far ? '' : ' dim');
+        if (st.lb.el.className !== cls) st.lb.el.className = cls;
+        st.lb.show(true);
+      }
+    }
+    this.st.invalidate();
+  }
+  /* 겹치는 이름표 정리: 고른 별 → 지구 → 가까운 별부터 → 거리 고리 글 */
+  declutter() {
+    if (!this.on || !this.lab) return;
+    const tg = this.targets(), set = this.set().slice().sort((a, b) => (tg.includes(b) - tg.includes(a)) || a.d - b.d);
+    this.st.declutter([...set.filter(s => tg.includes(s)).map(s => s.lb), this.lbE, ...set.filter(s => !tg.includes(s)).map(s => s.lb), this.lbFar, ...this.rings[this.ringId()].lbs]);
+  }
+  /* 무대 맨 아래 지구 호(③ Orbit3D.arcGeom과 같은 모양) */
+  arcGeom() { const w = this.st.w, W = Math.round(w * 1.6), H = w <= 600 ? 22 : 30; return { W, H, d: `M0 ${H + 2}L0 ${H}Q${W / 2} ${-H + 2} ${W} ${H}L${W} ${H + 2}Z` }; }
+  arcAt(cx) {
+    const g = this.arcGeom(), key = g.W + ',' + g.H, ea = this.eArc;
+    if (key !== this._arcKey) { this._arcKey = key; const sv = ea.firstChild; sv.setAttribute('width', g.W); sv.setAttribute('height', g.H + 2); sv.setAttribute('viewBox', `0 0 ${g.W} ${g.H + 2}`); sv.querySelector('path').setAttribute('d', g.d); ea.style.width = g.W + 'px'; ea.style.height = (g.H + 2) + 'px'; }
+    this._arcX = cx; ea.style.transform = `translateX(${(cx - g.W / 2).toFixed(1)}px)`;
+  }
+
+  /* ── 글로 읽는 상태(SkyLab.observe가 3D 보기 동안 부른다) ── */
+  observe() {
+    const L = this.lab, s = L.s, rec = id => records.sky[id] || null, step = S3.rings[this.ringId()][0];
+    if (this.mode === 'earth' && s.photo === 'overlay') {
+      const nm = this.gaia ? '별 A·B' : STAR_BY[s.star].name.replace(/\(.*\)/, '');
+      return { obs: `파랑 고리는 1월, 주황 고리는 7월에 ${nm}${this.gaia ? '가' : josa(nm, '이', '가')} 보이는 자리예요. 먼 별들은 두 사진에서 같은 자리에 있어요.`, ex: '가까운 별일수록 두 고리 사이가 멀어요. ‘비스듬히’로 실제 거리를 확인해 보세요.' };
+    }
+    if (this.mode === 'earth') return {
+      obs: '지구에서 보면 별들이 모두 같은 하늘에 붙어 있는 것처럼 보여 어느 별이 더 먼지 알 수 없어요.',
+      ex: s.photo === 'blink' ? '1월과 7월을 번갈아 보면 먼 별들은 그대로이고 가까운 별일수록 많이 옮겨 가요.' : '‘번갈아 보기’로 어느 별이 많이 옮겨 가는지 보고, ‘비스듬히’로 실제 거리를 확인해 보세요.',
+    };
+    if (this.gaia) {
+      const a = rec('A'), b = rec('B');
+      if (a && b) return { obs: `별 B(${distTxt(b)})가 별 A(${distTxt(a)})보다 지구에 가까워요. 연주 시차가 큰 별 B가 더 가까운 별이에요.`, ex: `연주 시차 별 A ${fx(a.p, 2)}″ · 별 B ${fx(b.p, 2)}″ · 고리 한 칸 ${step} pc` };
+      return { obs: '‘별 A 재기’·‘별 B 재기’로 연주 시차를 재면 지구에서 두 별까지의 거리가 나타나요.', ex: `고리 한 칸 ${step} pc · 아주 먼 별들은 실제로는 훨씬 더 멀어요` };
+    }
+    const st = STAR_BY[s.star], r = rec(st.id), nm = st.name.replace(/\(.*\)/, ''), out = st.pc > S3.rings[this.ringId()].slice(-1)[0] ? ' · ‘150 pc까지’를 누르면 보여요' : '';
+    if (!r) return { obs: `${nm}의 연주 시차를 재면 지구에서 ${nm}까지의 거리가 나타나요.`, ex: `고리 한 칸 ${step} pc${out}` };
+    if (r.p == null) return { obs: `${nm}은(는) 연주 시차가 너무 작아 지상에서 재기 어려워요. 실제로는 ${distTxt(r)}(${lyTxt(r)}) 떨어져 있어요.`, ex: `고리 한 칸 ${step} pc${out}` };
+    return { obs: `지구에서 ${nm}까지는 ${distTxt(r)}(${lyTxt(r)})예요. 연주 시차가 ${fx(r.p, 3)}″이니 거리 = 1 ÷ ${fx(r.p, 3)} pc예요.`, ex: `고리 한 칸 ${step} pc · 다른 별을 눌러 거리를 견주어 보세요${out}` };
+  }
+  viewName() { return ({ tilt: '비스듬히', top: '위에서', earth: '지구에서' })[this.mode] || '비스듬히'; }
+
+  /* ── 결과 저장: 장면 + 이름표를 한 장의 canvas로(배율 k) — ③ Orbit3D.snapshot과 같은 방식 ── */
+  snapshot(k) {
+    const st = this.st, r = st.renderer, old = r.getPixelRatio(), kk = clamp(k || 2, 1, 3);
+    const us = []; st.scene.traverse(o => { if (o.isPoints && o.material.uniforms && o.material.uniforms.uPx) us.push(o.material.uniforms.uPx); });
+    const px = us.map(u => u.value);
+    r.setPixelRatio(kk); r.setSize(st.w, st.h, false); for (const m of st.fat) m.resolution.set(st.w * kk, st.h * kk); us.forEach(u => { u.value = kk; });
+    let c; try { c = st.snapshot(); } finally {
+      r.setPixelRatio(old); r.setSize(st.w, st.h, false); for (const m of st.fat) m.resolution.set(st.w * old, st.h * old); us.forEach((u, i) => { u.value = px[i]; }); st.invalidate();
+    }
+    if (!c) return c;
+    const x = c.getContext('2d'), s = c.width / st.w, hb = this.host.getBoundingClientRect();
+    /* 겹쳐 보기 고리(글자 없는 이름표라 st.snapshot이 건너뜀) */
+    for (const set of Object.values(this.sets)) for (const t of set) for (const L of [t.rA, t.rB]) {
+      if (!L.on || !L._vis) continue; const b = L.el.getBoundingClientRect(), cs = getComputedStyle(L.el);
+      x.beginPath(); x.arc((b.left - hb.left + b.width / 2) * s, (b.top - hb.top + b.height / 2) * s, (b.width / 2 - 1) * s, 0, Math.PI * 2); x.lineWidth = 2 * s; x.strokeStyle = cs.borderTopColor; x.stroke();
+    }
+    if (this.k >= .5 && this._arcX != null) {          // ‘지구에서’ 시점이면 무대 아래 지구 호와 그 글도 넣는다
+      const g = this.arcGeom(), ox = this._arcX - g.W / 2, oy = st.h - g.H - 2, col = n => TOK.raw(n) || '#7fd0ff';
+      x.save(); x.scale(s, s); x.translate(ox, oy);
+      const gr = x.createLinearGradient(0, 0, 0, g.H); gr.addColorStop(0, col('--earth-1')); gr.addColorStop(1, col('--earth-2'));
+      x.beginPath(); x.moveTo(0, g.H + 2); x.lineTo(0, g.H); x.quadraticCurveTo(g.W / 2, -g.H + 2, g.W, g.H); x.lineTo(g.W, g.H + 2); x.closePath();
+      x.fillStyle = gr; x.fill(); x.lineWidth = 1.5; x.strokeStyle = col('--earth-1'); x.stroke();
+      const sp = this.eArc.querySelector('span'), cs = getComputedStyle(sp);
+      x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = cs.color;
+      x.shadowColor = 'rgba(0,20,50,.8)'; x.shadowBlur = 3; x.fillText(sp.textContent, g.W / 2, g.H - (st.w <= 600 ? 5 : 8)); x.restore();
+    }
+    return c;
   }
 }
 
@@ -7597,14 +7929,14 @@ class AngleLab extends Scene {
     h += label(x0, 18, `${unitName} 돋보기 · ${sub}`, { anchor: 'start', fill: T('--on-stage-1'), cls: 't13' });
     // 연주 시차 부채꼴
     const f = (st.p / 3600) / this.unitDeg(), a = VA * f;
-    if (a > PX.rad(.15)) h += `<path d="M${f1(x0)} ${f1(y0)} L${pts([pt(0, R * .92)])} A${f1(R * .92)} ${f1(R * .92)} 0 0 0 ${pts([pt(a, R * .92)])} Z" fill="${T('--px-glow')}" fill-opacity=".55" stroke="${T('--px-glow')}"/>`;
-    else h += `<line${A({ x1: x0, y1: y0, x2: pt(0, R * .92)[0], y2: y0, stroke: T('--px-glow'), 'stroke-width': 2 })}/>`;
+    if (a > PX.rad(.15)) h += `<path d="M${f1(x0)} ${f1(y0)} L${pts([pt(0, R * .92)])} A${f1(R * .92)} ${f1(R * .92)} 0 0 0 ${pts([pt(a, R * .92)])} Z" fill="${T('--ann-glow')}" fill-opacity=".55" stroke="${T('--ann-glow')}"/>`;
+    else h += `<line${A({ x1: x0, y1: y0, x2: pt(0, R * .92)[0], y2: y0, stroke: T('--ann-glow'), 'stroke-width': 2 })}/>`;
     const pl = pt(Math.max(a, PX.rad(2)) / 2 + PX.rad(2), R * .55);
     // 좁은 그림(320px 휴대폰 이론 카드)에서 이름표가 오른쪽 끝에서 잘리지 않게: 왼쪽으로 당기고, 그래도 넘치면 두 줄로
     const tl = a > PX.rad(.15) ? `${st.name} 연주 시차` : `${st.name} 연주 시차 — 너무 작아 선처럼 보여요`, tw = t => [...t].reduce((s, c) => s + (/[가-힣]/.test(c) ? 12.2 : c === ' ' ? 3.5 : 7), 0);
-    if (pl[0] + tw(tl) <= W - 6) h += label(pl[0], pl[1] - 6, tl, { anchor: 'start', fill: T('--px-glow'), halo: T('--space-1'), cls: 't12' });
-    else if (tw(tl) <= W - 12) h += label(W - 6 - tw(tl), pl[1] - 6, tl, { anchor: 'start', fill: T('--px-glow'), halo: T('--space-1'), cls: 't12' });
-    else { const cut = tl.indexOf(' 연주 시차'), l1 = tl.slice(0, cut), l2 = tl.slice(cut + 1), x = clamp(Math.min(pl[0], W - 6 - Math.max(tw(l1), tw(l2))), 6, W); h += label(x, pl[1] - 20, l1, { anchor: 'start', fill: T('--px-glow'), halo: T('--space-1'), cls: 't12' }) + label(x, pl[1] - 5, l2, { anchor: 'start', fill: T('--px-glow'), halo: T('--space-1'), cls: 't12' }); }
+    if (pl[0] + tw(tl) <= W - 6) h += label(pl[0], pl[1] - 6, tl, { anchor: 'start', fill: T('--ann-glow'), halo: T('--space-1'), cls: 't12' });
+    else if (tw(tl) <= W - 12) h += label(W - 6 - tw(tl), pl[1] - 6, tl, { anchor: 'start', fill: T('--ann-glow'), halo: T('--space-1'), cls: 't12' });
+    else { const cut = tl.indexOf(' 연주 시차'), l1 = tl.slice(0, cut), l2 = tl.slice(cut + 1), x = clamp(Math.min(pl[0], W - 6 - Math.max(tw(l1), tw(l2))), 6, W); h += label(x, pl[1] - 20, l1, { anchor: 'start', fill: T('--ann-glow'), halo: T('--space-1'), cls: 't12' }) + label(x, pl[1] - 5, l2, { anchor: 'start', fill: T('--ann-glow'), halo: T('--space-1'), cls: 't12' }); }
     this.g.innerHTML = h; this.dirty = false;
   }
 }
@@ -7963,7 +8295,7 @@ function syncFull() {
 
 /* ── 내비게이션 ── */
 const SCREENS = [
-  { id: 'every', label: '일상 속 시차', short: '일상', icon: 'navEvery', title: '일상 속 시차', goal: '자리를 옮기며 <b>가까운 물체가 먼 배경 위에서 옮겨 보이는 모습</b>을 관찰해요' },
+  { id: 'every', label: '일상 속 시차', short: '일상', icon: 'navEvery', title: '일상 속 시차', goal: '자리를 옮기면 가까운 물체가 <b>보이는 방향</b>이 달라져 먼 배경 위에서 옮겨 보이는 모습을 관찰해요' },
   { id: 'board', label: '시차 측정 판', short: '측정 판', icon: 'navBoard', title: '물체까지의 거리와 시차 (탐구)', goal: '두 구멍으로 번갈아 보고 <b>별 모형 (가)와 (나)의 시차</b>를 각도기로 재요' },
   { id: 'orbit', label: '연주 시차', short: '공전', icon: 'navOrbit', title: '지구의 공전과 연주 시차', goal: 'A(1월)와 B(7월)에서 별을 관측해 <b>시차의 절반인 연주 시차</b>를 찾아요' },
   { id: 'sky', label: '거리 비교', short: '비교', icon: 'navSky', title: '연주 시차로 별까지의 거리 비교하기 (해 보기)', goal: '6개월 간격 사진에서 <b>별이 옮겨 간 각</b>을 재고 연주 시차로 거리를 견주어요' },
@@ -7978,6 +8310,7 @@ function go(id) {
   if (!SCREEN_BY[id]) id = 'every';
   saveLab();
   if (view3d.o3) view3d.o3.detach();                 // 화면을 떠나면 3D는 멈춘다(다시 오면 같은 장면을 붙인다)
+  if (sky3d.o) sky3d.o.detach();
   S.screen = id; store.set('ui', S); renderRail();
   cur = { lab: null, id: null };
   ({ every: buildEvery, board: buildBoard, orbit: buildOrbit, sky: buildSky, mcq: buildMcq, quiz: buildQuiz })[id]();
@@ -7988,7 +8321,7 @@ function isBench() { return S.screen !== 'quiz' && S.screen !== 'mcq'; }
 function labShell(id, o) {
   const sc = SCREEN_BY[id];
   return `<section class="lab lab-${id}">
-    <header class="lab-head"><h1>${sc.title}</h1><p class="goal">${sc.goal}</p>${o.headExtra || ''}</header>
+    <header class="lab-head"><h1>${sc.title}</h1>${o.headLink || ''}<p class="goal">${sc.goal}</p>${o.headExtra || ''}</header>
     <div class="work${o.panel ? '' : ' solo'}">
       <div class="bench">
         <div class="toolbar" role="toolbar" aria-label="실험 조작">${o.tools || ''}<button class="tool save" id="saveBtn" aria-label="실험 결과를 PNG 이미지로 저장 (C)" title="실험 결과를 PNG 이미지로 저장 (C)">${icon('camera')}<span>결과 저장</span></button></div>
@@ -8041,7 +8374,7 @@ function buildEvery() {
     ${seg('eview', [['now', '지금 자리'], ['pair', 'A·B 나란히']], st.view || 'now', '보는 방법')}<span class="tsep"></span>
     <label class="rng"><span id="eDLab">${D.obj}까지</span><input type="range" id="eD" min="${D.d.min}" max="${D.d.max}" step="${D.d.step}" aria-label="${D.obj}까지 거리(m)"><output id="eDOut" class="num"></output></label>
     <label class="check tight"><input type="checkbox" id="eLines" checked> 시선 보기</label>`;
-  $('#main').innerHTML = labShell('every', { tools, ar: '4 / 5' });
+  $('#main').innerHTML = labShell('every', { tools, ar: '4 / 5', headLink: `<button class="linkbtn" data-theory="sight">${icon('book')}이론</button>` });
   mountLab('every', (h, s) => new EverydayLab(h, { id: 'ev', state: s }));
   syncEvery();
 }
@@ -8143,7 +8476,7 @@ function buildOrbit() {
       <p class="help" id="oDXh">태양–지구 거리의 몇 배인지 나타내요. 실제 별은 수십만 배 이상 떨어져 있어요. 장면의 별 X를 끌어도 돼요.</p>
       <label class="check tight"><input type="checkbox" id="oY"> 별 Y(더 먼 별) 함께 보기</label></section>
     <section class="pg"><h2 class="pg-title">잰 값</h2>
-      <div class="pair"><div class="meter p"><span>별 X의 시차 ∠AXB</span><b id="oPX">—</b></div><div class="meter p"><span>별 X의 연주 시차</span><b id="oAX">—</b></div></div>
+      <div class="pair"><div class="meter p"><span>별 X의 시차 ∠AXB</span><b id="oPX">—</b></div><div class="meter ann"><span>별 X의 연주 시차</span><b id="oAX">—</b></div></div>
       <div class="pair" id="oYRow"><div class="meter"><span>별 Y의 시차</span><b id="oPY">—</b></div><div class="meter"><span>별 Y의 연주 시차</span><b id="oAY">—</b></div></div>
       <p class="help" id="oHint">A(1월)와 B(7월)에서 모두 관측하면 값이 나타나요.</p>
       <button class="btn small" id="oRec" style="margin-top:8px">${icon('rec')}<span>이 값 기록하기</span></button></section>
@@ -8214,7 +8547,7 @@ function renderOrbitTable() {
   const r = records.orbit;
   if (!r.length) { t.innerHTML = `<p class="empty">별 X의 거리를 바꿔 가며 ‘이 값 기록하기’를 눌러 보세요. 거리가 멀어질 때 연주 시차가 어떻게 되는지 볼 수 있어요.</p>`; return; }
   const f = chartFrame({ x0: 1, x1: 5.5, y0: 0, y1: 40, xt: [1, 2, 3, 4, 5], yt: [0, 10, 20, 30, 40], xl: '거리(태양–지구 거리의 배)', yl: '연주 시차(°)', aria: '별까지의 거리와 연주 시차 그래프(확대 모형)' });
-  let s = f.s; r.forEach(x => { s += `<circle cx="${f.X(x.d)}" cy="${f.Y(Math.min(40, x.ann))}" r="5" style="fill:var(--px)"/>`; });
+  let s = f.s; r.forEach(x => { s += `<circle cx="${f.X(x.d)}" cy="${f.Y(Math.min(40, x.ann))}" r="5" style="fill:var(--ann)"/>`; });
   t.innerHTML = `<table class="rec"><thead><tr><th class="num">거리</th><th class="num">시차</th><th class="num">연주 시차</th></tr></thead><tbody>${r.map(x => `<tr class="${freshRow === 'o' + x.d ? 'fresh' : ''}"><td class="num">${f1(x.d)}배</td><td class="num">${fmtAngle(x.par)}</td><td class="num"><b>${fmtAngle(x.ann)}</b></td></tr>`).join('')}</tbody></table>${s}</svg>`;
 }
 
@@ -8222,13 +8555,44 @@ function renderOrbitTable() {
 function buildSky() {
   const st = keep.sky || {}, mode = st.mode || 'gaia';
   const headExtra = `<div class="head-seg">${seg('smode', [['gaia', '가이아 사진(별 A·B)'], ['bright', '밝은 별 8개']], mode, '관측 자료')}</div>`;
-  const tools = `${seg('sphoto', [['jan', '1월 사진', '--a'], ['jul', '7월 사진', '--b'], ['blink', '번갈아 보기'], ['overlay', '겹쳐 보기']], st.photo || 'jan', '사진 보기')}`;
+  const tools = `${canSky3d() ? seg('sview', [['photo', '사진'], ['3d', '3D 거리']], skyView(), '보기 방식') + '<span class="tsep"></span>' : ''}${seg('sphoto', [['jan', '1월 사진', '--a'], ['jul', '7월 사진', '--b'], ['blink', '번갈아 보기'], ['overlay', '겹쳐 보기']], st.photo || 'jan', '사진 보기')}`;
   const panel = `<section class="pg" id="sPick"></section>
     <section class="pg"><div class="pg-row"><h2 class="pg-title">기록: 연주 시차와 거리</h2><button class="linkbtn" id="sClr">${icon('trash')}지우기</button></div><div id="sTable"></div></section>
     <section class="pg"><div class="pg-row"><h2 class="pg-title">연주 시차 ↔ 거리 견주기</h2><button class="linkbtn" data-theory="units">${icon('book')}이론</button></div><div id="sChart"></div></section>`;
   $('#main').innerHTML = labShell('sky', { tools, panel, headExtra, space: true, ar: '1 / 1' });
   mountLab('sky', (h, s) => new SkyLab(h, { id: 'sk', state: s }));
+  cur.lab.onDraw = () => { const o = sky3d.o; if (o && o.on && o.lab === cur.lab) o.sync(); };
   renderSkyPick(); renderSkyTable(); syncSky();
+}
+/* ── ④ 보기 방식: 사진 | 3D 거리 ── 3D는 SkyLab 상태(관측 자료·고른 별·1월/7월)와 기록을 읽어 그리기만 한다(sky3d.js).
+   고른 보기는 이 기기에 기억한다(localStorage ssv-parallax-v1-skyview). WebGL을 못 쓰거나 ?no3d면 사진만 */
+const sky3d = { want: null, o: null };
+function canSky3d() { return can3d() && typeof Sky3D !== 'undefined'; }
+function skyView() {
+  if (!canSky3d()) return 'photo';
+  if (sky3d.want == null) { let v = null; try { v = localStorage.getItem(KEY('skyview')); } catch (e) { } sky3d.want = v === '3d' ? '3d' : 'photo'; }
+  return sky3d.want;
+}
+function setSkyView(v, o = {}) {
+  if (!canSky3d()) return;
+  sky3d.want = v === '3d' ? '3d' : 'photo';
+  if (o.save !== false) { try { localStorage.setItem(KEY('skyview'), sky3d.want); } catch (e) { } }
+  applySkyView(); syncSky();
+}
+function isSky3d() { const o = sky3d.o; return !!(o && o.on && cur.lab && o.lab === cur.lab); }
+function applySkyView() {
+  if (S.screen !== 'sky' || !cur.lab || !canSky3d()) return;
+  const L = cur.lab, host = $('#stage'), on = skyView() === '3d';
+  if (on !== isSky3d()) {
+    if (on) {
+      try {
+        if (!sky3d.o) { sky3d.o = new Sky3D(); sky3d.o.onPick = id => { labAct(L2 => L2.setStar(id)); renderSkyPick(); }; sky3d.o.onMode = () => { if (cur.lab) setStatus(cur.lab.observe()); }; }
+        L.view3d = sky3d.o; sky3d.o.attach(host, L);
+      } catch (e) { console.warn('3D 거리 보기를 열지 못해 사진으로 보여 줘요.', e); sky3d.o = null; L.view3d = null; host.classList.remove('is-3d'); L.noSvg = false; L.draw(); const sg = $('[data-sview]'); if (sg) { const g = sg.closest('.seg'); if (g.nextElementSibling && g.nextElementSibling.classList.contains('tsep')) g.nextElementSibling.remove(); g.remove(); } return; }
+    } else if (sky3d.o) sky3d.o.detach();
+    host.classList.toggle('is-3d', on); L.noSvg = on; if (!on) L.draw(); fitSave();
+  }
+  pressSeg('sview', on ? '3d' : 'photo');
 }
 const artP4 = () => ART.P4 ? '<span class="art-p4" aria-hidden="true"></span>' : '';
 function renderSkyPick() {
@@ -8244,6 +8608,7 @@ function renderSkyPick() {
 }
 function syncSky() {
   const L = cur.lab, s = L.s;
+  applySkyView();
   pressSeg('smode', s.mode); pressSeg('sphoto', s.photo);
   $$('[data-sstar]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sstar === s.star));
   setStatus(L.observe());
@@ -8276,12 +8641,12 @@ function skyChart(rows) {
   s += `<text x="${mid - 8}" y="12" text-anchor="end" style="fill:var(--text-2);font-size:12px;font-weight:600">← 연주 시차 큼</text><text x="${mid + 8}" y="12" style="fill:var(--text-2);font-size:12px;font-weight:600">거리 멂 →</text>`;
   rows.forEach((r, i) => {
     const y = 22 + i * rh, pw = r.p == null ? 0 : Math.min(1, r.p / pMax) * half, dw = Math.min(1, r.pc / dMax) * half;
-    s += `<rect x="${mid - 4 - pw}" y="${y}" width="${pw}" height="14" rx="3" style="fill:var(--px)"/><rect x="${mid + 4}" y="${y}" width="${dw}" height="14" rx="3" style="fill:var(--text-2);fill-opacity:.55"/>`;
+    s += `<rect x="${mid - 4 - pw}" y="${y}" width="${pw}" height="14" rx="3" style="fill:var(--ann)"/><rect x="${mid + 4}" y="${y}" width="${dw}" height="14" rx="3" style="fill:var(--text-2);fill-opacity:.55"/>`;
     s += `<text x="${mid - 8 - pw}" y="${y + 11}" text-anchor="end" style="fill:var(--text-1);font-size:12px;font-weight:700">${esc(r.name.replace(/\(.*\)/, '').replace('프록시마 센타우리', '프록시마'))}</text>`;
     s += `<text x="${Math.min(W - 2, mid + 8 + dw)}" y="${y + 11}" ${dw > half - 30 ? 'text-anchor="end" style="fill:var(--surface-1);font-size:12px;font-weight:700"' : 'style="fill:var(--text-1);font-size:12px;font-weight:600"'}>${r.pc > dMax ? distTxt(r) + ' →' : distTxt(r)}</text>`;
   });
   s += `<line x1="${mid}" x2="${mid}" y1="18" y2="${H}" style="stroke:var(--line-2)"/>`;
-  return s + `</svg><p class="help">분홍 = 연주 시차(0.8″까지) · 회색 = 거리(25 pc까지, 넘으면 →)</p>`;
+  return s + `</svg><p class="help">초록 = 연주 시차(0.8″까지) · 회색 = 거리(25 pc까지, 넘으면 →)</p>`;
 }
 
 /* ═══════════ ⑤ 확인 문제 (v2.1 · 객관식 10 — 실험실 2 「객관식 문제」와 같은 방식) ═══════════
@@ -8469,7 +8834,7 @@ function openHelp() {
     <ol><li><b>일상 속 시차</b> — ‘A 자리’·‘B 자리’를 누르거나 위에서 본 그림의 사람을 끌어 자리를 옮겨요. ‘번갈아 보기’를 누르면 A와 B 사이를 오가며 보여 줘요. 선생님(표지판)을 끌거나 거리 손잡이로 멀리·가까이 옮겨 보세요.</li>
     <li><b>시차 측정 판</b> — (가)·(나)를 고르고, 왼쪽·오른쪽 구멍으로 본 자리를 표시한 뒤 선을 긋고 각도기로 시차를 재어 기록해요. ‘(다) 옮기기’로 별 모형을 어디든 옮겨 볼 수 있어요.</li>
     <li><b>연주 시차</b> — 지구를 끌거나 ‘공전’으로 돌려 보고, A(1월)·B(7월)에서 관측해 시차와 연주 시차를 확인해요. ‘실제 거리로 보기’는 태양 다음으로 가까운 별의 실제 거리로 바꿔 보여 줘요.${can3d() ? ' ‘3D’ 보기에서는 빈 곳을 끌어 장면을 돌려 보고, ‘지구에서’를 누르면 지구를 따라가며 별 X가 먼 별들 사이에서 옮겨 가는 모습을 볼 수 있어요.' : ''}</li>
-    <li><b>거리 비교</b> — 1월·7월 사진을 번갈아 보거나 겹쳐 보고 ‘재기’로 연주 시차를 기록해요. 밝은 별 8개의 거리도 견주어 보세요.</li>
+    <li><b>거리 비교</b> — 1월·7월 사진을 번갈아 보거나 겹쳐 보고 ‘재기’로 연주 시차를 기록해요. 밝은 별 8개의 거리도 견주어 보세요.${canSky3d() ? ' ‘3D 거리’ 보기에서는 별들을 실제 거리 비율로 세운 모습을 돌려 보며 지구에서 별까지의 거리를 견주고, 잰 별에는 거리가 나타나요. ‘지구에서’를 누르면 사진처럼 지구에서 본 하늘이 되고, 1월·7월을 바꾸면 가까운 별일수록 많이 옮겨 가요. 별을 누르면 그 별을 골라요.' : ''}</li>
     <li><b>확인 문제</b> — 객관식 10문제예요. 보기를 누르면 바로 채점하고 해설을 보여 줘요.</li>
     <li><b>탐구 질문</b> — 간이 실험을 해 보고 내 문장으로 답해요. 모범 답안을 열면 처음 답안 잠금 · 아래에 다시 쓰기.</li></ol>
     <h3>단축키</h3>
@@ -8481,6 +8846,7 @@ function openHelp() {
     <li>시차 측정 판: 구멍 사이 80 mm, 구멍에서 번호 눈금까지 180 mm, 별 모형 (가) 128 mm · (나) 62 mm. 각도기는 1° 단위로 읽어요.</li>
     <li>연주 시차 화면은 별을 태양–지구 거리의 1.4~4.4배에 둔 <b>확대 모형</b>이에요. 실제로 태양 다음으로 가까운 별도 약 27만 배 떨어져 있어 시차가 1.54″(연주 시차 0.77″)밖에 되지 않아요 — ‘실제 거리로 보기’에서 확인할 수 있어요. 별은 지구 공전 궤도면 위에 있다고 두어 좌우로만 오가요.${can3d() ? ' 3D 보기의 ‘아주 멀리 있는 별들 쪽’ 판은 먼 별들이 보이는 방향을 나타낸 것이고, 실제로 그 자리에 벽이 있는 것은 아니에요. 태양·지구·별의 크기도 보기 쉽게 키워 그렸어요.' : ''}</li>
     <li>6개월 간격 사진: 사진의 가로는 2.4″, 눈금 한 칸은 0.1″예요. 1월과 7월 사이에 별이 옮겨 간 각(시차)을 0.01″ 단위로 읽고, 0.02″보다 작으면 재기 어렵다고 두었어요(지상 관측 정밀도 약 0.01″를 바탕으로 한 교육용 기준). 별 자체의 움직임(고유 운동)은 빼고 연주 시차만 나타냈어요. 별 A·B는 교과서 활동을 위한 가상의 별이에요.</li>
+    ${canSky3d() ? '<li>3D 거리 보기: 지구에서 별까지의 거리는 실제 비율(1 pc 단위)이에요. 별들이 보이는 방향은 한 화면에 들어오게 모아 그렸고(실제 하늘의 방향과 다름), 지구 공전 궤도는 아주 크게 그렸어요 — 실제 1 AU는 1 pc의 약 20만분의 1이에요. 가이아 사진의 먼 별들은 실제로는 훨씬 더 멀어요.</li>' : ''}
     <li>밝은 별의 연주 시차는 히파르코스·가이아 관측값이에요 — 프록시마 센타우리 0.768″, 시리우스 0.379″, 알타이르 0.195″, 베가 0.130″, 아크투루스 0.089″, 알데바란 0.049″, 스피카 0.013″, 북극성 0.0075″. 1 pc = 연주 시차 1″인 별까지의 거리 ≈ 3.26광년.</li></ul>
     <h3>기록과 개인정보</h3>
     <p>정보는 서버로 전송되지 않아요. 기본적으로 현재 브라우저 세션에서만 사용하며, ‘이 기기에서 이어하기’를 선택한 경우에만 이 기기에 저장됩니다. 테마 설정만 이 기기에 남아요.</p>
@@ -8595,7 +8961,7 @@ async function capture() {
     const slow = setTimeout(() => toast('결과 이미지를 만드는 중이에요…'), 700);
     try {
       const L = cur.lab; L.draw();
-      const lines = L.status(), title = SCREEN_BY[S.screen].title, in3d = S.screen === 'orbit' && is3d();   // 3D 보기면 평면 그림 대신 지금 3D 장면을 넣는다
+      const lines = L.status(), title = SCREEN_BY[S.screen].title, in3d = (S.screen === 'orbit' && is3d()) || (S.screen === 'sky' && isSky3d());   // 3D 보기면 평면 그림 대신 지금 3D 장면을 넣는다
       const svg = L.svg, clone = svg.cloneNode(true);
       if (!in3d) inlineTree(svg, clone);
       $$('[data-drag]', clone).forEach(g => g.remove());
@@ -8612,7 +8978,7 @@ async function capture() {
       const css = getComputedStyle(document.documentElement), tok = n => css.getPropertyValue(n).trim();
       clone.insertAdjacentHTML('afterbegin', `<rect width="100%" height="100%" fill="${$('#stage').classList.contains('space') ? tok('--space-1') : tok('--stage')}"/>`);
       let img = null, url = '', shot3d = null;
-      if (in3d) shot3d = view3d.o3.snapshot(k0);          // 장면 + 이름표(배율 k0)
+      if (in3d) shot3d = (S.screen === 'sky' ? sky3d.o : view3d.o3).snapshot(k0);          // 장면 + 이름표(배율 k0)
       else {
         const data = new XMLSerializer().serializeToString(clone);
         url = URL.createObjectURL(new Blob([data], { type: 'image/svg+xml;charset=utf-8' }));
@@ -8794,6 +9160,7 @@ function bind() {
     if (t.id === 'oClrRec') { const old = records.orbit; records.orbit = []; store.set('records', records); renderOrbitTable(); toast('기록을 지웠어요.', { action: '되돌리기', onAction: () => { records.orbit = old; store.set('records', records); renderOrbitTable(); } }); return; }
     if (t.id === 'oReal') { labAct(L => L.setReal(!L.s.real)); return; }
     // ④ 거리 비교
+    if (d.sview) { setSkyView(d.sview); return; }
     if (d.smode) { labAct(L => L.setMode(d.smode)); renderSkyPick(); return; }
     if (d.sphoto) { labAct(L => L.setPhoto(d.sphoto)); return; }
     if (d.sstar) { labAct(L => L.setStar(d.sstar)); return; }
@@ -8899,7 +9266,15 @@ function applyHash(force) {
     const m = parts.find(p => ['tilt', 'top', 'earth'].includes(p));
     if (m && is3d()) view3d.o3.setMode(m, 0);
   }
-  if (scr === 'sky') renderSkyPick();
+  if (scr === 'sky') {
+    // 보기 방식: 3d · photo(또는 view=3d) — 이 기기의 기억은 바꾸지 않는다. 3D 시점: tilt · top · earth · 거리 범위: near · far
+    const v = parts.map(p => p.replace(/^view=/, '')).find(p => ['3d', 'photo'].includes(p));
+    if (v) setSkyView(v, { save: false });
+    const m = parts.find(p => ['tilt', 'top', 'earth'].includes(p)), rg = parts.find(p => ['near', 'far'].includes(p));
+    if (rg && isSky3d()) sky3d.o.setRange(rg, true);
+    if (m && isSky3d()) sky3d.o.setMode(m, 0);
+    renderSkyPick();
+  }
 }
 /* 덱 GIF 시나리오(계획서 5절 1번 덱 ①~⑥) */
 const DEMOS = [
