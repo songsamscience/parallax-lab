@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.3">
+<meta name="version" content="2.3.1">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
@@ -5837,7 +5837,7 @@ void main() {
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '2.3', APP_DATE = '2026-12-20';
+const APP_VERSION = '2.3.1', APP_DATE = '2026-12-20';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}, "P5": {"w": 960, "h": 638}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -7593,10 +7593,10 @@ class Sky3D {
     if (Sky3D._etex) return Sky3D._etex;
     const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
     const X = l => (l + 180) / 360 * W, Y = b => (90 - b) / 180 * H, R = rng(41);
-    const sea = x.createLinearGradient(0, 0, 0, H); [[0, '#123f73'], [.3, '#1d5c9e'], [.5, '#2a78bf'], [.7, '#1d5c9e'], [1, '#123f73']].forEach(([p, cc]) => sea.addColorStop(p, cc)); x.fillStyle = sea; x.fillRect(0, 0, W, H);
+    const sea = x.createLinearGradient(0, 0, 0, H); [[0, '#2a6aa8'], [.3, '#3584cc'], [.5, '#45a0e0'], [.7, '#3584cc'], [1, '#2a6aa8']].forEach(([p, cc]) => sea.addColorStop(p, cc)); x.fillStyle = sea; x.fillRect(0, 0, W, H);
     const sub = a => { for (let i = 0; i < a.length; i += 2) x[i ? 'lineTo' : 'moveTo'](X(a[i]), Y(a[i + 1])); x.closePath(); };
     const land = x.createLinearGradient(0, 0, 0, H);
-    [[0, '#8f9a80'], [.14, '#5d7a52'], [.24, '#3f6e3c'], [.33, '#6b8f47'], [.41, '#9c9a58'], [.47, '#3f8a3a'], [.53, '#2f7f36'], [.6, '#8f9a55'], [.7, '#6a9a4a'], [.8, '#6f8a5a'], [1, '#8f9a80']].forEach(([p, cc]) => land.addColorStop(p, cc));
+    [[0, '#b3bca4'], [.14, '#82a472'], [.24, '#63a056'], [.33, '#94b862'], [.41, '#c6bc74'], [.47, '#5cae4c'], [.53, '#4fa44a'], [.6, '#b4b86e'], [.7, '#8aba60'], [.8, '#93ae76'], [1, '#b3bca4']].forEach(([p, cc]) => land.addColorStop(p, cc));
     x.save(); x.beginPath(); EARTH_LAND.forEach(sub); x.fillStyle = land; x.fill(); x.clip();
     /* 사막·고원(부드러운 가장자리) [경도, 위도, 가로°, 세로°] */
     [[8, 23, 30, 9], [-6, 21, 12, 6], [29, 24, 9, 7], [47, 23, 9, 7], [58, 31, 8, 4], [100, 42, 18, 5], [64, 42, 11, 5], [86, 34, 11, 4], [132, -25, 15, 8], [21, -24, 6, 5], [-112, 35, 7, 5], [-69, -24, 3, 9], [-68, -45, 4, 5]].forEach(([l, b, rl, rb]) => {
@@ -7684,15 +7684,17 @@ class Sky3D {
     };
 
     /* 태양(가운데) · 지구 공전 궤도 · 지구 — 크기는 화면 px로 맞춘다(icons). 빛은 태양 자리에서 나와 지구의 낮·밤이 보인다 */
-    sc.add(new T3.AmbientLight(0xa9c2ff, .6), new T3.PointLight(0xfff3dc, 3.1, 0, 0));   // 밤쪽도 대륙이 흐리게 보이게
+    sc.add(new T3.AmbientLight(0xa9c2ff, .6), new T3.PointLight(0xfff3dc, 1.6, 0, 0));   // 태양 쪽이 조금 더 밝게(지구 자체 밝기는 emissive)
     const sun = this.sun = new T3.Group();
-    sun.add(new T3.Mesh(new T3.SphereGeometry(1, 32, 24), new T3.MeshBasicMaterial({ color: col('--sun-1') })), Stage3D.glow(col('--sun-1'), 3.4, { opacity: .9 }), Stage3D.glow(col('--sun-2'), 6.5, { opacity: .85 }), Stage3D.glow(col('--sun-3'), 12, { opacity: .3 }));
+    sun.add(new T3.Mesh(new T3.SphereGeometry(1, 32, 24), new T3.MeshBasicMaterial({ color: col('--sun-1') })), Stage3D.glow(col('--sun-1'), 3.4, { opacity: .9 }), Stage3D.glow(col('--sun-2'), 5.4, { opacity: .85 }), Stage3D.glow(col('--sun-3'), 9.5, { opacity: .3 }));
     sc.add(sun);
     this.orb = fd(st.ring(S3.Ro, { color: col('--orbit'), width: 1.4, opacity: .75, dashed: true, dash: .07, gap: .06, seg: 120 })); this.orb.renderOrder = 3; sc.add(this.orb);
     const earth = this.earth = new T3.Group(), eSpin = new T3.Group(), eTilt = new T3.Group();
-    eSpin.rotation.y = rad(125); eSpin.add(new T3.Mesh(new T3.SphereGeometry(1, 48, 32), new T3.MeshStandardMaterial({ map: Sky3D.earthTex(), roughness: .82, metalness: 0 })));   // 동아시아가 카메라 쪽
+    const eBall = new T3.Mesh(new T3.SphereGeometry(1, 48, 32), new T3.MeshStandardMaterial({ map: Sky3D.earthTex(), emissive: 0xffffff, emissiveMap: Sky3D.earthTex(), emissiveIntensity: .58, roughness: .82, metalness: 0, transparent: true }));
+    eBall.renderOrder = 7;                                                                // 태양 빛무리(가산 혼합)보다 뒤에 그려 지구가 덮이지 않게
+    eSpin.rotation.y = rad(125); eSpin.add(eBall);                                        // 동아시아가 카메라 쪽
     eTilt.rotation.z = rad(-23.4); eTilt.add(eSpin);                                     // 자전축 기울기
-    earth.add(eTilt, Stage3D.glow(col('--earth-1'), 3.6, { opacity: .38 })); earth.position.x = S3.Ro; sc.add(earth);
+    earth.add(eTilt, Stage3D.glow(col('--earth-1'), 3.1, { opacity: .8 })); earth.position.x = S3.Ro; sc.add(earth);   // 밝은 대기 테두리
     this.eJan = dot([{ x: S3.Ro, y: 0, z: 0, size: 11, color: cA, a: 1 }]); this.eJul = dot([{ x: -S3.Ro, y: 0, z: 0, size: 11, color: cB, a: 1 }]); sc.add(this.eJan, this.eJul);
     this.lbE = st.label('지구', { cls: 'big', anchor: 'right', dx: 16 });
     this.lbSun = st.label('태양', { anchor: 'bottom', dy: 18, pos: V(0, 0, 0) });
@@ -7831,7 +7833,7 @@ class Sky3D {
     cam.updateMatrixWorld(); const inv = this._inv || (this._inv = new THREE.Matrix4()), v = this._v || (this._v = new THREE.Vector3()); inv.copy(cam.matrixWorld).invert();
     const t = 2 * Math.tan(Stage3D.rad(cam.fov) / 2) / st.h, wpx = p => Math.max(1e-6, -v.copy(p).applyMatrix4(inv).z) * t;   // 그 자리에서 화면 1 px의 길이
     const nar = st.w <= 600, ws = wpx(this.sun.position), oPx = S3.Ro / ws;
-    const sPx = clamp(oPx * .55, 7, nar ? 15 : 20), ePx = clamp(oPx * .8, 9, nar ? 22 : 30);
+    const sPx = clamp(oPx * .55, 7, nar ? 15 : 20), ePx = clamp(oPx * .9, 13, nar ? 22 : 30);
     this.sun.scale.setScalar(ws * sPx / 2); this.earth.scale.setScalar(wpx(this.earth.position) * ePx / 2);
     /* 궤도가 화면에서 작으면(멀리 볼 때 · 좁은 화면) 지구가 태양에 겹치므로 이름표를 하나로 합쳐 아래에 둔다 */
     const cmp = oPx < 15, xe = this.earth.position.x;
