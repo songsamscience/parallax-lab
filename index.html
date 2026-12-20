@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.3.1">
+<meta name="version" content="2.50">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
 <meta name="theme-color" id="metaTheme" content="#0e1524">
-<title>송쌤과학 가상실험실 | 연주 시차와 별까지의 거리</title>
+<title>송쌤과학 가상실험실 | 연주 시차와 별까지의 거리 · 버전 2.50</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1524'/%3E%3Cpath d='M12 54 32 20 52 54' fill='none' stroke='%2362bdf0' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M52 54 32 20' fill='none' stroke='%23f2ac48' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23ffe9a8'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){try{var t=localStorage.getItem('ssv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style>
 /* ① 테마와 무관한 토큰 */
@@ -48,9 +46,9 @@
   --skin:#f2c5a0;--skin-lo:#d9a37e;--hair:#3a2a22;--top:#2f5f8a;--top-lo:#244b6e;--shirt:#f4f4f2;--pants:#3c4250;--pants-lo:#2d323d;--shoe:#26221f;
   --desk:#d8b88a;--desk-lo:#b8966a;--chair:#5b6f86;
   /* 캠핑장 */
-  --sky-top:#7fbde8;--sky-low:#d7ecf7;--cloud:#ffffff;--mtn-far:#9db8c9;--mtn-near:#7fa393;
-  --grass-far:#a9d27f;--grass-near:#78b152;--grass-tuft:#5e9b40;--path:#d9c49a;--path-lo:#c7ae80;
-  --tree-1:#3f7d4e;--tree-2:#2f6640;--trunk:#6b4a32;
+  --sky-top:#639fd0;--sky-low:#fff2d5;--cloud:#ffffff;--mtn-far:#9db8c9;--mtn-near:#7fa393;
+  --grass-far:#c5d886;--grass-near:#74a465;--grass-tuft:#488360;--path:#d9c49a;--path-lo:#c7ae80;
+  --tree-1:#3a7967;--tree-2:#2b6458;--trunk:#6b4a32;
   --tent:#e2583e;--tent-lo:#b8412c;--tent-door:#f1c46a;--van:#f4f4ef;--van-lo:#cfd3d6;--van-stripe:#3a8fc8;--glass:#2c3e50;--tire:#26282b;--hub:#b9c0c7;
   --post:#8f6238;--post-lo:#6e4a28;--signboard:#d7a766;--signboard-lo:#b98a4d;--sign-ink:#3a2715;
   --shadow-ink:#000000;
@@ -686,6 +684,637 @@ dialog.drawer.sheet{--lift:0px}
 @media print{.s3d-ui{display:none}}
 
 </style>
+<style id="observatory">
+:root{
+ --font-ui:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',system-ui,sans-serif;
+ --top-h:68px;--rail-w:116px;--control-h:44px;--r-1:10px;--r-2:12px;--r-3:16px;
+ --board:#296256;--board-2:#12473e;--board-frame:#b97c45;--floor:#d6a36f;--floor-line:#9a6642;
+ --wall:#fff0d7;--wall-2:#ead7b9;--ceil:#f8efdc;--frame:#fffcf3;
+}
+:root[data-theme=dark]{
+ --surface-0:#090f1c;--surface-1:#101a2a;--surface-2:#1b2b41;--stage:#101e30;--stage-2:#1b3046;
+ --text-1:#f3f7ff;--text-2:#bdcbe0;--text-3:#9faec6;--line-1:#24334a;--line-2:#394d67;
+ --accent:#5be0da;--accent-strong:#81f1e8;--accent-soft:#15343d;--on-accent:#05252b;--focus:#84fff2;
+ --a:#5bbaff;--b:#ffad62;--angle:#ffda77;--a-soft:#153451;--b-soft:#422f24;--track:#34465e;
+}
+:root[data-theme=light]{
+ --surface-0:#eef3f8;--surface-1:#fff;--surface-2:#dfebf6;--stage:#f9fbff;--stage-2:#e2eef6;
+ --accent:#006e70;--accent-strong:#005658;--accent-soft:#d6f4f1;--on-accent:white;--focus:#00737e;--angle:#965000;--track:#bacbda;
+ --a:#0069a9;--b:#a14900;--a-soft:#def0ff;--b-soft:#ffecd8;
+}
+@media screen{
+body{letter-spacing:-.018em;font-synthesis:weight}
+.topbar{padding:0 clamp(14px,2vw,36px);gap:18px}
+.brand{gap:4px}
+.brandmark{background:none;width:38px;height:40px;margin-right:4px}
+.brandmark svg{width:100%}
+.word{font-weight:850;font-size:20px;letter-spacing:-.055em}
+.brand .vdiv{background:none;width:4px}
+.social,.icon-btn{width:44px;height:44px}
+.social svg{width:23px;height:23px}
+.brand .social{margin:0 -3px}
+.social .yt-body{fill:#ff3952}.social .yt-play{fill:white}
+.social .ig-line{stroke:url(#ig-grad)}.social .ig-dot{fill:#f37289}
+.top-title{font-size:18px;font-weight:750;letter-spacing:-.04em}
+.topbar .ver{display:none}
+.utilities{gap:4px}
+.utilities .icon-btn:has(span){display:flex;align-items:center;width:auto;gap:7px;padding:0 10px;font-size:14px;font-weight:650}
+.utilities .icon-btn:hover{color:var(--accent)}
+.utilities .hsep,.topbar>.vdiv{height:24px;background:var(--line-1)}
+.topbar .unav-btn{height:36px;font-size:13px}
+.rail{position:relative;padding:18px 10px;gap:6px}
+.rail button{flex:none;min-height:78px;border:1px solid transparent;letter-spacing:-.035em;font-size:14px;gap:8px;border-radius:14px}
+.rail button svg.ic{width:26px;height:26px}
+.rail button[aria-current=page]{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.rail button[aria-current=page]::after{display:none}
+.rail button:hover:not([aria-current]){background:var(--surface-2)}
+.rail .rn{display:none}
+.rail button:nth-child(5){margin-top:20px}
+.rail button:nth-child(5)::before{content:'';position:absolute;top:-14px;left:10%;right:10%;height:1px;background:var(--line-1)}
+main{padding:20px clamp(16px,2vw,40px) 22px}
+.lab{gap:18px;max-width:1920px;margin:auto}
+.lab-head{display:flex;gap:12px 18px;align-items:center}
+.heading{flex:1;min-width:185px}
+.lab-head h1{font-size:clamp(22px,1.9vw,28px);letter-spacing:-.04em;font-weight:800}
+.goal{font-size:15px;margin-top:5px;line-height:1.55}
+.actions,.places,.seats,.seatpanel,.maphead,.maphead strong,.switch,.readout,.reading{display:flex;align-items:center}
+.actions,.seats{gap:8px}
+.actions .tool,.seatpanel .tool{font-size:14px;justify-content:center;gap:7px;padding:0 16px;font-weight:700}
+.actions .tool{color:var(--text-2);border-color:var(--line-1)}
+.actions .save{color:var(--text-1);background:var(--surface-2);margin:0}
+.actions .tool svg.ic,.seatpanel svg.ic,.places svg.ic{width:19px;height:19px}
+.actions .tool:hover,.tool.save:hover{border-color:var(--accent);color:var(--accent)}
+.seg{border:1px solid var(--line-1);padding:3px;gap:3px;background:var(--surface-1)}
+.seg button{justify-content:center;min-height:36px;border-radius:8px;font-size:14px;padding:0 13px;letter-spacing:-.025em}
+.seg button[aria-pressed=true],.tool[aria-pressed=true],.btn[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 38%,transparent);border-color:transparent}
+.seg button:hover:not([aria-pressed=true]){background:var(--surface-2)}
+.seg button::before{inset:-4px 0}
+.tool::before,.icon-btn::before,.social::before{inset:0}
+.places{padding-right:18px;border-right:1px solid var(--line-1)}
+.places .seg button{padding:0 19px}
+.lab-every{grid-template-rows:auto minmax(430px,1fr) auto;gap:16px}
+.experiment{position:relative;min-width:0;--mw:33%;--deck:78px;--gap:14px;isolation:isolate}
+.experiment::before,.experiment::after{content:'';position:absolute;background:var(--surface-1);border:1px solid var(--line-1);border-radius:17px;inset:0 auto 0 0;width:var(--mw);z-index:-1}
+.experiment::after{left:calc(var(--mw) + var(--gap));width:auto;right:0}
+.experiment .stage{position:absolute;inset:1px 1px var(--deck);background:transparent;box-shadow:none;overflow:visible;aspect-ratio:auto;border-radius:15px}
+.experiment .stage>svg{overflow:hidden;border-radius:15px 15px 0 0}
+.maphead{position:absolute;z-index:2;top:0;left:0;width:var(--mw);height:47px;padding:0 18px;justify-content:space-between;background:var(--surface-1);border-radius:16px 16px 0 0}
+.maphead strong{gap:9px;font-size:15px}
+.maphead strong svg{color:var(--accent)}
+.switch{gap:7px;min-height:44px;font-weight:600;color:var(--text-2);font-size:13px;cursor:pointer}
+.switch input{appearance:none;width:32px;height:18px;background:var(--line-2);border-radius:18px;margin:0;padding:3px;cursor:pointer}
+.switch input:checked{background:var(--accent)}
+.switch input::after{content:'';display:block;width:12px;height:12px;border-radius:50%;background:var(--text-1);transition:transform .15s}
+.switch input:checked::after{background:var(--on-accent);transform:translateX(14px)}
+.distance,.seatpanel{position:absolute;bottom:0;height:var(--deck);padding:0 clamp(14px,1.5vw,26px)}
+.distance{left:0;width:var(--mw);display:grid;grid-template-columns:1fr auto;grid-template-rows:30px 32px;align-content:center;align-items:center;font-size:15px;font-weight:650}
+.distance output{font-size:21px;color:var(--accent);font-weight:800}
+.distance input{grid-column:1/-1;width:100%;margin:0;background:transparent;appearance:none;cursor:pointer;height:40px}
+.distance input::-webkit-slider-runnable-track{height:6px;border-radius:12px;background:linear-gradient(90deg,var(--accent) var(--pct),var(--track) var(--pct))}
+.distance input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:var(--accent);border:3px solid var(--surface-1);border-radius:50%;box-shadow:0 0 0 2px var(--accent);margin-top:-6px}
+.distance input::-moz-range-track{height:6px;background:var(--track);border-radius:8px}
+.distance input::-moz-range-progress{height:6px;background:var(--accent)}
+.distance input::-moz-range-thumb{background:var(--accent);width:16px;height:16px;border-radius:50%}
+.seatpanel{bottom:auto;top:100%;left:calc(var(--mw) + var(--gap));right:0;gap:14px;z-index:2}
+.seatpanel .tool{min-width:96px;background:var(--surface-0)}
+.seatpanel .tool i{font:800 13px/23px var(--font-ui);width:23px;height:23px;border-radius:50%;font-style:normal;background:var(--seat);color:var(--surface-0)}
+[data-ego=A]{--seat:var(--a);--tint:var(--a-soft)}
+[data-ego=B]{--seat:var(--b);--tint:var(--b-soft)}
+.seatpanel [data-ego][aria-pressed=true]{border-color:var(--seat);box-shadow:none;color:var(--seat);background:var(--tint)}
+.seatpanel [data-ego]:hover{border-color:var(--seat)}
+#eWalk{background:var(--accent);border-color:var(--accent);color:var(--on-accent);min-width:138px;box-shadow:none}
+#eWalk:hover{background:var(--accent-strong)}
+#eWalk[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.viewtype{margin-left:auto}
+.viewtype .seg{background:var(--surface-0)}
+.readout{gap:20px;border-radius:16px;background:var(--surface-1);border:1px solid var(--line-1);padding:14px 20px;min-height:78px}
+.reading{color:var(--text-2);gap:8px;font-size:15px;font-weight:700;white-space:nowrap;padding-right:21px;border-right:1px solid var(--line-2)}
+.reading svg.ic{color:var(--angle);width:28px;height:28px}
+.reading output{color:var(--angle);font-size:28px;line-height:1.3;min-width:2em;font-weight:800}
+.readout #status{line-height:1.55;font-size:16px}
+.readout .ex{display:block;font-size:14px;margin-top:2px;color:var(--text-2)}
+.readout .linkbtn{margin-left:auto;color:var(--accent);font-size:14px;white-space:nowrap;min-height:44px;gap:6px}
+.work,.bench{gap:14px}
+.toolbar{gap:8px}
+.tool,.check,.btn.small,.linkbtn,.help,.step .st,.qz-wait,.sv{font-size:14px}
+.tool,.btn.small{min-height:40px}
+.btn.small::before{inset:-2px 0}
+.check.tight,.linkbtn{min-height:40px}
+.linkbtn::before{inset:-2px 0}
+.panel-scroll{padding:16px 18px 20px}
+.pg-title{font-size:17px;color:var(--text-1);letter-spacing:-.03em}
+.pg+.pg{margin-top:16px;padding-top:14px}
+.step .cn,.qcard .qn,.qz-k,.qz-score b{color:var(--accent)}
+.step[data-done=true] .cn{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.step[data-done=true]+.step:not([data-done=true]) .btn:not(:disabled),.btn.primary,.tool.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.step .sa{gap:6px}
+.step .sa .btn{padding:0 8px}
+.meter b,.vrow output{font-size:21px}
+.status{background:var(--surface-1);padding:12px 16px 12px 20px;min-height:50px;border-radius:12px;border:1px solid var(--line-1)}
+.status::before{left:7px;top:12px;bottom:12px;background:var(--accent)}
+.mcq{margin:0;padding:0 0 24px;height:100%}
+.mcq-in{max-width:920px}
+.qdot{min-width:38px;min-height:38px}
+.qdot[aria-current=true]{border-color:var(--accent);color:var(--accent);outline-color:var(--accent);background:var(--accent-soft)}
+.qcard summary,.opt{font-size:16px}
+.qz-card{padding:24px}
+.qz-q{font-size:20px;font-weight:700}
+.zoomLab .rail{display:none}
+.zoomLab .appbody{grid-template-columns:minmax(0,1fr);padding-bottom:0}
+.zoomLab main{padding:10px}
+.zoomLab .goal{display:none}
+@media(min-width:861px) and (max-height:650px){
+ .rail{padding:6px;gap:2px}.rail button{min-height:58px;gap:3px}.rail button:nth-child(5){margin-top:14px}
+ .rail button:nth-child(5)::before{top:-8px}
+}
+@media(min-width:861px) and (max-height:740px){
+ :root{--top-h:56px} main{padding:10px 16px}.lab,.bench,.work{gap:10px}
+ .lab-every{grid-template-rows:auto minmax(396px,1fr) auto}
+ .experiment{--deck:70px}.readout{padding:8px 14px;min-height:64px}
+ .heading .goal{margin-top:2px;font-size:14px}
+}
+@media(min-width:861px){.work{min-height:440px}.lab:not(.lab-every):has(.work){grid-template-rows:auto minmax(440px,1fr)}}
+@media(max-width:1200px){
+ :root{--rail-w:100px;--panel-w:320px}
+ .topbar{gap:10px;padding:0 14px}
+ .rail{padding-inline:6px}.rail button{font-size:13px}
+ .actions .tool,.places .seg button,.seatpanel .tool,.viewtype button{padding:0 11px}
+ .seatpanel{gap:8px;padding:0 12px}
+ .seatpanel .tool{min-width:78px}#eWalk{min-width:122px}
+ .maphead{padding:0 12px}.maphead strong{font-size:14px;gap:6px}
+ .panel-scroll{padding-inline:12px}.toolbar .seg button{padding:0 9px}
+ .lab-head{gap:10px}.places{padding-right:10px}
+ .viewtype svg.ic{display:none}
+}
+@media(max-width:1050px){
+ .utilities .icon-btn:has(span){display:grid;width:44px;padding:0}
+ .utilities .icon-btn span,.actions #resetLab span{display:none}
+ .actions #resetLab{width:44px;padding:0}
+ .top-title{font-size:16px}
+ .lab-head .goal{font-size:14px}
+ .lab-head h1{font-size:22px}
+ .seatpanel{gap:7px}.seats{gap:6px}
+ .seatpanel .tool{padding:0 9px;min-width:68px}
+ .viewtype button{padding:0 8px;font-size:13px}
+ .viewtype [data-eview=now]{display:none}
+ .viewtype button[aria-pressed=true]{color:var(--accent)}
+ .viewtype .seg{padding:0;border:0}
+ .viewtype [data-eview=pair]{height:44px;border:1px solid var(--line-2);padding:0 12px}
+ .viewtype [data-eview=pair] svg{display:block}
+ .readout{gap:12px;padding:10px 12px}
+ .reading{padding-right:12px}
+ .readout #status{font-size:14px}
+}
+@media(max-width:860px){
+ :root{--top-h:56px;--rail-w:88px}
+ .topbar{gap:6px;padding:0 8px}.word{font-size:17px}.brandmark{width:30px}
+ .utilities{gap:0}.top-title{font-size:15px}.brand .vdiv{display:none}
+ .appbody{display:block;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .rail,.keep-on .rail{position:fixed;inset:auto 0 0;height:auto;z-index:25;flex-direction:row;gap:3px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line-1)}
+ .rail button,.rail button:nth-child(5){flex:1;min-height:54px;gap:3px;padding:4px 0;margin:0;font-size:12px;border-radius:11px}
+ .rail button svg.ic{width:21px;height:21px}.rail button:nth-child(5)::before{display:none}
+ main{padding:14px}.lab-head,.toolbar{padding:0}
+ .lab{gap:12px}.lab-every{grid-template-rows:auto auto auto}
+ .experiment{height:530px}.experiment.stack{height:calc(min(64vw - 18px,320px) + 76px + 340px + var(--deck))}
+ .experiment.stack::before{top:calc(var(--vh) + 76px)}
+ .experiment.stack::after{left:0;bottom:auto;height:calc(var(--vh) + 65px)}
+ .stack .maphead{top:calc(var(--vh) + 76px)}
+ .stack .seatpanel{inset:var(--vh) 0 auto;height:64px}
+ .readout{flex-wrap:wrap;gap:4px 12px}.reading{border:none}.readout #status{order:3;width:100%}
+ .stage{border-radius:14px}.status{margin:0}.panel{border-radius:14px;border:1px solid var(--line-1)}
+ .mcq{height:auto}.quiz-list,.mcq-in{padding:0}
+ .panel-scroll{padding:14px}.check,.linkbtn,.btn.small,.tool,.switch{min-height:44px}
+ .seg button{min-height:38px}.btn.small::before,.linkbtn::before{inset:0}
+ .panel .pg-row{margin-bottom:6px}
+ .keep-offer{position:static;width:auto;margin:6px;flex-direction:row;align-items:center;gap:6px;padding:8px}
+ .keep-offer p{flex:1}.keep-offer button{padding:0 8px}
+}
+@media(max-width:760px){
+ .top-title,.topbar>.vdiv{display:none}
+ .lab-head{display:grid;grid-template-columns:1fr auto;gap:8px}
+ .lab-head .heading{grid-column:1/-1;min-width:0}
+ .lab-head .actions{grid-column:2;grid-row:1;align-self:start}
+ .lab-head .places,.lab-head .head-seg{grid-column:1/-1;margin:0;border:0;padding:0}
+ .lab-head .places .seg,.places .seg button,.head-seg .seg,.head-seg .seg button{flex:1}
+ .heading h1{padding-right:110px;min-height:44px;display:flex;align-items:center}
+ .lab-head .goal{margin:2px 0}
+ .actions .tool{height:44px;width:44px;padding:0}.actions .tool span{display:none}
+ .lab-every .lab-head{display:flex;flex-wrap:wrap}
+ .lab-every .heading{flex:1 0 100%}
+ .lab-every .heading h1{padding:0;min-height:auto}
+ .lab-every .places{flex:1}
+ .lab-every .places button{padding:0 10px}
+ .lab-every .places .seg{display:flex}
+ .stack .seatpanel{gap:6px;padding:0 8px}
+ .seatpanel .tool{font-size:13px;padding:0 7px;gap:4px;min-width:58px}
+ .seatpanel .tool i{font-size:12px;width:20px;height:20px;line-height:20px}
+ #eWalk{min-width:102px}
+ .viewtype [data-eview=pair]{padding:0 8px}
+ .toolbar .seg{max-width:100%;flex-wrap:wrap}
+ .qdot{min-width:32px;min-height:32px}
+ .qz-card{padding:15px}.qz-q{font-size:17px}
+}
+@media(max-width:600px){
+ .topbar{gap:2px}.topbar .utilities #reportBtn,.topbar .utilities #helpBtn{display:grid}
+ .brand{gap:1px}.brandmark{margin-right:2px}.word{font-size:16px}
+ .rail button .l{display:none}.rail button .s{display:block}
+ .utilities .icon-btn,.utilities .icon-btn:has(span),.brand .social{width:40px}
+ .actions .tool{border-color:var(--line-2)}
+ .lab-every .places .seg button{font-size:13px}
+ .stack .viewtype [data-eview=pair] svg{display:none}
+ .toolbar .seg{flex:1 1 auto}.toolbar .seg button{flex:1 1 auto;font-size:13px;padding:0 7px}
+ .toolbar .tgroup{flex:1 1 100%}.toolbar .tgroup .tool:not(#oClr){flex:1;justify-content:center;padding:0 6px;font-size:13px}
+ .toolbar .tgroup #oClr{width:44px;justify-content:center}
+ .toolbar .seg:has([data-sphoto]){display:grid;grid-template-columns:1fr 1fr}
+ .status .ex{display:block}
+}
+@media(max-width:450px){
+ .topbar{flex-wrap:wrap;height:auto;justify-content:space-between;padding:0 10px;display:grid;grid-template-columns:1fr auto auto}
+ .brand .social,.utilities .icon-btn,.utilities .icon-btn:has(span){width:44px;margin:0}
+ .topbar .top-title{display:flex;grid-row:2;grid-column:1/3;font-size:15px}
+ .utilities{display:contents}
+ .topbar .utilities #bookBtn,.topbar .utilities #reportBtn{grid-row:1}
+ .topbar .utilities #helpBtn{grid-row:1}
+ .topbar{grid-template-columns:1fr auto auto auto;gap:0}
+ .topbar .top-title{grid-column:1/2;grid-row:2}
+ .topbar .unav-slot{grid-row:2;grid-column:2}
+ .topbar .unav-btn{width:44px;height:44px;border:0;justify-content:center}
+ .utilities #fullBtn{grid-row:2;grid-column:3}.utilities #themeBtn{grid-row:2;grid-column:4}
+ .stack .seatpanel .tool{min-width:48px}
+ .stack .seatpanel [data-ego] span{display:none}
+ .stack .seatpanel .viewtype [data-eview=pair]{padding:0 7px}
+ .stack .seatpanel #eWalk{min-width:105px}
+ main{padding:12px 10px}
+ .lab-every .places .seg button{padding:0 6px;gap:4px}
+ .experiment.stack{height:calc(64vw - 14px + 76px + 300px + var(--deck))}
+ .mcq .qdots{gap:6px;display:grid;grid-template-columns:repeat(5,1fr)}
+ .mcq .qdots .qdot{width:100%;height:44px;border-radius:10px}
+}
+@media(max-width:365px){
+ .topbar{padding:0 5px}.topbar .word{font-size:14px}.topbar .brandmark{width:25px}
+ .topbar .top-title{font-size:13px}
+ .places button svg.ic,.stack #eWalk svg{display:none}
+ .stack .seatpanel #eWalk{min-width:86px}
+ .stack .seatpanel .tool{min-width:44px}
+ .stack .seatpanel .viewtype [data-eview=pair]{font-size:12px;padding:0 4px}
+ .toolbar .seg:has([data-beye]) button{font-size:12px;padding:0 4px}
+ .toolbar .tgroup .tool:not(#oClr){font-size:12px;padding:0 5px}
+ .toolbar .tgroup{gap:4px}
+ .starlist{grid-template-columns:1fr}
+}
+@media(max-width:860px) and (max-height:500px){
+ .rail button{flex-direction:row;min-height:44px}.rail button .l{display:none}.rail button .s{display:block}
+ .rail{gap:0;padding:2px}.lab-every .goal{display:none}.lab-every .heading{flex:1}
+ .lab-every .lab-head{display:flex;flex-wrap:wrap}.lab-every .heading h1{font-size:18px}
+ .experiment:not(.stack){height:390px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+}
+@media screen and (max-width:760px){
+ .lab-head .heading{grid-row:1}
+ .lab-head .actions{z-index:1}
+ .lab-head .head-seg .seg{display:flex}
+}
+@media screen and (max-width:450px){
+ .topbar .brand{grid-column:1;grid-row:1}
+ .utilities #bookBtn{grid-column:2}
+ .utilities #reportBtn{grid-column:3}
+ .utilities #helpBtn{grid-column:4}
+}
+@media screen {
+ .distance input:focus-visible{outline-offset:-5px;border-radius:10px}
+ .scene [data-drag=obj]{cursor:ns-resize}
+ .scene [data-drag=obs]{cursor:ew-resize}
+ .scene [data-drag]:active{cursor:grabbing}
+ .stage>.scene{touch-action:pan-y}
+ .stage>.scene [data-drag]{touch-action:none}
+ .step[data-done=true]+.step:not([data-done=true]) .btn[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+ .lab-head .heading .goal{max-width:65ch}
+ .mcq .lab-head .goal{max-width:54ch}
+ .lab-head .heading h1{font-family:'Paperlogy','Paperlogy-7Bold',var(--font-ui)}
+}
+@media screen and (min-width:861px) and (max-width:940px){
+ main{padding-inline:12px}
+ .maphead{padding-inline:9px}.maphead strong{gap:3px;font-size:13px}
+ .maphead .switch{font-size:12px}
+}
+@media screen and (max-width:860px){
+ .appbody,.lab,.lab-head,.readout,.experiment{min-width:0}
+ .maphead{padding-inline:14px}
+ .stack .distance{padding-inline:16px}
+ .stack .seatpanel{justify-content:space-between}
+ .stack .viewtype{margin-left:0}
+ .rail button{font-size:12px}
+ .appbody{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ main{scroll-padding-bottom:76px}
+ .mcq .qz-acts,.qcard,button,input,textarea{scroll-margin-bottom:76px}
+ .stack .seatpanel button,.stack .seatpanel input{scroll-margin-bottom:76px}
+ .lab-every .readout{margin-top:0}
+}
+@media screen and (max-width:450px){
+ .experiment.stack{height:calc(64vw - 14px + 76px + 281px + var(--deck))}
+ .stack .seatpanel [data-ego]{min-width:52px}
+ .stack .seatpanel .viewtype [data-eview=pair]{min-width:74px}
+}
+@media screen and (max-width:365px){.stack .seatpanel [data-ego]{min-width:44px}}
+@media screen{
+ .step[aria-current=step] .cn{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+ .lab-orbit [data-oobs=A][aria-pressed=true],.lab-orbit [data-oobs=B][aria-pressed=true]{box-shadow:none;border-color:var(--c);color:var(--c);background:var(--col)}
+ .lab-orbit [data-oobs=A]{--c:var(--a);--col:var(--a-soft)}
+ .lab-orbit [data-oobs=B]{--c:var(--b);--col:var(--b-soft)}
+ .lab-sky [data-smeas]:not([data-smeas=star]){color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+ .lab-sky [data-smeas]:not([data-smeas=star]):hover{border-color:var(--accent)}
+}
+
+</style>
+<style id="classroom-mode">
+/* v2.5 • 장면, 조작, 결과를 서로 가리지 않게 배치 */
+@media screen {
+:root{--top-h:54px;--rail-w:94px;--panel-w:clamp(310px,25.7vw,410px)}
+.topbar{height:var(--top-h);gap:13px;padding-inline:16px}
+.brandmark{width:33px;height:36px}.word{font-size:18px}
+.top-title{font-size:17px}
+#otherTools{display:none}
+#extras{display:contents}
+#extras .unav-slot{order:-1;margin-right:12px}
+.topbar .utilities{gap:0}
+.utilities .icon-btn:has(span){padding:0;width:44px;display:grid}
+.utilities .icon-btn span{display:none}
+.brand .social{margin:0;width:44px;height:44px}
+#extras .unav-btn::before{inset:-4px 0}
+.lab-head h1{font-size:clamp(21px,1.65vw,26px);line-height:1.32}
+.lab-head,.toolbar,.work,.bench,.lab{gap:10px}
+.lab-head .goal{line-height:1.45;font-size:14px;margin:0}
+.actions .tool{padding-inline:13px}
+.tool,.btn,.btn.small,.linkbtn,.check.tight,.switch,.rng,.rng input,.vrow input[type=range]{min-height:44px}
+.tool,.btn,.linkbtn,.btn.small,.icon-btn{min-width:44px}
+.tool::before,.btn::before,.btn.small::before,.linkbtn::before{inset:0}
+.seg{padding:2px}.seg button{min-width:44px;min-height:38px}
+.seg button::before{inset:-3px 0}
+.seg button[aria-pressed=true]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+.experiment{--deck:60px;--gap:12px}
+.distance{display:flex;flex-direction:row;gap:12px;white-space:nowrap;align-items:center;justify-content:space-between;padding-inline:15px;font-size:14px}
+.distance input{order:1;min-width:56px;flex:1;height:44px}
+.distance output{order:2;font-size:19px;min-width:3em;text-align:right}
+.seatpanel{padding-inline:16px}
+.readout{min-height:48px;padding:2px 14px;gap:14px;border-radius:13px}
+.reading{padding-right:14px;gap:6px}
+.reading output{font-size:24px;min-width:2em}
+.reading svg.ic{width:24px;height:24px}
+.readout #status{font-size:15px;line-height:1.4}
+.readout .ex{margin-left:10px;display:inline;font-variant-numeric:tabular-nums;white-space:normal}
+.readout .linkbtn{gap:4px}
+.status{font-size:15px;min-height:44px;padding:9px 12px 9px 20px;line-height:1.5}
+.status::before{top:10px;bottom:10px}
+.panel-scroll{padding:10px 14px 14px;scrollbar-gutter:auto}
+.pg+.pg,.lab-orbit .pg+.pg{margin-top:10px;padding-top:9px}
+.pg-title{font-size:16px;margin-bottom:7px}.pg-row,.panel .pg-row{margin:0 0 2px}
+.pg-row .pg-title{margin:0}
+.pg-row .linkbtn{padding-inline:6px}
+.panel .help,.panel .empty{font-size:14px;margin:4px 0;line-height:1.5}
+.orbitActions{display:flex;gap:8px;align-items:center;margin:9px 0 6px}
+.orbitActions .btn{justify-content:center;flex:1 0 auto}
+#oHint{min-height:42px}
+#realInfo{font-size:13px;color:var(--text-2)}
+#oDXh{margin:0 0 2px}
+#oReal[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.steps{gap:0}
+.step{padding:6px 0;gap:4px 8px}
+.step .sv{font-size:13px}
+#st3,#st4,#st5{grid-template-columns:24px minmax(0,1fr) auto}
+:is(#st3,#st4,#st5) .sa{grid-column:3;grid-row:1}
+:is(#st3,#st4,#st5) button{min-width:109px;justify-content:center}
+#st2 .sa button{min-width:0;flex:1 1 auto;justify-content:center}
+#st2 .sa{flex-wrap:nowrap}
+#sv4{color:var(--accent)}
+.step[aria-current=step] .st{font-weight:750}
+.step .sa .btn{font-size:14px}
+.s3d-btn{min-height:36px}
+}
+@media screen and (min-width:861px){
+ main{padding:10px 16px 12px}
+ .rail{padding:12px 6px;gap:4px}
+ .rail button{min-height:clamp(58px,9vh,82px);padding:5px 0;gap:5px;font-size:13px}
+ .rail button svg.ic{width:23px;height:23px}
+ .rail button:nth-child(5){margin-top:16px}
+ .rail button:nth-child(5)::before{top:-11px}
+ .lab-every{grid-template-rows:auto minmax(350px,1fr) auto}
+ .lab:not(.lab-every):has(.work){grid-template-rows:auto minmax(366px,1fr)}
+ .lab-head .heading{display:flex;align-items:center;gap:6px 15px}
+ .heading h1{white-space:nowrap}
+ .lab .toolbar{gap:7px;min-height:44px}
+ .toolbar .seg button,.toolbar .tool{padding-inline:11px}
+ .toolbar .tool{font-size:14px}
+ .lab .toolbar .tgroup{gap:6px}
+ .lab-head .heading .goal{max-width:unset}
+ .lab-board .panel-scroll{padding-top:16px}
+ .lab-sky .panel-scroll{padding-top:16px}
+ .lab .panel-scroll{scroll-padding:15px}
+ .lab-orbit .vrow{min-height:44px}
+ #oDX{margin:0}
+ .lab-orbit .meter{padding:6px 9px;min-height:47px}
+ .lab-orbit .meter b{font-size:19px}
+ .lab-orbit .meter span{line-height:1.35}
+ .panel .help{line-height:1.45}
+ .lab-every .distance{left:1px}
+ .lab-every .seatpanel{gap:10px}
+ .btn.small,.tool{line-height:1.2}
+}
+@media screen and (min-width:861px) and (max-width:1239px){
+ main{padding:8px 12px 10px}
+ .lab,.work,.bench{gap:8px}
+ .topbar{gap:9px;padding-inline:12px}
+ .heading h1{font-size:21px}
+ .lab-head .heading{gap:9px}
+ .actions .tool{padding-inline:10px}
+ .actions #resetLab{width:44px}
+ .actions #resetLab span{display:none}
+ .lab .places .seg button{padding-inline:12px}
+ .lab .places{padding-right:10px}
+ .lab .toolbar .tool,.lab .toolbar .seg button{font-size:13px;padding-inline:8px}
+ .lab .toolbar{gap:5px}.tsep{display:none}
+ .rng.month input{width:92px}
+ .rng.month{gap:5px}
+ .lab-orbit .meter{min-height:44px}
+ .panel-scroll{padding-inline:12px}
+ .step .sa .btn{padding:0 6px;font-size:13px}
+ .distance{gap:8px;padding-inline:10px}
+ .distance output{font-size:17px}
+ .lab-sky .head-seg button{padding-inline:9px}
+ .readout .ex{font-size:13px}
+}
+@media screen and (min-width:861px) and (max-width:1080px){
+ :root{--rail-w:84px;--panel-w:298px;--top-h:50px}
+ .rail{padding-inline:4px}
+ .rail button{font-size:12px}
+ .maphead{padding:0 9px}
+ .maphead strong{font-size:13px;gap:4px}.switch{font-size:12px;gap:4px}
+ .lab-head .heading{display:block}
+ .lab-head .heading .goal{font-size:13px;line-height:1.4}
+ .lab-every .seatpanel{padding-inline:9px;gap:6px}
+ .viewtype .seg button{padding-inline:9px}
+ .lab-sky .heading .goal{max-width:31em}
+ .lab .toolbar{gap:5px}
+ .lab-board .toolbar .seg{flex:1 0 auto}
+ .lab-board .toolbar .seg button{flex:1;padding-inline:6px}
+ .lab-orbit .toolbar,.lab-sky .toolbar{justify-content:space-between}
+ .lab-orbit .toolbar .tgroup,.lab-sky .toolbar .seg:has([data-sphoto]){flex:1 1 auto}
+ .lab-orbit .toolbar .tgroup button:not(#oClr),.lab-sky [data-sphoto]{flex:1;justify-content:center}
+ .toolbar .seg button{padding-inline:7px}
+ .lab-orbit .panel-scroll{padding:4px 10px 10px}
+ .lab-orbit .pg+.pg{margin-top:6px;padding-top:6px}
+ .lab-orbit .meter{min-height:41px;padding:4px 7px}
+ .lab-orbit .meter b{font-size:17px}
+ .lab-orbit .help,.lab-orbit .check{font-size:13px}
+ .orbitActions{gap:5px;margin-top:5px}
+ .orbitActions .btn{padding-inline:7px;font-size:13px}
+ .step .sa .btn{font-size:13px}
+ .step{padding:4px 0;gap:3px 6px}
+ .readout .ex{display:block;margin:0}
+}
+@media screen and (min-width:861px) and (max-height:620px){
+ .topbar{height:48px}:root{--top-h:48px}
+ .lab,.bench{gap:6px}
+ .panel-scroll{padding-top:5px}
+ .lab-every{--deck:54px}.experiment{--deck:54px}
+ .rail button{min-height:54px}
+}
+@media screen and (max-width:860px){
+ :root{--top-h:48px}
+ .lab .lab-head{gap:6px 8px}
+ .topbar{padding-inline:8px;gap:6px}
+ .topbar .word{font-size:16px}
+ .topbar .brandmark{width:29px}
+ .topbar .utilities .icon-btn,.topbar .brand .social{width:44px;height:44px}
+ .topbar .utilities{display:flex}
+ .appbody{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .rail,.keep-on .rail{padding:3px 4px calc(3px + env(safe-area-inset-bottom));gap:2px}
+ .rail button,.rail button:nth-child(5){min-height:50px;gap:2px;padding:2px 0}
+ .rail button svg.ic{width:20px;height:20px}
+ main{padding:9px 10px 12px}
+ .lab{gap:8px}
+ .lab-every .heading h1{min-height:auto;font-size:21px;padding:0}
+ .lab-every .heading .goal,.lab .heading .goal{font-size:13px;margin-top:1px}
+ .lab .heading .goal{line-height:1.4}
+ .lab .heading h1{font-size:20px}
+ .lab .experiment.stack{height:calc(var(--vh,220px) + 111px + clamp(242px,29dvh,315px));--deck:0px}
+ .lab .experiment.stack::after{height:calc(var(--vh) + 102px)}
+ .lab .experiment.stack::before{top:calc(var(--vh) + 110px)}
+ .stack .maphead{top:calc(var(--vh) + 110px)}
+ .stack .seatpanel{top:var(--vh);height:56px;padding:0 9px;gap:6px}
+ .stack .distance{top:calc(var(--vh) + 56px);left:1px;padding:0 14px;gap:10px;height:44px}
+ .stack .distance output{font-size:17px}
+ .stack .distance input{margin:0}
+ .stack .distance span{font-size:13px}
+ .lab .readout{padding:4px 12px 11px}
+ .lab .readout .ex{display:block;margin:2px 0 0}
+ .lab .readout #status{font-size:14px}
+ .lab .readout{gap:0 10px}
+ .lab .readout .reading{padding-right:0}
+ .lab-every .places .seg button{padding:0 8px}
+ .lab .actions .tool{padding:0;width:44px}
+ .lab .actions .tool span{display:none}
+ .lab .toolbar{gap:6px}
+ .work{gap:8px}.lab .bench{gap:7px}
+ .lab .panel-scroll{padding:10px 12px}
+ .lab .status{font-size:14px;padding:7px 10px 7px 18px}
+ .lab-board .stage,.lab-sky .stage{max-height:520px;width:100%}
+ .lab-orbit .stage{max-height:540px;width:100%}
+ .lab .toolbar .seg button{padding-inline:6px}
+ .lab .step .sa button{font-size:13px}
+ .lab .pg-title{font-size:16px}
+ .lab .panel .help{font-size:13px}
+ .lab .toolbar .tgroup .tool{justify-content:center}
+}
+@media screen and (max-width:760px){
+ .lab-every .lab-head .heading{display:flex;align-items:center;gap:10px}
+ .lab-every .heading h1{white-space:nowrap}
+ .lab-every .lab-head .heading .goal{margin:0}
+ .lab .lab-head .heading h1{font-size:19px}
+ .lab .lab-head .heading .goal{font-size:13px}
+ .lab-sky .lab-head .head-seg button{font-size:13px}
+}
+@media screen and (max-width:520px){
+ .topbar{display:flex;flex-wrap:nowrap;height:48px;padding-inline:6px;gap:0}
+ .topbar .top-title,.topbar>.vdiv,.topbar .utilities .hsep{display:none}
+ .topbar .brand{gap:0}.topbar .word{margin-right:5px}
+ .topbar .utilities{display:flex;margin-left:auto;align-items:center}
+ #otherTools{display:grid;order:4}
+ #otherTools[aria-expanded=true]{background:var(--surface-2);color:var(--accent)}
+ #extras{display:none;position:absolute;right:8px;top:46px;padding:6px;width:185px;z-index:44;background:var(--surface-1);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow-3)}
+ #otherTools[aria-expanded=true]+#extras{display:grid}
+ #extras>*{grid-column:auto!important;grid-row:auto!important}
+ #extras .unav-slot{margin:0;order:3}
+ #extras .unav-btn,#extras .icon-btn:is(#helpBtn,#reportBtn){width:100%;display:flex;gap:9px;justify-content:flex-start;padding-inline:10px;min-height:44px;border:none}
+ #extras .unav-tx,#extras .icon-btn span{display:inline;font-weight:650;font-size:14px}
+ #extras .unav-btn svg{width:19px;height:19px}
+ .lab .lab-head .heading .goal{line-height:1.35}
+ .lab-every .lab-head .heading .goal{font-size:12px}
+ .lab .places .seg{border-radius:11px}
+ .lab .toolbar .check{font-size:13px}
+ .lab .toolbar .seg:has([data-sphoto]){display:flex;flex-wrap:nowrap}
+ .lab .toolbar .seg [data-sphoto]{font-size:13px;flex:1 0 auto}
+ .lab .toolbar .tgroup .tool:not(#oClr){padding-inline:6px}
+ .lab .panel .step{gap:3px 5px}
+ .lab .panel .step .sa button{padding-inline:6px}
+ .lab .panel .orbitActions button{padding-inline:6px;font-size:13px}
+}
+@media screen and (max-width:380px){
+ .topbar .brandmark{display:none}
+ .topbar .word{font-size:15px;margin-right:3px}
+ .lab .lab-head .heading h1{font-size:18px}
+ .lab-every .lab-head .heading{gap:8px}
+ .lab .toolbar .seg [data-sphoto]{font-size:12px;padding-inline:3px}
+ .lab .step .sa .btn{font-size:12px}
+ .lab .toolbar .tgroup .tool:not(#oClr){font-size:12px}
+}
+@media screen and (max-width:345px){
+ .topbar{padding:0 1px}.topbar .word{font-size:13px;margin-right:0}
+ .lab .lab-head .heading .goal{font-size:12px}
+ .lab .panel-scroll{padding:9px}
+ .lab .toolbar .seg:has([data-beye]) button{font-size:12px;padding:0 3px}
+ .lab .toolbar .seg:has([data-sphoto]){display:grid;grid-template-columns:1fr 1fr}
+ .stack .distance{padding-inline:10px}
+}
+@media screen and (max-height:500px) and (min-width:666px) and (max-width:860px){
+ .lab-every .lab-head .heading{flex:1 1 110px}
+ .lab-every .lab-head .places{flex:0 0 auto}
+ .lab-every .goal{display:none}
+ .appbody:has(.lab-every){display:flex;flex-direction:column;padding:0}
+ .appbody:has(.lab-every) .rail{position:relative;order:2;bottom:auto}
+ .lab-every .experiment:not(.stack){height:max(267px,calc(100dvh - 119px));--deck:54px}
+ .lab-every .seatpanel{padding:0 7px;gap:5px}
+ .lab-every .seatpanel .tool{min-width:54px;font-size:13px}
+ .lab-every .viewtype button{font-size:13px;padding-inline:6px}
+ .lab-every .distance{gap:6px;padding:0 8px;font-size:12px}
+ .lab-every .distance output{font-size:15px}
+ .lab-every .maphead{padding-inline:7px}.lab-every .maphead strong{font-size:12px;gap:4px}
+ .lab-every .switch{font-size:12px;gap:4px}
+ main{padding-top:5px}
+}
+@media screen and (max-width:860px){
+ .lab .bench>.nearAction{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+ .lab .bench>.nearAction button{flex:1;min-width:0;justify-content:center;font-size:14px;padding-inline:4px}
+ .lab .bench>.nearAction.vrow{padding:0 10px;border-radius:12px;background:var(--surface-1);font-size:14px}
+ .lab .bench>.nearAction #oDX{flex:1;min-width:45px;width:auto;margin:0}
+ .lab .bench>.nearAction #oDXOut{color:var(--accent);font-size:17px}
+ .lab .bench>.nearAction:empty{display:none}
+ .lab .bench>.nearAction [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+ .lab .bench>.nearAction [data-smeas]{background:var(--accent-soft);color:var(--accent)}
+ .lab-orbit .bench .stage,.lab-sky .bench .stage,.lab-board .bench .stage{max-height:clamp(265px,calc(100dvh - 394px),520px)}
+ .lab-orbit .bench,.lab-board .bench,.lab-sky .bench{scroll-margin-top:52px}
+ .lab .bench>.nearAction,.lab .bench #stage{scroll-margin-bottom:70px}
+}
+.unav-pop:not(.is-open){pointer-events:none}
+
+</style>
+<style>
+@media screen {
+ .topbar .word{display:inline-flex;flex-direction:column;gap:3px;align-items:center}
+ .topbar .word #ver{display:block;color:var(--accent);font:650 12px/1.15 var(--font-ui);font-variant-numeric:tabular-nums;letter-spacing:0;border:0;padding:0;margin:0;white-space:nowrap}
+}
+@media screen and (max-width:380px){.topbar .word #ver{font-size:11px;letter-spacing:-.04em}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">실험 내용으로 건너뛰기</a>
@@ -694,18 +1323,20 @@ dialog.drawer.sheet{--lift:0px}
 <header class="topbar">
   <div class="brand">
     <span class="brandmark" id="brandIc" aria-hidden="true"></span>
-    <span class="word">송쌤과학</span>
+    <span class="word">송쌤과학<span class="ver" id="ver">버전 2.50</span></span>
     <span class="vdiv" aria-hidden="true"></span>
     <a class="social" id="yt" href="https://www.youtube.com/@songsamscience" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 유튜브 채널 (새 창)" title="YouTube @songsamscience (새 창)"></a>
     <a class="social" id="ig" href="https://www.instagram.com/songsamscience/" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 인스타그램 (새 창)" title="Instagram @songsamscience (새 창)"></a>
   </div>
   <span class="vdiv" aria-hidden="true"></span>
-  <div class="top-title"><span class="t">연주 시차와 별까지의 거리</span><span class="ver" id="ver"></span></div>
-  <div class="unav-slot" id="unitNav"></div>
+  <div class="top-title"><span class="t">연주 시차와 별까지의 거리</span></div>
+
   <div class="utilities">
     <button class="icon-btn" id="bookBtn" aria-label="이론 보기" title="이론 보기"></button>
+    <button id="otherTools" class="icon-btn" aria-label="리포트, 도움말, 단원 이동" aria-expanded="false" aria-controls="extras"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" stroke-width="3"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+    <div id="extras"><div class="unav-slot" id="unitNav"></div>
     <button class="icon-btn" id="reportBtn" aria-label="학습 리포트 (R)" title="학습 리포트 (R)"></button>
-    <button class="icon-btn" id="helpBtn" aria-label="도움말 (H)" title="도움말 (H)"></button>
+    <button class="icon-btn" id="helpBtn" aria-label="도움말 (H)" title="도움말 (H)"></button></div>
     <span class="hsep" aria-hidden="true"></span>
     <button class="icon-btn" id="fullBtn" aria-label="전체화면 (F)" title="전체화면 (F)"></button>
     <button class="icon-btn" id="themeBtn" aria-label="라이트 모드로 전환 (D)" title="라이트 모드로 전환 (D)"></button>
@@ -714,7 +1345,7 @@ dialog.drawer.sheet{--lift:0px}
 <div class="appbody">
   <nav class="rail" id="rail" aria-label="실험 화면"></nav>
   <div class="keep-offer" id="keepToast" role="region" aria-label="이 기기에 남긴 지난 기록" hidden></div>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1"><h1>일상 속 시차</h1><p>A와 B 자리를 번갈아 선택해 선생님이 가리는 글씨를 비교해 보세요.</p><p>그림이 뜨지 않으면 파일을 내려받아 JavaScript가 켜진 브라우저에서 다시 열어 주세요.</p></main>
 </div>
 <dialog id="modal" class="sheet" aria-labelledby="modalTitle">
   <header class="dialog-head"><h2 id="modalTitle"></h2><button class="icon-btn" id="closeModal" aria-label="닫기"></button></header>
@@ -5804,7 +6435,7 @@ void main() {
     };
     const show = focusFirst => {
       if (open) return; open = true; clearTimeout(timer); pop.hidden = false; place(); btn.setAttribute('aria-expanded', 'true');
-      requestAnimationFrame(() => pop.classList.add('is-open'));
+      requestAnimationFrame(() => {if(open)pop.classList.add('is-open')});
       if (focusFirst) { const it = items(); (it.find(e => e.getAttribute('aria-current')) || it[0]).focus(); }
     };
     const hide = back => {
@@ -5837,7 +6468,7 @@ void main() {
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '2.3.1', APP_DATE = '2026-12-20';
+const APP_VERSION = '2.50', APP_DATE = '2026-12-20';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}, "P5": {"w": 960, "h": 638}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -5931,7 +6562,8 @@ class Scene {
     svg.setAttribute('role', 'group');
     host.appendChild(svg);
     this.W = 640; this.H = 400; this.drag = null; this.dirty = true;
-    svg.addEventListener('pointerdown', e => this._down(e));
+    svg.addEventListener('pointerdown', e => {if(e.isPrimary!==false && !this.drag) this._down(e)});
+    svg.addEventListener('blur', () => this._up(),true);
     svg.addEventListener('pointermove', e => this._move(e));
     svg.addEventListener('pointerup', e => this._up(e));
     svg.addEventListener('pointercancel', e => this._up(e));
@@ -5941,6 +6573,10 @@ class Scene {
     svg.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('[data-drag]')) e.preventDefault(); }, { passive: false });
   }
   resize() {
+    if (this.P==='ev') {
+      const host=this.host, stacked=host.clientWidth<644;
+      host.closest('.experiment').classList.toggle('stack',stacked);
+    }
     const r = this.host.getBoundingClientRect();
     this.W = Math.max(220, Math.round(r.width)); this.H = Math.max(150, Math.round(r.height));
     this.svg.setAttribute('viewBox', `0 0 ${this.W} ${this.H}`);
@@ -6109,6 +6745,20 @@ class EverydayLab extends Scene {
       const k = Math.min((W - 2 * pad) / mw, (H - vh - gap - 2 * pad) / mh);
       map = { x: (W - mw * k) / 2, y: pad + vh + gap, w: mw * k, h: mh * k, k };
     }
+        if(this.P==='ev') {
+      const narrow=W<644, gutter=12, width=narrow?W:Math.max(222,Math.round(W*.309));
+      const panel=this.host.closest('.experiment');
+      panel.classList.toggle('stack',narrow);
+      panel.style.setProperty('--mw',width+'px');
+      const vh=narrow?Math.round(Math.min(W*.60,308)):H;
+      panel.style.setProperty('--vh',vh+'px');
+      const start=narrow?vh+110:0, high=Math.max(205,H-start);
+      this.frame={x:0,y:start,w:width,h:high};
+      const k=Math.min((width-24)/mw,(high-85)/mh);
+      map={x:(width-mw*k)/2,y:start+52+(high-85-mh*k)/2,w:mw*k,h:mh*k,k};
+      view={x:narrow?0:width+gutter,y:0,w:narrow?W:W-width-gutter,h:vh};
+    }
+
     this.mapBox = map; this.viewBox = view;
     const set = (id, b) => { const r = this.svg.querySelector('#' + this.P + id); if (r && b) { r.setAttribute('x', b.x); r.setAttribute('y', b.y); r.setAttribute('width', b.w); r.setAttribute('height', b.h); r.setAttribute('rx', this.mini ? 6 : 10); } };
     set('-cmr', map); set('-cvr', view);
@@ -6158,9 +6808,9 @@ class EverydayLab extends Scene {
   setScene(id) { if (!EVERY[id] || id === this.s.scene) return; this.s.scene = id; this.s.walk = false; this.layout(); this.dirty = true; }
   setOx(v, snap) { const S = this.S; v = clamp(v, S.xMin, S.xMax); if (snap) { if (Math.abs(v - S.A) < .12 * (S.B - S.A) / 3.2) v = S.A; if (Math.abs(v - S.B) < .12 * (S.B - S.A) / 3.2) v = S.B; } this.ox = Math.round(v * 100) / 100; this.dirty = true; }
   setD(v) { const D = this.S.d; this.d = clamp(Math.round(v / D.step) * D.step, D.min, D.max); this.d = Math.round(this.d * 100) / 100; this.dirty = true; }
-  goTo(which) { this.s.walk = false; this.setOx(which === 'A' ? this.S.A : this.S.B); }
+  goTo(which) { this.s.walk = false; this.s.view='now'; this.setOx(which === 'A' ? this.S.A : this.S.B); }
   toggleWalk() {
-    this.s.walk = !this.s.walk;
+    this.s.view='now'; this.s.walk = !this.s.walk;
     if (this.s.walk) { const S = this.S, u = clamp((this.ox - S.A) / (S.B - S.A), 0, 1); this.walkP = u >= .999 ? .5 : (u <= .001 ? 0 : .15 + .35 * u); }
     this.dirty = true;
   }
@@ -6173,21 +6823,23 @@ class EverydayLab extends Scene {
     this.ox = S.A + (S.B - S.A) * u;
     return true;
   }
-  dragStart(name) { if (name === 'obs' || name === '_bgobs') this.s.walk = false; }
+  dragStart(name,p) {
+    this.delta = name==='obj'? this.my(this.d)-p[1] : this.mx(this.ox)-p[0];
+    if (name === 'obs' || name === '_bgobs') { this.s.walk = false; this.s.view='now'; } }
   dragMove(name, p) {
-    if (name === 'obs' || name === '_bg') this.setOx(this.wx(p[0]), true);
-    else if (name === 'obj') this.setD(this.wy(p[1]));
+    if (name === 'obs' || name === '_bg') this.setOx(this.wx(p[0]+(name==='obs'?this.delta:0)),true);
+    else if(name==='obj') this.setD(this.wy(p[1]+this.delta));
   }
   bgDown(p) {
     const b = this.mapBox; if (!b) return false;
     if (p[0] < b.x || p[0] > b.x + b.w || p[1] < b.y || p[1] > b.y + b.h) return false;
     if (this.wy(p[1]) > this.S.d.min * .45) return false;              // 관측자 줄 근처를 누르면 그 자리로
-    this.s.walk = false; this.setOx(this.wx(p[0]), true); this.onChange && this.onChange(); return true;
+    this.s.walk = false; this.s.view='now'; this.setOx(this.wx(p[0]), true); this.onChange && this.onChange(); return true;
   }
   keyMove(name, k, big) {
     const S = this.S;
     if (name === 'obs') {
-      this.s.walk = false;
+      this.s.walk = false; this.s.view='now';
       if (k === 'Home') this.setOx(S.A); else if (k === 'End') this.setOx(S.B);
       else if (k === 'ArrowLeft' || k === 'ArrowRight') this.setOx(this.ox + (k === 'ArrowRight' ? 1 : -1) * (big ? .5 : .1));
       else return false; return true;
@@ -6213,13 +6865,78 @@ class EverydayLab extends Scene {
     this.hObs.setAttribute('aria-valuetext', `${this.posName(this.ox)}`);
     const S = this.S, b = this.objBox();
     const cx = this.mx(0), cy = this.my(this.d);
+    for (const [g,low,high,value] of [[this.hObs,S.xMin,S.xMax,this.ox],[this.hObj,S.d.min,S.d.max,this.d]]) {
+      g.setAttribute('aria-valuemin',low);g.setAttribute('aria-valuemax',high);g.setAttribute('aria-valuenow',value.toFixed(2));
+    }
+    this.hObj.setAttribute('aria-orientation','vertical');
+    b.w=Math.max(62,b.w); b.h=Math.max(34,b.h);
     this.hObj.setAttribute('transform', `translate(${f1(cx)} ${f1(cy)})`);
     const hr = this.hObj.querySelector('.hitr'), fr = this.hObj.querySelector('.focus-ring');
     [hr, fr].forEach(r => { r.setAttribute('x', -b.w / 2 - 6); r.setAttribute('y', -b.h / 2 - 6); r.setAttribute('width', b.w + 12); r.setAttribute('height', b.h + 12); });
     this.hObj.setAttribute('aria-valuetext', `${S.obj}까지 ${f1(this.d)} m`);
   }
   objBox() { const k = this.mapBox.k; return this.s.scene === 'class' ? { w: Math.max(30, .5 * k), h: Math.max(26, .34 * k) } : { w: Math.max(30, 1.8 * k), h: Math.max(22, .5 * k) }; }
+  plan(){
+    const b=this.frame,S=this.S,cls=S.id==='class',x=v=>this.mx(v),y=v=>this.my(v),X=x(0),Y=y(this.d),base=y(0),top=y(S.bgY),k=this.mapBox.k;
+    const ink=T('--text-1'),sub=T('--text-2'),line=T('--line-2'),paper=T('--stage'),a=T('--a'),d=T('--b'),gold=T('--angle'),compact=b.h<370;
+    const text=(cx,cy,t,col=ink,size=14,anchor='middle')=>`<text x="${cx}" y="${cy}" fill="${col}" text-anchor="${anchor}" font-size="${size}" font-weight="700" paint-order="stroke" stroke="${paper}" stroke-width="4" stroke-linejoin="round">${t}</text>`;
+    const ln=(x1,y1,x2,y2,color,w=1,dash='',opacity=1)=>`<line${A({x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash||null,'stroke-linecap':'round',opacity})}/>`;
+    const rect=(x,y,width,height,rx,fill,stroke='none')=>`<rect${A({x,y,width,height,rx,fill,stroke})}/>`;
+    const circ=(cx,cy,r,fill,stroke='none',w=1)=>`<circle${A({cx,cy,r,fill,stroke,'stroke-width':w})}/>`;
+    const grid=this.P+'-grid',mask=this.P+'-frame';
+    let h=`<defs><pattern id="${grid}" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="${line}" stroke-opacity=".41" fill="none"/></pattern><clipPath id="${mask}">${rect(0,b.y,b.w,b.h,15,paper)}</clipPath></defs><g clip-path="url(#${mask})">`;
+    h+=rect(0,b.y,b.w,b.h,15,paper)+rect(0,b.y+47,b.w,b.h-47,0,'url(#'+grid+')')+ln(0,b.y+47,b.w,b.y+47,line,1,'',.55);
+    if(cls){
+      const len=k*4.8;
+      h+=rect(X-len/2,top-6,len,12,3,'#32675e','#78b8a8')+ln(X-len/2,top+6,X+len/2,top+6,'#c79d69',2);
+      h+=text(X-len/2-10,top+5,'칠판',sub,12,'end');
+    }else{
+      for(const [u,txt] of [[-7,'텐트'],[7,'캠핑카']]){
+        const w=u<0?34:50;
+        h+=rect(x(u)-w/2,top-9,w,18,5,u<0?'#f4754c':'#f4f5fa','#9a9cb0')+text(x(u),top+26,txt,sub,12);
+        if(u<0) h+=ln(x(u),top-8,x(u),top+8,'#ffce71',3);
+        else h+=rect(x(u)+11,top-7,9,14,2,'#37516e');
+      }
+    }
+    const pair=this.s.view==='pair',ox=this.ox;
+    const ray=(v,col,dash)=>{
+      const u=x(v),z=x(this.landX(v));
+      return ln(u,base,X,Y,col,2.6,dash)+ln(X,Y,z,top,col,2,'4 5')+circ(z,top,4.5,col,paper,1.5);
+    };
+    if(this.s.lines){
+      h+=`<path d="M${x(S.A)} ${base}L${X} ${Y} ${x(S.B)} ${base}Z" fill="${a}" fill-opacity=".065"/>`;
+      h+=ray(S.A,a,'')+ray(S.B,d,'9 5');
+      if(!pair&&Math.min(Math.abs(ox-S.A),Math.abs(ox-S.B))>.06) h+=ray(ox,ink,'3 5');
+      const angle=Math.atan2(x(S.B)-X,base-Y),r=Math.min(46,(base-Y)*.39), dx=Math.sin(angle)*r,dy=Math.cos(angle)*r;
+      h+=`<path d="M${X-dx} ${Y+dy} A${r} ${r} 0 0 0 ${X+dx} ${Y+dy}" fill="none" stroke="${gold}" stroke-width="3"/>`;
+      if(base-Y>78) h+=text(X,Y+r+23,f0(this.parallax())+'°',gold,compact?15:18);
+      else h+=text(X-38,Y+Math.min(28,(base-Y)/2)+4,f0(this.parallax())+'°',gold,15,'end');
+    }
+    const sz=compact?Math.min(10,k*.43):13;
+    if(cls){
+      h+=rect(X-sz*1.32,Y-sz*.54,sz*2.64,sz*1.22,8,'#609cec','#a8cdff')+circ(X,Y-1,sz*.73,'#47353b','#f1ae75',2);
+    }else h+=rect(X-17,Y-4,34,8,2,'#f5be72','#8c6437')+circ(X,Y,5,'#855331');
+    h+=text(X+29,Y+5,S.obj,ink,compact?13:14,'start');
+    h+=`<path d="M${X-32} ${Y-5}l4-4 4 4m-8 10 4 4 4-4" stroke="${sub}" fill="none" stroke-width="2" stroke-linecap="round"/>`;
+    h+=ln(x(S.xMin),base,x(S.xMax),base,line,2);
+    for(const [v,name,col] of [[S.A,'A',a],[S.B,'B',d]]){
+      const u=x(v), selected=pair||Math.abs(ox-v)<.06;
+      const rad=Math.min(selected?16:13,(x(S.B)-x(S.A))*.46);
+      h+=circ(u,base,rad,paper,col,selected?2.5:1.5);
+      if(selected) h+=circ(u,base,rad-3,col);
+      h+=`<text x="${u}" y="${base+5}" fill="${selected?paper:col}" font-size="14" text-anchor="middle" font-weight="900">${name}</text>`;
+      if(selected) h+=`<path d="M${u-5} ${base+24}l5-5 5 5Z" fill="${col}"/>`;
+    }
+    if(!pair&&Math.min(Math.abs(ox-S.A),Math.abs(ox-S.B))>.06) h+=circ(x(ox),base,8,ink,paper,2);
+    const lo=Math.min(base+34,b.y+b.h-10);
+    if(x(S.B)-x(S.A)>100){
+      h+=ln(x(S.A),lo,X-27,lo,line)+ln(X+27,lo,x(S.B),lo,line)+text(X,lo+4,f1(S.B-S.A)+' m',sub,13);
+    }else h+=text(X,lo+4,f1(S.B-S.A)+' m',sub,12);
+    return h+'</g>';
+  }
+
   drawMap() {
+    if(this.frame) return this.plan();
     const b = this.mapBox, S = this.S, k = b.k, P = this.P, cls = this.s.scene === 'class';
     const mx = x => this.mx(x), my = y => this.my(y);
     let h = `<g clip-path="url(#${P}-cm)"><rect${A({ x: b.x, y: b.y, width: b.w, height: b.h, fill: cls ? T('--map-floor') : T('--map-green') })}/>`;
@@ -6292,11 +7009,22 @@ class EverydayLab extends Scene {
   /* ── 보이는 모습 ── */
   cam(box, ox, pair) {
     const S = this.S, F = (box.w / 2) / Math.tan(PX.rad(S.fov / 2));
+    if(this.frame){
+      const lens = S.id==='class' ? Math.min(F,box.h*2.12) : Math.min(box.w*.81,box.h*3.2);
+      // 관측자가 옆으로 이동하면 시야 중심도 조금 옮겨 가장 가까운 대상까지 화면 안에 둔다.
+      const offset = S.id==='class' ? ox*lens*(.097+.078*Math.max(0,Math.abs(ox)-1.6)) : 0;
+      return {F:lens,cx:box.x+box.w/2+offset,cy:box.y+box.h*(pair?.51:S.id==='class'?.54:S.horizon), ox,eyeZ:S.eyeZ,near:.35};
+    }
     return { F, cx: box.x + box.w / 2, cy: box.y + box.h * (pair ? S.pairHorizon : S.horizon), ox, eyeZ: S.eyeZ, near: .35 };
   }
   drawViews() {
     const v = this.viewBox, P = this.P;
     const chip = (x, y, text, col) => {
+      if(this.frame) {
+        const compact=v.w<460||this.s.view==='pair' && v.h<360, tx=compact?text.split(' ')[0]+' '+this.S.where:text;
+        const w=tx.length*12+37;
+        return `<g transform="translate(${x+3} ${y+3})"><rect width="${w}" height="32" rx="9" fill="#0c1a30" opacity=".89"/><circle cx="16" cy="16" r="5" fill="${col?T(col):'#ffffff'}"/><text x="29" y="21" class="t13" fill="#fff">${tx}</text></g>`;
+      }
       const w = text.length * 13 + 22;
       return `<g><rect${A({ x, y, width: w, height: 26, rx: 13, fill: T('--stage-chip-bg'), 'fill-opacity': .78 })}/>${col ? `<circle${A({ cx: x + 13, cy: y + 13, r: 5, fill: T(col) })}/>` : ''}<text${A({ x: x + (col ? 24 : 12), y: y + 17.5, fill: T('--on-stage-1') })} class="t13">${esc(text)}</text></g>`;
     };
@@ -6366,6 +7094,98 @@ class EverydayLab extends Scene {
   }
   /* 앞을 보고 선 평면(깊이 y) 위에 m 단위로 그리는 묶음: 로컬 (x, −z) */
   flat(c, x0, y, z0, inner) { const k = c.F / y, p = this.P3(c, x0, y, z0); return `<g transform="translate(${f1(p[0])} ${f1(p[1])}) scale(${Math.round(k * 1000) / 1000})">${inner}</g>`; }
+  sunlight(c,X,Y,H,nr){
+    let h='';
+    const poly=(p,col,op)=>this.poly3(c,p,col,' opacity="'+op+'"');
+    // 서로 엇갈린 마룻장과 창틀 그림자
+    for(let n=0;n<27;n++){
+      const x=-X+n*.25;
+      for(let y=1+(n%3)*.5;y<Y;y+=1.5){
+        h+=this.line3(c,[x,y,0],[x+.25,y,0],'#945e39',.85,' opacity=".45"');
+        if(n%2)h+=poly([[x,y,0],[x+.25,y,0],[x+.25,Math.min(Y,y+1.5),0],[x,Math.min(Y,y+1.5),0]],'#ffdda6',.21);
+      }
+    }
+    for(const y of [2,2.76,4.1,4.86]){
+      for(const u of [0,1]){
+        const a=-2.65+u*2.29,b=a+2.18,v=y+.46*u;
+        h+=poly([[a,v,0],[b,v+.44,0],[b,v+1.08,0],[a,v+.64,0]],'#fff3be',.52);
+      }
+    }
+    for(const x of [-X,X]){
+      const s=Math.sign(x);
+      h+=poly([[x,nr,0],[x,Y,0],[x,Y,.77],[x,nr,.77]],'#ac7652',.5);
+      for(const z of [.75,.81,2.76])h+=this.line3(c,[x,.4,z],[x,Y,z],'#805638',z===.81?3:1,' opacity=".45"');
+      for(let q=1;q<Y;q+=.31)h+=this.line3(c,[x,q,0],[x,q,.74],'#734531',1,' opacity=".18"');
+      for(const y of [2,4.4]){
+        h+=this.line3(c,[x,y,H],[0,y,H],'#ae9e89',1,' opacity=".28"');
+        const a=s*1.5;
+        h+=poly([[a-.135,y,H-.03],[a+.135,y,H-.03],[a+.135,Math.min(y+1.19,Y),H-.03],[a-.135,Math.min(y+1.19,Y),H-.03]],'#acaaa1',.65);
+      }
+    }
+    return h;
+  }
+  wallArt(){
+    let s=`<g transform="scale(.01)">
+      <path d="M-340 -12H340V0H-340Z" fill="#a36d49"/>
+      <path d="M-338 -287H339M-338 -285H339" stroke="#cfac83" stroke-width="3"/>
+      <path d="M-237 -88H245V-218" fill="none" stroke="#694733" stroke-width="6" opacity=".18"/>
+      <path d="M-242 -219H242M-242 -94H242" stroke="#f0bd82" stroke-width="3"/>
+      <path d="M-244 -90H244" stroke="#815235" stroke-width="3"/>
+      <rect x="-183" y="-101" width="32" height="6" rx="1" fill="#243335"/>
+      <rect x="-182" y="-104" width="30" height="6" rx="2" fill="#eda147"/>
+      <path d="M-137 -97h13m241 0h15" stroke="#f9f5d7" stroke-width="3"/>
+      <path d="M134 -97h8" stroke="#ffc968" stroke-width="3"/>
+      <g transform="translate(-175 -177) rotate(-27)" stroke="#ffdf95" fill="none" stroke-width="2.1"><circle r="19"/><ellipse rx="35" ry="7"/><path d="M-10 -14q10 3 22 1M-12 13q10 3 22 0"/></g>
+      <g stroke="#c5f8f2" stroke-linecap="round" stroke-width="2"><path d="M-215 -200h9m-4 -5v10m64-6h10m-5-5v10m-11 46h8m-4-4v8M165 -153h9m-4-5v10m41 7h7m-3-4v8"/></g>
+      <path d="M154 -112l15-14 17 7 14-8 14 12" fill="none" stroke="#bddaea" stroke-width="1.4"/>
+      <g fill="#ffdc82">${[[154,-112],[169,-126],[186,-119],[200,-127],[214,-115]].map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="3"/>`).join('')}</g>
+      <rect x="-25" y="-278" width="50" height="50" rx="25" fill="#a98360" opacity=".4"/>
+      <circle cy="-255" r="23" stroke="#3f5365" stroke-width="4" fill="#fffcf6"/>
+      ${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30} 0 -255)" d="M0 -274v3" stroke="#41546a" stroke-width="1.7"/>`).join('')}
+      <path d="M-10 -260l10 5 11-12" fill="none" stroke="#344552" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cy="-255" r="2.3" fill="#dc6445"/>
+
+      <rect x="258" y="-201" width="64" height="92" rx="2" fill="#44618c"/>
+      <circle cx="290" cy="-158" r="17" fill="#c6e1ea"/><path d="M273 -161l14-12-3 9 7 8-5 11-7-6zM295-171l10 7-7 7-2 10-4-13z" fill="#72a78f"/>
+      <path d="M271 -191h38m-38 67h23" stroke="#f4dbad" stroke-width="3"/>
+      <rect x="-321" y="-204" width="63" height="96" rx="2" fill="#ae754d"/>
+      <rect x="-317" y="-200" width="55" height="88" fill="#fffdf1"/>
+      <path d="M-310 -191h41m-41 14h41" stroke="#71b4c9" stroke-width="5"/>
+      <path d="M-310 -160h41m-41 8h41m-41 8h41m-41 8h41m-41 8h41" stroke="#dad6c9" stroke-width="3"/>
+      <g fill="#c38b5f"><rect x="-235" y="-65" width="470" height="65"/><rect x="-239" y="-68" width="478" height="6" fill="#945f40"/></g>
+      ${Array.from({length:8},(_,i)=>`<g transform="translate(${-232+i*58.3} -60)"><rect width="56" height="53" rx="1" fill="#e7b478"/><rect x="40" y="8" width="9" height="3" rx="1.5" fill="#805444"/></g>`).join('')}
+      <path d="M-340 -279l202 279h88l-202-279Z" fill="#fffbe3" opacity=".085"/>
+    </g>`;
+    return s;
+  }
+  plant(c){
+    let s='<ellipse rx=".46" ry=".072" fill="#734e3e" opacity=".26"/>';
+    for(let i=0;i<11;i++){
+      const u=i/10-.5,dx=.81*u,dy=-1.17+.82*Math.abs(u)+.09*Math.sin(i*3);
+      s+=`<path d="M0 -.26Q${dx*.2} ${dy+.1} ${dx} ${dy}" stroke="#426943" stroke-width=".016" fill="none"/><g transform="translate(${dx} ${dy}) rotate(${u*137})"><path d="M0 .14Q-.18 -.02 0 -.28Q.19 -.03 0 .14" fill="${['#559453','#347359','#81aa55','#448456'][i%4]}"/><path d="M0 .1V-.2" stroke="#cce789" stroke-width=".008"/></g>`;
+    }
+    s+='<path d="M-.21 -.37H.21L.16 0H-.16Z" fill="#c56745"/><path d="M-.19 -.37H.1L.06 0H-.15Z" fill="#e98d58"/><rect x="-.23" y="-.4" width=".46" height=".08" rx=".02" fill="#f5a268"/>';
+    return this.flat(c,-2.86,6.13,0,s);
+  }
+  desks(c){
+    // 책상은 관측선 바깥의 앞쪽에 배치
+    let s='';
+    for(const u of [-2.28,2.28]){
+      const w=.52,a=1.12,b=1.76;
+      for(const v of [u-w+.07,u+w-.07])s+=this.line3(c,[v,b,0],[v,b,.74],'#546176',8);
+      s+=this.poly3(c,[[u-w,a,.72],[u+w,a,.72],[u+w,b,.72],[u-w,b,.72]],'#f0bb7c');
+      s+=this.poly3(c,[[u-w,a,.72],[u+w,a,.72],[u+w,a,.66],[u-w,a,.66]],'#985736');
+      s+=this.line3(c,[u-w,b,.72],[u+w,b,.72],'#a46e42',2);
+      for(const v of [u-w,u+w])s+=this.poly3(c,[[v,a,.72],[v,b,.72],[v,b,.66],[v,a,.66]],'#b87544');
+      for(let j=0;j<3;j++){
+        const z=.73+j*.036;
+        s+=this.poly3(c,[[u-.19,1.41,z],[u+.18,1.41,z],[u+.18,1.66,z],[u-.19,1.66,z]],['#368693','#ef9665','#498aad'][j]);
+        s+=this.poly3(c,[[u-.19,1.41,z],[u+.18,1.41,z],[u+.18,1.41,z-.03],[u-.19,1.41,z-.03]],'#fff2cf');
+      }
+    }
+    return s;
+  }
+
   classView(c, box) {
     const Y = 6.95, H = 2.9, X = 3.4, nr = .4, P = this.P;
     let h = `<rect${A({ x: box.x, y: box.y, width: box.w, height: box.h, fill: T('--wall') })}/>`;
@@ -6374,6 +7194,7 @@ class EverydayLab extends Scene {
     h += this.poly3(c, [[X, nr, 0], [X, Y, 0], [X, Y, H], [X, nr, H]], T('--wall-2'));
     h += this.poly3(c, [[-X, nr, 0], [X, nr, 0], [X, Y, 0], [-X, Y, 0]], T('--floor'));
     for (let x = -X + .25; x < X; x += .25) h += this.line3(c, [x, nr, 0], [x, Y, 0], T('--floor-line'), .8, ' stroke-opacity=".55"');
+    h += this.sunlight(c,X,Y,H,nr);
     // 걸레받이
     h += this.poly3(c, [[-X, nr, 0], [-X, Y, 0], [-X, Y, .1], [-X, nr, .1]], T('--wall-lo'));
     h += this.poly3(c, [[X, nr, 0], [X, Y, 0], [X, Y, .1], [X, nr, .1]], T('--wall-lo'));
@@ -6391,6 +7212,20 @@ class EverydayLab extends Scene {
     });
     h += this.poly3(c, [[X - .01, 2.6, 1.1], [X - .01, 4.6, 1.1], [X - .01, 4.6, 1.95], [X - .01, 2.6, 1.95]], T('--cork'));
     [[2.8, 3.3, 1.3, 1.8], [3.5, 4.1, 1.25, 1.7], [4.2, 4.5, 1.35, 1.85]].forEach(([a, b, z0, z1]) => { h += this.poly3(c, [[X - .02, a, z0], [X - .02, b, z0], [X - .02, b, z1], [X - .02, a, z1]], T('--poster')); });
+    for (const [a,b] of [[1.6,3],[3.6,5]]) {
+      const x=-X+.025;
+      h+=this.poly3(c,[[x,a,1],[x,b,1],[x+.13,b,.99],[x+.13,a,.99]],T('--lamp'));
+      h+=this.line3(c,[x+.13,a,.98],[x+.13,b,.98],T('--frame'),2);
+      h+=this.line3(c,[x,a,2.01],[x,b,2.01],T('--frame'),2);
+      for(const y of [a,b]) h+=this.line3(c,[x,y,1],[x,y,2.3],T('--frame'),3);
+      for(const y of [a+.22,a+.89]) h+=this.poly3(c,[[x,y,1.06],[x,y+.08,1.06],[x,y+.27,1.95],[x,y+.19,1.95]],'#fff',' opacity=".17"');
+    }
+    for(const [a,b,z,ink] of [[2.8,3.3,1.8,'#388786'],[3.5,4.1,1.7,'#5376af'],[4.2,4.5,1.85,'#bf693e']]){
+      const x=X-.03;
+      h+=this.line3(c,[x,a+.05,z-.1],[x,b-.05,z-.1],ink,3);
+      for(let n=0;n<3;n++) h+=this.line3(c,[x,a+.05,z-.19-.07*n],[x,b-.05-(n===2?.08:0),z-.19-.07*n],ink,1.6,' opacity=".58"');
+      h+=this.line3(c,[x,(a+b)/2,z-.03],[x,(a+b)/2,z-.04],ink,4,' stroke-linecap="round"');
+    }
     // 앞 벽: 칠판 · 시계 · 시간표 (그림 P2가 있으면 벽 무늬로 깔고 칠판·글씨는 그 위에 코드로 그린다 — 칠판과 같은 깊이라 같이 옮겨 간다)
     let fw = `<rect x="-3.4" y="-2.9" width="6.8" height="2.9" fill="${T('--wall')}"/>`;
     if (typeof ART !== 'undefined' && ART.P2) {
@@ -6399,33 +7234,41 @@ class EverydayLab extends Scene {
     }
     fw += `<rect x="-2.42" y="-2.2" width="4.84" height="1.28" rx=".03" fill="${T('--board-frame')}"/><rect x="-2.35" y="-2.14" width="4.7" height="1.17" fill="url(#${P}-bd)"/>`;
     fw += `<rect x="-2.42" y="-.95" width="4.84" height=".05" fill="${T('--board-frame')}"/><rect x="-1.2" y="-.985" width=".09" height=".03" rx=".01" fill="${T('--chalk')}"/>`;
-    for (const l of boardWords()) for (const w of l.words) fw += `<text x="${w.x0.toFixed(3)}" y="${(-l.z + BOARD_FS * .36).toFixed(3)}" font-size="${BOARD_FS}" font-weight="700" fill="${T('--chalk')}" fill-opacity=".93">${esc(w.w)}</text>`;
+    for (const l of boardWords()) for (const w of l.words) fw += `<text transform="scale(.01)" x="${w.x0*100}" y="${(-l.z + BOARD_FS * .36)*100}" font-size="${BOARD_FS*100}" font-weight="700" fill="${T('--chalk')}" fill-opacity=".93">${esc(w.w)}</text>`;
     fw += `<path d="M1.92 -1.98 l.05 .12 .13 .01 -.1 .08 .03 .13 -.11 -.07 -.11 .07 .03 -.13 -.1 -.08 .13 -.01z" fill="none" stroke="${T('--chalk')}" stroke-width=".018" stroke-opacity=".8"/>`;
     fw += `<path d="M-2.1 -1.08 l.22 -.34 .22 .34z M-1.88 -1.42 v.34" fill="none" stroke="${T('--chalk')}" stroke-width=".014" stroke-opacity=".7"/>`;
-    fw += `<circle cx="2.9" cy="-2.45" r=".17" fill="${T('--poster')}" stroke="${T('--pants')}" stroke-width=".025"/><path d="M2.9 -2.45 v-.11 M2.9 -2.45 h.08" stroke="${T('--pants')}" stroke-width=".02" stroke-linecap="round"/>`;
-    fw += `<rect x="-3.2" y="-1.85" width=".55" height=".7" fill="${T('--poster')}"/>${[0, 1, 2, 3, 4].map(i => `<rect x="-3.15" y="${(-1.76 + i * .12).toFixed(2)}" width=".45" height=".05" fill="${T('--wall-lo')}"/>`).join('')}`;
-    h += this.flat(c, 0, Y, 0, fw);
+    h += this.flat(c, 0, Y, 0, fw + this.wallArt());
+    h += this.plant(c);
     // 선생님(앞을 보고 선 사람)
     h += this.flat(c, 0, this.d, 0, this.personArt());
+    h += this.desks(c);
     return h;
   }
-  personArt() {
-    return `<ellipse cx="0" cy="0" rx=".3" ry=".045" fill="${T('--shadow-ink')}" fill-opacity=".16"/>
-      <ellipse cx="-.085" cy="-.03" rx=".075" ry=".035" fill="${T('--shoe')}"/><ellipse cx=".085" cy="-.03" rx=".075" ry=".035" fill="${T('--shoe')}"/>
-      <path d="M-.17 -.86 L-.15 -.055 L-.03 -.055 L-.008 -.6 L.008 -.6 L.03 -.055 L.15 -.055 L.17 -.86 Z" fill="${T('--pants')}"/>
-      <path d="M.008 -.6 L.03 -.055 L.15 -.055 L.17 -.86 L.1 -.86 Z" fill="${T('--pants-lo')}" fill-opacity=".6"/>
-      <path d="M-.225 -1.37 Q-.235 -1.42 -.19 -1.43 L-.07 -1.46 L.07 -1.46 L.19 -1.43 Q.235 -1.42 .225 -1.37 L.205 -.82 L-.205 -.82 Z" fill="${T('--top')}"/>
-      <path d="M-.07 -1.46 L0 -1.29 L.07 -1.46 Z" fill="${T('--shirt')}"/><path d="M0 -1.29 V-.83" stroke="${T('--top-lo')}" stroke-width=".012"/>
-      <path d="M-.215 -1.38 L-.29 -1.33 L-.305 -.9 L-.24 -.9 Z" fill="${T('--top-lo')}"/><circle cx="-.272" cy="-.87" r=".042" fill="${T('--skin')}"/>
-      <path d="M.215 -1.38 L.29 -1.33 L.295 -1.02 L.14 -.99 L.13 -1.05 L.225 -1.07 Z" fill="${T('--top-lo')}"/>
-      <rect x=".02" y="-1.13" width=".17" height=".2" rx=".01" fill="${T('--tent')}"/><rect x=".02" y="-1.13" width=".022" height=".2" fill="${T('--tent-lo')}"/>
-      <circle cx=".13" cy="-1.02" r=".04" fill="${T('--skin')}"/>
-      <rect x="-.036" y="-1.5" width=".072" height=".06" fill="${T('--skin-lo')}"/>
-      <ellipse cx="-.098" cy="-1.575" rx=".02" ry=".032" fill="${T('--skin-lo')}"/><ellipse cx=".098" cy="-1.575" rx=".02" ry=".032" fill="${T('--skin-lo')}"/>
-      <ellipse cx="0" cy="-1.58" rx=".095" ry=".115" fill="${T('--skin')}"/>
-      <path d="M-.108 -1.55 Q-.118 -1.72 0 -1.71 Q.118 -1.72 .108 -1.55 L.1 -1.49 Q.095 -1.62 .02 -1.64 Q-.05 -1.6 -.1 -1.62 L-.1 -1.49 Z" fill="${T('--hair')}"/>
-      <circle cx="-.034" cy="-1.575" r=".011" fill="${T('--hair')}"/><circle cx=".034" cy="-1.575" r=".011" fill="${T('--hair')}"/>
-      <path d="M-.028 -1.525 Q0 -1.505 .028 -1.525" fill="none" stroke="${T('--skin-lo')}" stroke-width=".012" stroke-linecap="round"/>`;
+  personArt(){
+    return `<g transform="scale(.005)">
+      <ellipse cx="10" rx="65" ry="9" fill="#421e19" opacity=".22"/>
+      <path d="M-29-17h21L-6-2h-36q-5-7 13-15M8-17h22Q49-7 43-2H7Z" fill="#342b31"/>
+      <path d="M-41-4h34m16 0h33" stroke="#80635b" stroke-width="3"/>
+      <path d="M-38-171H37L31-15H6L1-132-6-15H-32Z" fill="#273753"/>
+      <path d="M-34-162h25l-5 140h-18zm43 1h22L22-22H12Z" fill="#354765"/>
+      <path d="M-45-280Q-61-275-60-246l-2 58 21 1 5-72 12-20ZM43-280q17 4 17 33l3 39-27 6Z" fill="#ecf2f4" stroke="#abbfc9" stroke-width="2"/>
+      <path d="M-59-189l1 17q5 12 14 1l2-18m31-116v29h22v-29Z" fill="#f5b389"/>
+      <path d="M-46-279l31-12 15 7 14-7 32 12-5 113h-84Z" fill="#3475b3"/>
+      <path d="M-40-263L-30-177H30l10-67v79h-83Z" fill="#235887"/>
+      <path d="M-21-287L0-242l20-45-8-4L0-280-12-292Z" fill="#fff8e9"/>
+      <path d="M-22-287L0-242l21-45M-41-173h80" fill="none" stroke="#8ccde7" stroke-width="3"/>
+      <path d="M0-279l-5 6 5 19 5-19Z" fill="#d2674e"/>
+      <g transform="rotate(-9 29 -211)"><rect x="5" y="-243" width="43" height="59" rx="3" fill="#a64538"/><rect x="7" y="-242" width="42" height="55" rx="2" fill="#f8dfad"/><rect x="8" y="-239" width="42" height="55" rx="2" fill="#ef865b"/><path d="M13-238v53" stroke="#c75135" stroke-width="3"/></g>
+      <path d="M60-224Q72-195 54-193L36-197 39-213Z" fill="#e7edf1" stroke="#b2c1c9" stroke-width="2"/>
+      <path d="M40-212l-11-5-8 5q-6 11 15 14Z" fill="#ffbe8c"/>
+      <g fill="#eb9b72"><circle cx="-21" cy="-313" r="5"/><circle cx="21" cy="-313" r="5"/></g>
+      <path d="M-21-323q1-22 23-20 25 3 18 32-2 17-19 18-18-1-21-19Z" fill="#ffd1a1"/>
+      <path d="M-20-311Q-30-320-23-336Q-16-349 2-346L0-350Q34-345 21-309L17-325Q5-326 0-334Q-4-326-18-324Z" fill="#3d2b2b"/>
+      <path d="M-19-332Q-14-344 4-342Q-11-337-13-332Z" fill="#64443a"/>
+      <path d="M-6-303Q0-298 6-303" stroke="#a95746" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <g stroke="#393341" stroke-width="2.3" fill="none"><rect x="-18" y="-319" width="15" height="11" rx="4"/><rect x="3" y="-319" width="15" height="11" rx="4"/><path d="M-3-316H3"/></g>
+      <circle cx="-10" cy="-314" r="1.9" fill="#322626"/><circle cx="10" cy="-314" r="1.9" fill="#322626"/>
+    </g>`;
   }
   campView(c, box) {
     const P = this.P, hz = c.cy;
@@ -6452,6 +7295,17 @@ class EverydayLab extends Scene {
     }
     // 땅
     h += `<rect${A({ x: box.x, y: hz, width: box.w, height: box.y + box.h - hz, fill: `url(#${P}-grass)` })}/>`;
+    const campDetails = `<g fill="none" stroke-width=".044" stroke-linecap="round">
+      <path d="M-2.32 .04l1.28-1.62 M2.35 .04l-1.2-1.63 M-2.32 .04l-.08-.2 M2.35 .04l.08-.2" stroke="${T('--post-lo')}"/>
+      <path d="M-1.35 -.09Q-1.2 -1.91 .08 -2.06 Q.87 -1.56 .74 -.07 M-.61 -.05Q-.56 -1.33 0 -1.39Q.58 -1.33 .62 -.05" stroke="#fff0c0"/>
+      <path d="M-1.58 -.07H1.62" stroke="${T('--tent-lo')}" stroke-width=".13"/>
+      <path d="M.08 -2.1v-.63" stroke="${T('--post-lo')}"/></g>
+      <path d="M.08 -2.74l.67 .18-.67 .17Z" fill="#fa7654"/>`;
+    const vanDetails = `<path d="M-2.25 -2.63v-.14H.24v.14M-1.74 -2.75v.12M-.26 -2.76v.12" fill="none" stroke="${T('--van-lo')}" stroke-width=".06"/>
+      <rect x=".55" y="-2.15" width=".55" height=".69" rx=".06" fill="${T('--glass')}"/>
+      <path d="M-2 -1.55l.41-.6h.2l-.41.6M-.74 -1.55l.41-.6h.2l-.41.6M1.6 -1.62l.21-.51h.14l-.26.65" fill="#fff" opacity=".41"/>
+      <path d="M.92 -1.25h.18M-2.43 -.78h.24" stroke="${T('--tire')}" stroke-width=".07"/>
+      <rect x="2.31" y="-1" width=".25" height=".19" rx=".07" fill="#ffd765"/><rect x="-2.63" y="-1.29" width=".13" height=".32" fill="#d56b45"/>`;
     // 나무 줄(38~48 m) — 키를 낮춰 그 너머 먼 산이 보이게
     const R = rng(7), trees = [];
     for (let i = 0; i < 26; i++) trees.push({ x: -34 + i * 2.7 + R() * 1.6, y: 38 + R() * 10, hgt: 4.6 + R() * 3, t: R() < .55 });
@@ -6464,14 +7318,14 @@ class EverydayLab extends Scene {
     h += this.poly3(c, [[-.9, .6, 0], [.9, .6, 0], [.6, 29, 0], [-.6, 29, 0]], T('--path'));
     // 텐트 · 캠핑카
     const tent = `<ellipse cx="0" cy="0" rx="1.9" ry=".12" fill="${T('--shadow-ink')}" fill-opacity=".14"/><path d="M-1.6 0 Q-1.5 -2.05 .1 -2.1 Q1.55 -2.05 1.65 0 Z" fill="${T('--tent')}"/><path d="M.1 -2.1 Q1.55 -2.05 1.65 0 L.7 0 Q.8 -1.6 .1 -2.1Z" fill="${T('--tent-lo')}"/><path d="M-.55 0 Q-.5 -1.25 0 -1.3 Q.5 -1.25 .55 0Z" fill="${T('--tent-door')}"/><path d="M0 -1.3 V0" stroke="${T('--tent-lo')}" stroke-width=".04"/><path d="M-1.6 0 L-2.3 .05 M1.65 0 L2.35 .05" stroke="${T('--post-lo')}" stroke-width=".03"/>`;
-    h += this.flat(c, CAMP_TENT.c, 30.5, 0, tent);
+    h += this.flat(c, CAMP_TENT.c, 30.5, 0, tent+campDetails);
     const van = `<ellipse cx="0" cy="0" rx="2.9" ry=".13" fill="${T('--shadow-ink')}" fill-opacity=".16"/>
       <path d="M-2.6 -.35 L-2.6 -2.45 Q-2.6 -2.62 -2.4 -2.62 L1.4 -2.62 Q1.7 -2.62 1.9 -2.2 L2.5 -1.2 Q2.62 -1 2.62 -.8 L2.62 -.35 Z" fill="${T('--van')}"/>
       <path d="M-2.6 -.35 L2.62 -.35 L2.62 -.62 L-2.6 -.62Z" fill="${T('--van-lo')}"/><rect x="-2.6" y="-1.05" width="5.2" height=".14" fill="${T('--van-stripe')}"/>
       <rect x="-2.25" y="-2.2" width="1.1" height=".7" rx=".08" fill="${T('--glass')}"/><rect x="-.95" y="-2.2" width="1.1" height=".7" rx=".08" fill="${T('--glass')}"/>
       <path d="M1.55 -2.2 L1.95 -2.2 L2.4 -1.35 L1.55 -1.35Z" fill="${T('--glass')}"/><rect x=".45" y="-2.3" width=".75" height="1.95" rx=".05" fill="none" stroke="${T('--van-lo')}" stroke-width=".04"/>
       <circle cx="-1.6" cy="-.35" r=".42" fill="${T('--tire')}"/><circle cx="-1.6" cy="-.35" r=".18" fill="${T('--hub')}"/><circle cx="1.75" cy="-.35" r=".42" fill="${T('--tire')}"/><circle cx="1.75" cy="-.35" r=".18" fill="${T('--hub')}"/>`;
-    h += this.flat(c, CAMP_VAN.c, 30.5, 0, van);
+    h += this.flat(c, CAMP_VAN.c, 30.5, 0, van+vanDetails);
     // 풀숲(깊이마다 옮겨 보이는 정도가 다르다)
     const G = rng(19), tufts = [];
     for (let i = 0; i < 80; i++) tufts.push([-13 + G() * 26, 2.2 + G() * 26]);
@@ -6487,18 +7341,21 @@ class EverydayLab extends Scene {
       <text x=".34" y="-1.915" font-size=".15" font-weight="800" text-anchor="middle" fill="${T('--sign-ink')}">야영장</text>
       <path d="M.12 -1.76 L-.72 -1.76 L-.86 -1.64 L-.72 -1.52 L.12 -1.52Z" fill="${T('--signboard')}"/><path d="M.12 -1.54 L-.74 -1.54 L-.72 -1.52 L.12 -1.52Z" fill="${T('--signboard-lo')}"/>
       <text x="-.34" y="-1.595" font-size=".15" font-weight="800" text-anchor="middle" fill="${T('--sign-ink')}">화장실</text>`;
-    h += this.flat(c, 0, this.d, 0, sg);
+    h += this.flat(c, 0, this.d, 0, sg+`<g fill="#7b4f32"><circle cy="-1.96" r=".027"/><circle cy="-1.64" r=".027"/></g><path d="M-.115 -2.07H.71M-.71-1.75H.12" stroke="#ffe3a6" stroke-width=".017"/>`);
     h += drawT(near);
     return h;
   }
   /* ── 글로 읽는 상태 ── */
-  observe() {
+  observe(forcePair=false) {
     const S = this.S, ox = this.ox, cls = this.s.scene === 'class';
     const atEnd = this.s.view === 'pair' || Math.abs(ox - S.A) < .06 || Math.abs(ox - S.B) < .06;
     const ex = `A·B ${S.where}에서 ${S.obj}${josa(S.obj, '을', '를')} 보는 방향이 ${f0(this.parallax())}° 달라요. 이 각이 시차예요. (${S.obj}까지 ${f1(this.d)} m)`;
-    const pair = cls ? `A 자리에서는 선생님이 ${this.hideClause(S.A, false)}, B 자리에서는 ${this.hideClause(S.B, true)}.`
+    const both=cls&&this.hidden(S.A).join(' ')===this.hidden(S.B).join(' ');
+    const pair = both ? `두 자리 모두에서 선생님이 ${this.hideClause(S.A,true)}.` :
+      !cls&&this.campWhere(S.A)===this.campWhere(S.B) ? `두 의자 모두에서 표지판이 ${this.campWhere(S.A)}에 보여요.` :
+      cls ? `A 자리에서는 선생님이 ${this.hideClause(S.A, false)}, B 자리에서는 ${this.hideClause(S.B, true)}.`
       : `A 의자에서는 표지판이 ${this.campWhere(S.A)}에, B 의자에서는 ${this.campWhere(S.B)}에 보여요.`;
-    if (atEnd) return { obs: pair, ex };
+    if (atEnd || forcePair) return { obs: pair, ex };
     return { obs: `${this.posName(ox)}에서는 ${S.obj}${josa(S.obj, '이', '가')} ${this.whereText(ox)}. ${pair}`, ex };
   }
   status() {
@@ -6647,7 +7504,7 @@ class BoardLab extends Scene {
       const sel = m.id === this.s.sel;
       h += `<path d="${starPath(X, this.Zs(zs(BOARD.starZ)), BOARD.starR * mag * k)}" fill="url(#${P}-sk)" stroke="${T('--star-sticker-lo')}" stroke-width="1" ${sel ? '' : 'fill-opacity=".55"'}/>`;
       // 작은 그림(간이 실험·이론 카드·인쇄)은 스티커 위 글자가 번호 눈금을 덮으므로, 이름을 띠 아래쪽(번호 눈금 밑)에 적는다
-      if (this.mini) names.push({ X, t: m.name });
+      if (this.mini || k<1.35) names.push({ X, t: m.name });
       else h += label(X, this.Zs(zs(BOARD.starZ)) + 4.5, m.name, { fill: T('--paper-ink'), cls: 't12' });
     }
     if (names.length) {
@@ -6665,7 +7522,7 @@ class BoardLab extends Scene {
     const tx = `${e === 'L' ? '왼쪽' : '오른쪽'} 구멍으로 본 모습${this.s.blink ? ' · 번갈아' : ''}`, cw = tx.length * 12.2 + 26, cy0 = st.y + (this.mini ? 4 : 6);
     // 띠가 낮아(좁은 휴대폰) 이름표가 번호 눈금을 덮게 되면, 띠 왼쪽 바깥 여백에 세 줄로 적는다
     // 띠 왼쪽 바깥에도 자리가 없으면(좁은 이론 카드) 번호 눈금 위쪽 하늘 자리에 한 줄로 짧게 적는다
-    const low = cy0 + 22 > this.Zs(30) - Math.max(7, 6.2 * k) - 1, tight = low && x0 >= 64, narrow = low && !tight && this.mini;
+    const low = cy0+23>this.Zs(46), tight=low&&x0>=64, narrow=low&&!tight;
     if (narrow) { const ty = this.Zs(46) - 3; h += `<circle${A({ cx: x0 + 11, cy: ty - 4, r: 4, fill: T(col) })}/>` + label(x0 + 19, ty, `${e === 'L' ? '왼쪽' : '오른쪽'} 구멍${this.s.blink ? ' · 번갈아' : ''}`, { anchor: 'start', fill: T('--text-1'), halo: T('--stage-2'), hw: 3, cls: 't12' }); }
     else if (!tight) h += `<rect${A({ x: x0 + 6, y: cy0, width: cw, height: 22, rx: 11, fill: T('--stage-chip-bg'), 'fill-opacity': .85 })}/><circle${A({ cx: x0 + 18, cy: cy0 + 11, r: 5, fill: T(col) })}/>` + label(x0 + 28, cy0 + 15.5, tx, { anchor: 'start', fill: T('--on-stage-1'), cls: 't12' });
     if (this.flashT > 0) h += `<rect${A({ x: x0, y: st.y, width: w, height: st.h, fill: T(col), 'fill-opacity': .12 * this.flashT / .6 })}/>`;
@@ -6881,13 +7738,14 @@ class OrbitLab extends Scene {
   observe(which) {
     if (this.s.real) return;
     this.s.play = false; const to = which === 'A' ? 0 : 6;
+    if(reduceMotion){this.s.m=to;this.s.obs[which]=true;this.target=this.pend=null;this.dirty=true;return;}
     let d = to - this.s.m; while (d < 0) d += 12;              // 공전 방향(앞으로)으로만 간다
     if (d < .02 || d > 11.98) { this.s.m = to; this.s.obs[which] = true; this.target = null; }
     else { this.target = this.s.m + d; this.pend = which; }
     this.dirty = true;
   }
   goMonth(to) { this.s.play = false; this.pend = null; let d = to - this.s.m; while (d < 0) d += 12; if (d < .02 || d > 11.98) { this.s.m = to; this.target = null; } else this.target = this.s.m + d; this.dirty = true; }
-  clearObs() { this.s.obs = { A: false, B: false }; this.dirty = true; }
+  clearObs() { this.pend=this.target=null;this.s.obs = { A: false, B: false }; this.dirty = true; }
   setReal(on) { this.s.real = on; this.s.play = false; this.target = null; if (on) { this.s.m = 0; this.s.obs = { A: true, B: true }; } this.dirty = true; }
   step(dt) {
     let ch = this.dirty;
@@ -7328,6 +8186,10 @@ class Orbit3D {
       /* ‘지구에서’: 카메라가 지구 자리에 있으므로 지구 구·지구 이름표·지구→별 흰 시선은 거두고 아래 지구 호를 보인다 */
       this.eBody.visible = far; this.lCur.visible = far; this.lbE.show(far); this.eArc.classList.toggle('is-on', !far);
     }
+    const narrowStage=L.W<465||L.H<355;
+    this.lbApr.show(k<.5&&!narrowStage); this.lbOct.show(k<.5&&!narrowStage);
+    this.lbSun.anchor=narrowStage?'bottom':'right';
+    this.lbSun.dx=narrowStage?0:16; this.lbSun.dy=narrowStage?22:0;
     this.sX.position.set(0, 0, xz); this.lbX.at(0, 0, xz); this.sY.visible = showY; this.lbY.show(showY);
     /* 지금 시선과 벽 위의 자리 */
     const hx = L.appX(E, X); put(this.lCur, [ex, 0, ez, 0, 0, xz]); put(this.lCurB, [0, 0, xz, hx, 0, zb]); this.hCur.position.x = hx;
@@ -7532,7 +8394,7 @@ class SkyLab extends Scene {
   }
   status() {
     const o = this.observe(), gaia = this.s.mode === 'gaia';
-    return { cond: `${this.noSvg && this.view3d ? `3D 거리 보기(${this.view3d.viewName()}) · ` : ''}6개월 간격 사진 · ${gaia ? '가이아 사진 속 별 A·B' : STAR_BY[this.s.star].name} · 보기: ${({ jan: '1월 사진', jul: '7월 사진', blink: '번갈아 보기', overlay: '겹쳐 보기' })[this.s.photo]} · 눈금 한 칸 0.1″`, state: o.obs + (o.ex ? ' ' + o.ex : '') };
+    return { cond: `${this.noSvg && this.view3d ? `3D 거리 보기(${this.view3d.viewName()}) · ` : ''}6개월 간격 사진 · ${gaia ? '모의 사진 속 별 A·B' : STAR_BY[this.s.star].name} · 보기: ${({ jan: '1월 사진', jul: '7월 사진', blink: '번갈아 보기', overlay: '겹쳐 보기' })[this.s.photo]} · 눈금 한 칸 0.1″`, state: o.obs + (o.ex ? ' ' + o.ex : '') };
   }
 }
 
@@ -7976,7 +8838,7 @@ const QUESTIONS = [
   {
     id: 'q3', title: '더 멀리 있는 별 고르기', mini: 'gaiaMeasure',
     src: '교과서 해 보기: 연주 시차로 별까지의 거리 비교하기 ② · 스스로 확인하기',
-    q: '가이아 우주 망원경이 6개월 간격으로 찍은 두 사진을 겹쳐 두 별 A와 B의 연주 시차를 비교하고, 지구에서 더 멀리 떨어져 있는 별을 골라 그렇게 생각한 까닭을 설명해 보자.',
+    q: '6개월 간격으로 관측한 상황을 나타낸 모의 사진 두 장을 겹쳐 두 별 A와 B의 연주 시차를 비교하고, 지구에서 더 멀리 떨어져 있는 별을 골라 그렇게 생각한 까닭을 설명해 보자.',
     hint: '간이 실험에서 ‘겹쳐 보기’를 누르고 분홍 괄호에 적힌 값(1월에서 7월 사이에 옮겨 간 각)을 별 A와 별 B끼리 비교해 보세요. 연주 시차를 구하는 방법은 바로 뒤의 ‘이론: 연주 시차’ 단추를 눌러 확인해 보세요.',
     theory: 'annual',                                  // 힌트 끝에 이론 카드 바로 열기 단추를 붙인다
     model: '별 A의 연주 시차(0.12″)가 별 B(0.30″)보다 작으므로 <mark>별 A가 지구에서 더 멀리 있다</mark>. 두 사진을 겹쳐 보면 1월에서 7월 사이에 별 A는 0.24″, 별 B는 0.60″ 옮겨 갔고, 연주 시차는 그 절반이다. <mark>별까지의 거리가 멀수록 연주 시차가 작기</mark> 때문이다.',
@@ -7986,7 +8848,7 @@ const MIN_CHARS = 20;
 const MINI_META = {
   boardDist: ['별 모형까지의 거리와 시차', '거리 손잡이를 옮기고 두 구멍으로 번갈아 보세요 · 별 모형은 끌어도 돼요(거리 손잡이는 그 방향 그대로 거리만 바꿔요)'],
   orbitAB: ['6개월 사이 지구의 위치', '(가) 1월 · (나) 7월 위치를 바꾸거나 공전시켜 보세요 · 지구는 끌어도 돼요 · 확대 모형(거리 비율은 실제와 달라요) · 별 A·B는 교과서 활동을 위한 가상의 별이에요'],
-  gaiaMeasure: ['가이아가 찍은 두 사진', '1월·7월 사진을 번갈아 보거나 겹쳐 보세요 · 별 A·B는 교과서 활동을 위한 가상의 별이에요'],
+  gaiaMeasure: ['6개월 간격의 모의 사진', '1월·7월 사진을 번갈아 보거나 겹쳐 보세요 · 별 A·B는 교과서 활동을 위한 가상의 별이에요'],
 };
 const MINI_SPACE = { orbitAB: true, gaiaMeasure: true };
 
@@ -8225,6 +9087,13 @@ function setT(el, v) { if (el && el.textContent !== v) el.textContent = v; }
 
 /* ── 아이콘 ── */
 const ICONS = {
+  room:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M7 21l2-4m8 4-2-4M6 8h8m-8 4h5"/>',
+  tent:'<path d="m9 3 11 17H3L15 3M8 20l4-6 4 6"/>',
+  plan:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+  twin:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/>',
+  angle:'<path d="M22 19H3L16 3M9 12a9 9 0 0 1 3 7"/>',
+  eye:'<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  hint:'<path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 22h4"/>',
   book: '<path d="M12 6.6C10.4 5.1 7.9 4.5 3.5 4.5v14c4.4 0 6.9.6 8.5 2.1 1.6-1.5 4.1-2.1 8.5-2.1v-14c-4.4 0-6.9.6-8.5 2.1Z"/><path d="M12 6.6v14"/>',
   fsIn: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   fsOut: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
@@ -8374,11 +9243,12 @@ function toggleFull() {
   const d = document;
   if (d.fullscreenElement) { d.exitFullscreen && d.exitFullscreen(); return; }
   const el = d.documentElement;
-  if (!el.requestFullscreen || d.fullscreenEnabled === false) { toast('이 브라우저에서는 전체화면을 지원하지 않습니다. 브라우저의 화면 확대 기능을 써 주세요.', { error: true }); return; }
-  el.requestFullscreen().catch(() => toast('전체화면으로 바꾸지 못했어요. 다시 눌러 보세요.', { error: true }));
+  const expand = () => {document.body.classList.toggle('zoomLab');syncFull()};
+  if (d.body.classList.contains('zoomLab') || !el.requestFullscreen || d.fullscreenEnabled === false) {expand();return;}
+  el.requestFullscreen().catch(expand);
 }
 function syncFull() {
-  const on = !!document.fullscreenElement, b = $('#fullBtn');
+  const on = !!document.fullscreenElement || document.body.classList.contains('zoomLab'), b = $('#fullBtn');
   document.body.classList.toggle('fs', on); b.innerHTML = icon(on ? 'fsOut' : 'fsIn');
   const l = on ? '전체화면 나가기 (F · Esc)' : '전체화면 (F)'; b.setAttribute('aria-label', l); b.setAttribute('title', l);
 }
@@ -8386,9 +9256,9 @@ function syncFull() {
 /* ── 내비게이션 ── */
 const SCREENS = [
   { id: 'every', label: '일상 속 시차', short: '일상', icon: 'navEvery', title: '일상 속 시차', goal: '자리를 옮기면 가까운 물체가 <b>보이는 방향</b>이 달라져 먼 배경 위에서 옮겨 보이는 모습을 관찰해요' },
-  { id: 'board', label: '시차 측정 판', short: '측정 판', icon: 'navBoard', title: '물체까지의 거리와 시차 (탐구)', goal: '두 구멍으로 번갈아 보고 <b>별 모형 (가)와 (나)의 시차</b>를 각도기로 재요' },
-  { id: 'orbit', label: '연주 시차', short: '공전', icon: 'navOrbit', title: '지구의 공전과 연주 시차', goal: 'A(1월)와 B(7월)에서 별을 관측해 <b>시차의 절반인 연주 시차</b>를 찾아요' },
-  { id: 'sky', label: '거리 비교', short: '비교', icon: 'navSky', title: '연주 시차로 별까지의 거리 비교하기 (해 보기)', goal: '6개월 간격 사진에서 <b>별이 옮겨 간 각</b>을 재고 연주 시차로 거리를 견주어요' },
+  { id: 'board', label: '시차 측정판', short: '측정판', icon: 'navBoard', title: '거리와 시차 측정', goal: '두 구멍에서 본 별의 위치를 표시하고 시차를 재 보세요.' },
+  { id: 'orbit', label: '연주 시차', short: '공전', icon: 'navOrbit', title: '지구의 공전과 연주 시차', goal: '1월과 7월에 관측한 별의 위치를 비교해 보세요.' },
+  { id: 'sky', label: '거리 비교', short: '비교', icon: 'navSky', title: '별까지의 거리 비교', goal: '6개월간 옮겨 보인 각으로 더 가까운 별을 찾아보세요.' },
   { id: 'mcq', label: '확인 문제', short: '문제', icon: 'navMcq', title: '확인 문제', goal: '' },
   { id: 'quiz', label: '탐구 질문', short: '질문', icon: 'navQuiz', title: '탐구 질문', goal: '' },
 ];
@@ -8397,7 +9267,9 @@ function renderRail() {
   $('#rail').innerHTML = SCREENS.map((s, i) => `<button data-go="${s.id}" ${S.screen === s.id ? 'aria-current="page"' : ''} title="${s.label}"><span class="rn">${i + 1}</span>${icon(s.icon)}<span class="l">${s.label}</span><span class="s">${s.short}</span></button>`).join('');
 }
 function go(id) {
-  if (!SCREEN_BY[id]) id = 'every';
+  if (!Object.hasOwn(SCREEN_BY,id)) id = 'every';
+  if (cur.lab && cur.lab.s.walk) cur.lab.s.walk=false;
+  if (cur.lab && cur.lab.s.play) cur.lab.s.play=false;
   saveLab();
   if (view3d.o3) view3d.o3.detach();                 // 화면을 떠나면 3D는 멈춘다(다시 오면 같은 장면을 붙인다)
   if (sky3d.o) sky3d.o.detach();
@@ -8405,20 +9277,48 @@ function go(id) {
   cur = { lab: null, id: null };
   ({ every: buildEvery, board: buildBoard, orbit: buildOrbit, sky: buildSky, mcq: buildMcq, quiz: buildQuiz })[id]();
   $('#main').scrollTop = 0;
+  if(matchMedia('(max-width:860px)').matches) window.scrollTo(0,0);
+  const chosen=$('#rail [aria-current]');
+  if (chosen && chosen.offsetTop+chosen.offsetHeight>$('#rail').clientHeight+$('#rail').scrollTop) $('#rail').scrollTop=chosen.offsetTop+chosen.offsetHeight-$('#rail').clientHeight;
+  else if(chosen && chosen.offsetTop<$('#rail').scrollTop) $('#rail').scrollTop=chosen.offsetTop;
+  announce(SCREEN_BY[id].title);
 }
 function saveLab() { if (cur.lab && cur.id) keep[cur.id] = JSON.parse(JSON.stringify(cur.lab.s)); }
 function isBench() { return S.screen !== 'quiz' && S.screen !== 'mcq'; }
+function actionBar(){
+ return `<div class="actions"><button class="tool" id="resetLab" title="기록과 답안을 남기고 현재 실험 초기화" aria-label="현재 실험 초기화">${icon('reset')}<span>초기화</span></button><button class="tool save" id="saveBtn" aria-label="실험 결과를 PNG 이미지로 저장 (C)" title="결과 저장 (C)">${icon('camera')}<span>결과 저장</span></button></div>`;
+}
+const slimLab = matchMedia('(max-width:860px)');
+function placeControl() {
+  const stage=$('.bench #stage');
+  if (!stage) return;
+  const row=$('#oDX')?.closest('.vrow')||$('[data-bmark]')?.parentElement||$('[data-smeas="A"]')?.closest('.pair');
+  if (!row) return;
+  if (!row.anchorSpot) {
+    row.anchorSpot=document.createComment('조작 도구 위치');
+    row.before(row.anchorSpot);
+  }
+  const active=document.activeElement, focus=row.contains(active);
+  if (slimLab.matches && row.parentElement!==stage.parentElement) {
+    row.classList.add('nearAction');
+    stage.after(row);
+  } else if(!slimLab.matches && row.classList.contains('nearAction')) {
+    row.classList.remove('nearAction');
+    row.anchorSpot.after(row);
+  }
+  if(focus) active.focus({preventScroll:true});
+}
+slimLab.addEventListener?.('change',placeControl);
 function labShell(id, o) {
-  const sc = SCREEN_BY[id];
+  const sc=SCREEN_BY[id];
   return `<section class="lab lab-${id}">
-    <header class="lab-head"><h1>${sc.title}</h1>${o.headLink || ''}<p class="goal">${sc.goal}</p>${o.headExtra || ''}</header>
-    <div class="work${o.panel ? '' : ' solo'}">
-      <div class="bench">
-        <div class="toolbar" role="toolbar" aria-label="실험 조작">${o.tools || ''}<button class="tool save" id="saveBtn" aria-label="실험 결과를 PNG 이미지로 저장 (C)" title="실험 결과를 PNG 이미지로 저장 (C)">${icon('camera')}<span>결과 저장</span></button></div>
-        <div class="stage${o.space ? ' space' : ''}" id="stage" style="--ar:${o.ar || '4 / 3'}"></div>
+    <header class="lab-head"><div class="heading"><h1>${sc.title}</h1><p class="goal">${sc.goal}</p></div>${o.headExtra||''}${actionBar()}</header>
+    <div class="work"><div class="bench">
+        <div class="toolbar" role="group" aria-label="실험 조작">${o.tools}</div>
+        <div class="stage${o.space?' space':''}" id="stage" style="--ar:${o.ar}"></div>
         <p class="status" id="status" aria-live="polite"></p>
       </div>
-      ${o.panel ? `<aside class="panel" aria-label="${o.panelLabel || '관측 노트'}"><div class="panel-scroll" id="panelScroll">${o.panel}</div>${o.foot ? `<div class="panel-foot">${o.foot}</div>` : ''}</aside>` : ''}
+      <aside class="panel" aria-label="관측 노트"><div class="panel-scroll" id="panelScroll">${o.panel}</div></aside>
     </div></section>`;
 }
 function mountLab(key, make) {
@@ -8428,24 +9328,12 @@ function mountLab(key, make) {
   cur = { lab, id: key };
   lab.resize(); lab.draw();
   if (mountLab.ro) mountLab.ro.disconnect();
-  mountLab.ro = new ResizeObserver(() => { if (!host.isConnected) return; lab.resize(); lab.draw(); fitSave(); });
-  mountLab.ro.observe(host);
-  const tb = $('#main .toolbar');
-  if (mountLab.mo) mountLab.mo.disconnect();
-  if (tb) { mountLab.mo = new MutationObserver(fitSave); mountLab.mo.observe(tb, { childList: true, subtree: true, characterData: true }); }
-  fitSave();
+  mountLab.ro = new ResizeObserver(() => { if (!host.isConnected) return; lab._up(); lab.resize(); lab.draw(); });
+  mountLab.ro.observe(host); placeControl();
   return lab;
 }
-/* 좁은 화면(≤600px)에서 결과 저장 아이콘이 혼자 한 줄을 차지하면 첫 묶음 옆(오른쪽 위)으로 올림 — 도구줄이 더 길어지면 되돌림 */
-const SAVE_NARROW = matchMedia('(max-width:600px)');
-function fitSave() {
-  const tb = $('#main .toolbar'), sv = tb && tb.querySelector('#saveBtn'); if (!sv) return;
-  const alone = () => { const r = sv.getBoundingClientRect(), c = r.top + r.height / 2; return ![...tb.children].some(e => e !== sv && e.offsetParent && Math.abs(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2 - c) < 12); };
-  tb.classList.remove('save-top');
-  let on = false;
-  if (SAVE_NARROW.matches && alone()) { const h0 = tb.offsetHeight; tb.classList.add('save-top'); on = tb.offsetHeight <= h0 && !alone(); }
-  tb.classList.toggle('save-top', on);
-}
+// 저장은 실험 제목 옆에 놓아 도구 개수에 구애받지 않는다.
+
 let panelDirty = true;
 function seg(attr, opts, curV, lab, cls = '') { return `<div class="seg ${cls}" role="group" aria-label="${lab}">${opts.map(([v, t, c]) => `<button data-${attr}="${v}" aria-pressed="${String(v) === String(curV)}">${c ? dot(c) : ''}${t}</button>`).join('')}</div>`; }
 function pressSeg(attr, v) { $$(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr.replace(/-([a-z])/g, (m, c) => c.toUpperCase())]) === String(v))); }
@@ -8457,30 +9345,66 @@ function setStatus(o) {
 
 /* ═══════════ ① 일상 속 시차 ═══════════ */
 function buildEvery() {
-  const st = keep.every || {}, sc = st.scene || 'class', D = EVERY[sc];
-  const tools = `${seg('escene', [['class', '교실'], ['camp', '캠핑장']], sc, '장소')}<span class="tsep"></span>
-    <div class="tgroup"><button class="tool" data-ego="A">${dot('--a')}<span id="egoA">A 자리</span></button><button class="tool" data-ego="B">${dot('--b')}<span id="egoB">B 자리</span></button>
-    <button class="tool" id="eWalk" aria-pressed="false" title="A와 B 사이를 오가며 보기 (Space)">${icon('walk')}<span>번갈아 보기</span></button></div><span class="tsep"></span>
-    ${seg('eview', [['now', '지금 자리'], ['pair', 'A·B 나란히']], st.view || 'now', '보는 방법')}<span class="tsep"></span>
-    <label class="rng"><span id="eDLab">${D.obj}까지</span><input type="range" id="eD" min="${D.d.min}" max="${D.d.max}" step="${D.d.step}" aria-label="${D.obj}까지 거리(m)"><output id="eDOut" class="num"></output></label>
-    <label class="check tight"><input type="checkbox" id="eLines" checked> 시선 보기</label>`;
-  $('#main').innerHTML = labShell('every', { tools, ar: '4 / 5', headLink: `<button class="linkbtn" data-theory="sight">${icon('book')}이론</button>` });
+  const st=keep.every||{}, sc=st.scene||'class',D=EVERY[sc];
+  $('#main').innerHTML=`<section class="lab lab-every">
+    <header class="lab-head"><div class="heading"><h1>일상 속 시차</h1><p class="goal" id="task"></p></div>
+    <div class="places">${seg('escene',[['class',icon('room')+'교실'],['camp',icon('tent')+'캠핑장']],sc,'장소')}</div>
+    ${actionBar()}</header>
+    <div class="experiment">
+      <div class="stage" id="stage">
+        <div class="maphead"><strong>${icon('plan')}위에서 본 모습</strong><label class="switch"><input type="checkbox" id="eLines" checked>시선 보기</label></div>
+        <div class="seatpanel">
+          <div class="seats" role="group" aria-label="관측 위치">
+            <button class="tool" data-ego="A"><i>A</i><span id="egoA">자리</span></button>
+            <button class="tool" data-ego="B"><i>B</i><span id="egoB">자리</span></button>
+          </div>
+          <button class="tool" id="eWalk" aria-pressed="false" title="A와 B 사이를 오가며 보기 (Space)">${icon('play')}<span>번갈아 보기</span></button>
+          <div class="viewtype">${seg('eview',[['now',icon('eye')+'한 자리'],['pair',icon('twin')+'A·B 나란히']],st.view||'now','보는 방법')}</div>
+        </div>
+      </div>
+      <label class="distance"><span id="eDLab">${D.obj}까지 거리</span><output for="eD" id="eDOut" class="num"></output>
+        <input type="range" id="eD" min="${D.d.min}" max="${D.d.max}" step="${D.d.step}" aria-label="${D.obj}까지 거리(m)">
+      </label>
+    </div>
+    <div class="readout">
+      <div class="reading">${icon('angle')}시차 <output id="angle" class="num"></output></div>
+      <div id="status" aria-live="polite"></div>
+      <button class="linkbtn" data-theory="sight">${icon('book')}원리 보기${icon('chevron')}</button>
+    </div>
+  </section>`;
   mountLab('every', (h, s) => new EverydayLab(h, { id: 'ev', state: s }));
   syncEvery();
 }
 function syncEvery() {
   const L = cur.lab, s = L.s, D = L.S;
   pressSeg('escene', s.scene); pressSeg('eview', s.view);
-  const w = $('#eWalk'); w.setAttribute('aria-pressed', !!s.walk); w.querySelector('span').textContent = s.walk ? '멈추기' : '번갈아 보기'; w.querySelector('svg').outerHTML = icon(s.walk ? 'pause' : 'walk');
-  setT($('#egoA'), `A ${D.where}`); setT($('#egoB'), `B ${D.where}`);
-  $$('[data-ego]').forEach(b => b.setAttribute('aria-pressed', !s.walk && Math.abs(L.ox - (b.dataset.ego === 'A' ? D.A : D.B)) < .06));
-  const r = $('#eD'); if (r.min != D.d.min) { r.min = D.d.min; r.max = D.d.max; r.step = D.d.step; r.setAttribute('aria-label', `${D.obj}까지 거리(m)`); }
-  if (document.activeElement !== r) r.value = L.d;
-  setT($('#eDLab'), `${D.obj}까지`); setT($('#eDOut'), `${f1(L.d)} m`);
-  $('#eLines').checked = !!s.lines;
-  setStatus(L.observe());
+  const w=$('#eWalk');
+  if(w.getAttribute('aria-pressed')!==String(s.walk)){
+    w.setAttribute('aria-pressed',s.walk);
+    w.innerHTML=icon(s.walk?'pause':'play')+'<span>'+(s.walk?'멈추기':'번갈아 보기')+'</span>';
+  }
+  const twin = $('[data-eview=pair]');
+  if(matchMedia('(max-width:1050px)').matches && s.view==='pair') {
+    if(twin.dataset.single!=='1'){twin.innerHTML=icon('eye')+'한 자리';twin.dataset.single='1';}
+  }else if(twin.dataset.single==='1'){twin.innerHTML=icon('twin')+'A·B 나란히';twin.dataset.single='0';}
+  setT($('#task'), s.scene==='class'?'A·B 자리에서 선생님이 가리는 글씨를 비교해 보세요.':'A·B 의자에서 표지판 뒤의 풍경을 비교해 보세요.');
+  for(const el of $$('[data-ego]'))el.setAttribute('aria-label',el.dataset.ego+' '+D.where);
+  setT($('#egoA'), D.where);setT($('#egoB'), D.where);
+  $$('[data-ego]').forEach(b=>b.setAttribute('aria-pressed',s.view==='now'&&!s.walk&&Math.abs(L.ox-D[b.dataset.ego])<.06));
+  const r=$('#eD');
+  if (+r.min!==D.d.min) {r.min=D.d.min;r.max=D.d.max;r.step=D.d.step;r.setAttribute('aria-label',D.obj+'까지 거리(m)');}
+  if (+r.value!==L.d) r.value=L.d;
+  r.style.setProperty('--pct',100*(L.d-D.d.min)/(D.d.max-D.d.min)+'%');
+  setT($('#eDLab'),D.obj+'까지 거리');setT($('#eDOut'),f1(L.d)+' m');
+  setT($('#angle'),f0(L.parallax())+'°');
+  $('#eLines').checked=!!s.lines;
+  const pair=s.view==='pair', atA=Math.abs(L.ox-D.A)<.06, atB=Math.abs(L.ox-D.B)<.06;
+  const obs = pair||atA||atB||s.walk?L.observe(true).obs : D.obj+josa(D.obj,'이','가')+' '+L.whereText(L.ox)+'.';
+  const initial=f0(PX.angleAt([0,D.d.def],[D.A,0],[D.B,0]));
+  const note = L.d===D.d.def ? '두 '+D.where+'에서 '+D.obj+josa(D.obj,'을','를')+' 보는 방향의 차이가 시차예요.' :
+    `처음 ${f1(D.d.def)} m · ${initial}° → 지금 ${f1(L.d)} m · ${f0(L.parallax())}°`;
+  setStatus({obs,ex:L.d===D.d.def?'':note});
 }
-
 /* ═══════════ ② 시차 측정 판 ═══════════ */
 function buildBoard() {
   const st = keep.board || {};
@@ -8490,12 +9414,12 @@ function buildBoard() {
   const panel = `<section class="pg"><h2 class="pg-title">탐구 순서</h2>
       <ol class="steps">
         <li class="step" id="st1" data-done="true"><span class="cn">1</span><span class="st">별 모형 고르기 <span class="sv" id="sv1"></span></span></li>
-        <li class="step" id="st2"><span class="cn">2</span><span class="st">두 구멍으로 번갈아 보고 보이는 위치 표시</span>
+        <li class="step" id="st2"><span class="cn">2</span><span class="st">두 구멍에서 별의 위치 표시</span>
           <div class="sa"><button class="btn small" data-bmark="L">${dot('--a')}왼쪽 구멍 표시</button><button class="btn small" data-bmark="R">${dot('--b')}오른쪽 구멍 표시</button></div>
-          <span class="sa sv" id="sv2">위 띠에서 별 모형이 보이는 자리를 눌러도 돼요</span></li>
-        <li class="step" id="st3"><span class="cn">3</span><span class="st">자를 대고 구멍과 표시한 자리를 선으로 잇기</span><div class="sa"><button class="btn small" id="bLines">${icon('ruler')}<span>선 긋기</span></button></div></li>
-        <li class="step" id="st4"><span class="cn">4</span><span class="st">각도기로 두 선 사이의 각(시차) 재기</span><div class="sa"><button class="btn small" id="bProt">${icon('prot')}<span>각도기 대기</span></button><span class="sv" id="sv4"></span></div></li>
-        <li class="step" id="st5"><span class="cn">5</span><span class="st">기록표에 적기</span><div class="sa"><button class="btn small" id="bRec">${icon('rec')}<span>기록하기</span></button></div></li>
+          <span class="sa sv" id="sv2">위쪽 눈금에서 별을 눌러도 돼요.</span></li>
+        <li class="step" id="st3"><span class="cn">3</span><span class="st">구멍과 표시점 잇기</span><div class="sa"><button class="btn small" id="bLines">${icon('ruler')}<span>선 긋기</span></button></div></li>
+        <li class="step" id="st4"><span class="cn">4</span><span class="st">시차 재기 <span class="sv" id="sv4"></span></span><div class="sa"><button class="btn small" id="bProt">${icon('prot')}<span>각도기 대기</span></button></div></li>
+        <li class="step" id="st5"><span class="cn">5</span><span class="st">결과 남기기</span><div class="sa"><button class="btn small" id="bRec">${icon('rec')}<span>기록하기</span></button></div></li>
       </ol></section>
     <section class="pg"><div class="pg-row"><h2 class="pg-title">기록표</h2><button class="linkbtn" id="bClr">${icon('trash')}지우기</button></div><div id="bTable"></div></section>
     <section class="pg"><div class="pg-row"><h2 class="pg-title">거리와 시차</h2><button class="linkbtn" data-theory="dist">${icon('book')}이론</button></div><div id="bChart"></div></section>`;
@@ -8507,19 +9431,22 @@ function syncBoard() {
   const L = cur.lab, s = L.s, d = L.done(), m = L.model();
   pressSeg('bmodel', s.sel); pressSeg('beye', s.blink ? 'blink' : s.eye);
   $('#bSight').checked = !!s.sight;
+  const currentStep=d.prot?5:d.lines?4:d.L&&d.R?3:2;
+  for(let n=1;n<=5;n++){const row=$('#st'+n);if(n===currentStep)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');}
   setT($('#sv1'), `— ${m.name} · 구멍 선에서 ${m.y} mm`);
   $('#st2').dataset.done = d.L && d.R;
-  setT($('#sv2'), d.L || d.R ? `왼쪽: ${d.L ? scaleReading(s.marks.L) : '—'} · 오른쪽: ${d.R ? scaleReading(s.marks.R) : '—'}` : '위 띠에서 별 모형이 보이는 자리를 눌러도 돼요');
+  setT($('#sv2'), d.L || d.R ? `왼쪽: ${d.L ? scaleReading(s.marks.L) : '—'} · 오른쪽: ${d.R ? scaleReading(s.marks.R) : '—'}` : '위쪽 눈금에서 별을 눌러도 돼요.');
   $$('[data-bmark]').forEach(b => { b.setAttribute('aria-pressed', s.marks[b.dataset.bmark] != null); });
   const bl = $('#bLines'); bl.disabled = !(d.L && d.R); bl.title = bl.disabled ? '두 구멍으로 본 자리를 모두 표시하면 그을 수 있어요' : ''; $('#st3').dataset.done = !!d.lines;
   const bp = $('#bProt'); bp.disabled = !d.lines; bp.title = bp.disabled ? '선을 먼저 그어요' : ''; $('#st4').dataset.done = !!d.prot;
-  setT($('#sv4'), d.prot ? `시차 ${L.reading()}°` : '');
+  setT($('#sv4'), d.prot ? `${L.reading()}°` : '');
   const br = $('#bRec'); br.disabled = !d.prot; br.classList.toggle('primary', !!d.prot); br.title = br.disabled ? '각도기로 시차를 재면 기록할 수 있어요' : '';
   setStatus(L.observe());
 }
 function recBoard() {
   const L = cur.lab, s = L.s, m = L.model();
   const row = { m: m.name, dist: m.y, L: scaleReading(s.marks.L), R: scaleReading(s.marks.R), ang: L.reading() };
+  if (JSON.stringify(records.board.at(-1))===JSON.stringify(row)) {toast('같은 조건과 결과가 이미 기록표에 있어요.');return;}
   records.board.push(row); if (records.board.length > 14) records.board.shift();
   store.set('records', records); freshRow = 'b' + (records.board.length - 1);
   renderBoardTable(); announce(`기록했어요: 별 모형 ${m.name}, ${m.y} mm, 시차 ${row.ang}°`);
@@ -8560,20 +9487,19 @@ function buildOrbit() {
   const st = keep.orbit || {};
   const tools = `${can3d() ? seg('oview', [['2d', '평면 그림'], ['3d', '3D']], orbitView(), '보기 방식') + '<span class="tsep"></span>' : ''}<button class="tool" id="oPlay" aria-pressed="false" title="지구 공전 (Space)">${icon('play')}<span>공전</span></button>
     <label class="rng month"><span>지구</span><input type="range" id="oM" min="0" max="11.75" step="0.25" aria-label="지구 위치(월)"><output id="oMOut" class="num"></output></label><span class="tsep"></span>
-    <div class="tgroup"><button class="tool" data-oobs="A">${dot('--a')}<span>A(1월)에서 관측</span></button><button class="tool" data-oobs="B">${dot('--b')}<span>B(7월)에서 관측</span></button><button class="tool" id="oClr" title="관측 지우기" aria-label="관측 지우기" style="border-color:transparent;background:transparent;color:var(--text-2);padding:0 8px">${icon('reset')}</button></div>`;
+    <div class="tgroup"><button class="tool" data-oobs="A">${dot('--a')}<span>A · 1월 관측</span></button><button class="tool" data-oobs="B">${dot('--b')}<span>B · 7월 관측</span></button><button class="tool" id="oClr" title="관측 지우기" aria-label="관측 지우기" style="border-color:transparent;background:transparent;color:var(--text-2);padding:0 8px">${icon('reset')}</button></div>`;
   const panel = `<section class="pg"><div class="pg-row"><h2 class="pg-title">별 X까지의 거리 <span class="sv">(확대 모형)</span></h2><button class="linkbtn" data-theory="annual">${icon('book')}이론</button></div>
-      <div class="vrow"><label for="oDX">거리</label><input type="range" id="oDX" min="${ORB.dXmin}" max="${ORB.dXmax}" step="0.1" aria-describedby="oDXh"><output id="oDXOut" class="num"></output></div>
-      <p class="help" id="oDXh">태양–지구 거리의 몇 배인지 나타내요. 실제 별은 수십만 배 이상 떨어져 있어요. 장면의 별 X를 끌어도 돼요.</p>
+      <div class="vrow"><label for="oDX">별 X 거리</label><input type="range" id="oDX" min="${ORB.dXmin}" max="${ORB.dXmax}" step="0.1" aria-describedby="oDXh"><output id="oDXOut" class="num"></output></div>
+      <p class="help" id="oDXh">태양과 지구 사이 거리가 1배예요. 별 X를 직접 끌어 거리를 바꿀 수 있어요.</p>
       <label class="check tight"><input type="checkbox" id="oY"> 별 Y(더 먼 별) 함께 보기</label></section>
     <section class="pg"><h2 class="pg-title">잰 값</h2>
       <div class="pair"><div class="meter p"><span>별 X의 시차 ∠AXB</span><b id="oPX">—</b></div><div class="meter ann"><span>별 X의 연주 시차</span><b id="oAX">—</b></div></div>
       <div class="pair" id="oYRow"><div class="meter"><span>별 Y의 시차</span><b id="oPY">—</b></div><div class="meter"><span>별 Y의 연주 시차</span><b id="oAY">—</b></div></div>
-      <p class="help" id="oHint">A(1월)와 B(7월)에서 모두 관측하면 값이 나타나요.</p>
-      <button class="btn small" id="oRec" style="margin-top:8px">${icon('rec')}<span>이 값 기록하기</span></button></section>
-    <section class="pg"><div class="pg-row"><h2 class="pg-title">거리와 연주 시차 기록</h2><button class="linkbtn" id="oClrRec">${icon('trash')}지우기</button></div><div id="oTable"></div></section>
-    <section class="pg"><h2 class="pg-title">실제 거리로 보기</h2>
-      <p class="help">별 X를 태양 다음으로 가까운 별(프록시마 센타우리)의 실제 거리로 옮기면 지구 공전 궤도와 시차가 어떻게 보이는지 확인해요.</p>
-      <button class="btn small" id="oReal" aria-pressed="false" style="margin-top:8px">${icon('zoom')}<span>실제 거리로 보기</span></button></section>`;
+      <p class="help" id="oHint">1월과 7월에 모두 관측하면 값이 나타나요.</p>
+      <div class="orbitActions"><button class="btn small" id="oRec">${icon('rec')}<span>값 기록</span></button>
+        <button class="btn small" id="oReal" aria-pressed="false" aria-describedby="realInfo">${icon('zoom')}<span>실제 거리로 보기</span></button></div>
+      <p id="realInfo" class="help">실제 거리로 보면 별 X가 프록시마 센타우리의 거리까지 멀어져요.</p></section>
+    <section class="pg"><div class="pg-row"><h2 class="pg-title">거리와 연주 시차 기록</h2><button class="linkbtn" id="oClrRec">${icon('trash')}지우기</button></div><div id="oTable"></div></section>`;
   $('#main').innerHTML = labShell('orbit', { tools, panel, space: true, ar: '3 / 4' });
   mountLab('orbit', (h, s) => new OrbitLab(h, { id: 'ob', state: Object.assign({ real: false }, s || {}, { real: false }) }));
   cur.lab.onDraw = () => { const o = view3d.o3; if (o && o.on && o.lab === cur.lab) o.sync(); };
@@ -8605,7 +9531,7 @@ function applyOrbitView() {
       try { if (!view3d.o3) view3d.o3 = new Orbit3D(); view3d.o3.attach(host, L); }
       catch (e) { console.warn('3D 보기를 열지 못해 평면 그림으로 보여 줘요.', e); view3d.ok = false; view3d.o3 = null; host.classList.remove('is-3d'); L.noSvg = false; L.draw(); const sg = $('[data-oview]'); if (sg) { const g = sg.closest('.seg'); if (g.nextElementSibling && g.nextElementSibling.classList.contains('tsep')) g.nextElementSibling.remove(); g.remove(); } return; }
     } else if (view3d.o3) view3d.o3.detach();
-    host.classList.toggle('is-3d', on); L.noSvg = on; if (!on) L.draw(); fitSave();
+    host.classList.toggle('is-3d', on); L.noSvg = on; if (!on) L.draw();
   }
   pressSeg('oview', on ? '3d' : '2d');
   const b3 = $('[data-oview="3d"]'); if (b3) { b3.disabled = busy; b3.title = busy ? '실제 거리로 보기는 평면 그림으로 보여 줘요' : ''; }
@@ -8614,7 +9540,7 @@ function syncOrbit() {
   const L = cur.lab, s = L.s, both = s.obs.A && s.obs.B, real = s.real;
   applyOrbitView();
   const p = $('#oPlay'); p.setAttribute('aria-pressed', !!s.play); p.querySelector('span').textContent = s.play ? '멈춤' : '공전'; p.querySelector('svg').outerHTML = icon(s.play ? 'pause' : 'play'); p.disabled = real;
-  const m = $('#oM'); if (document.activeElement !== m) m.value = s.m; m.disabled = real; setT($('#oMOut'), L.monthName());
+  const m = $('#oM'); if (document.activeElement !== m || s.play || L.target!=null) m.value = s.m; m.disabled = real; setT($('#oMOut'), L.monthName());
   $$('[data-oobs]').forEach(b => { b.setAttribute('aria-pressed', !!s.obs[b.dataset.oobs]); b.disabled = real; });
   $('#oClr').disabled = real;
   const dx = $('#oDX'); if (document.activeElement !== dx) dx.value = s.dX; dx.disabled = real; setT($('#oDXOut'), `${f1(s.dX)}배`);
@@ -8622,9 +9548,12 @@ function syncOrbit() {
   setT($('#oPX'), both ? fmtAngle(L.parX()) : '—'); setT($('#oAX'), both ? fmtAngle(L.parX() / 2) : '—');
   $('#oYRow').hidden = !s.showY || real;
   setT($('#oPY'), both ? fmtAngle(L.parY()) : '—'); setT($('#oAY'), both ? fmtAngle(L.parY() / 2) : '—');
-  setT($('#oHint'), both ? '별 X는 그대로인데 지구가 공전해 관측 위치가 바뀌어서 방향이 달라 보여요. 그래서 연주 시차는 지구가 공전한다는 증거예요.' : 'A(1월)와 B(7월)에서 모두 관측하면 값이 나타나요.');   // 두 자리에서 관측하면 안내 대신 연주 시차가 생기는 까닭
-  const r = $('#oRec'); r.disabled = !both || real || L.z > 0; r.title = r.disabled ? 'A와 B에서 모두 관측하면 기록할 수 있어요' : '';
-  const re = $('#oReal'); re.setAttribute('aria-pressed', !!real); re.querySelector('span').textContent = real ? '확대 모형으로 돌아가기' : '실제 거리로 보기';
+  if(real||both||(!s.obs.A&&!s.obs.B&&L.target==null)) setT($('#oHint'), both ? '지구의 관측 위치가 바뀌어 별의 방향이 달라 보여요. 연주 시차는 시차의 절반이에요.' : 'A(1월)와 B(7월)에서 모두 관측하면 값이 나타나요.');   // 두 자리에서 관측하면 안내 대신 연주 시차가 생기는 까닭
+  const hint=$('#oHint');
+  if(!real&&L.target!=null&&L.pend) setT(hint,(L.pend==='A'?'1월':'7월')+' 관측 위치까지 지구가 이동하고 있어요.');
+  else if (!both && !real && (s.obs.A||s.obs.B)) setT(hint,s.obs.A?'1월 관측 완료. 이제 7월을 관측하세요.':'7월 관측 완료. 이제 1월을 관측하세요.');
+  const r = $('#oRec');r.classList.toggle('primary',both&&!real); r.disabled = !both || real || L.z > 0; r.title = r.disabled ? 'A와 B에서 모두 관측하면 기록할 수 있어요' : '';
+  const re = $('#oReal'); re.setAttribute('aria-pressed', !!real); re.querySelector('span').textContent = real ? '확대 모형으로' : '실제 거리로 보기';
   setStatus(L.observeText());
 }
 function recOrbit() {
@@ -8635,7 +9564,7 @@ function recOrbit() {
 function renderOrbitTable() {
   const t = $('#oTable'); if (!t) return;
   const r = records.orbit;
-  if (!r.length) { t.innerHTML = `<p class="empty">별 X의 거리를 바꿔 가며 ‘이 값 기록하기’를 눌러 보세요. 거리가 멀어질 때 연주 시차가 어떻게 되는지 볼 수 있어요.</p>`; return; }
+  if (!r.length) { t.innerHTML = `<p class="empty">다른 거리에서도 관측한 뒤 값을 기록해 비교하세요.</p>`; return; }
   const f = chartFrame({ x0: 1, x1: 5.5, y0: 0, y1: 40, xt: [1, 2, 3, 4, 5], yt: [0, 10, 20, 30, 40], xl: '거리(태양–지구 거리의 배)', yl: '연주 시차(°)', aria: '별까지의 거리와 연주 시차 그래프(확대 모형)' });
   let s = f.s; r.forEach(x => { s += `<circle cx="${f.X(x.d)}" cy="${f.Y(Math.min(40, x.ann))}" r="5" style="fill:var(--ann)"/>`; });
   t.innerHTML = `<table class="rec"><thead><tr><th class="num">거리</th><th class="num">시차</th><th class="num">연주 시차</th></tr></thead><tbody>${r.map(x => `<tr class="${freshRow === 'o' + x.d ? 'fresh' : ''}"><td class="num">${f1(x.d)}배</td><td class="num">${fmtAngle(x.par)}</td><td class="num"><b>${fmtAngle(x.ann)}</b></td></tr>`).join('')}</tbody></table>${s}</svg>`;
@@ -8644,7 +9573,7 @@ function renderOrbitTable() {
 /* ═══════════ ④ 거리 비교(6개월 간격 사진) ═══════════ */
 function buildSky() {
   const st = keep.sky || {}, mode = st.mode || 'gaia';
-  const headExtra = `<div class="head-seg">${seg('smode', [['gaia', '가이아 사진(별 A·B)'], ['bright', '밝은 별 8개']], mode, '관측 자료')}</div>`;
+  const headExtra = `<div class="head-seg">${seg('smode', [['gaia', '모의 사진 A·B'], ['bright', '밝은 별 8개']], mode, '관측 자료')}</div>`;
   const tools = `${canSky3d() ? seg('sview', [['photo', '사진'], ['3d', '3D 거리']], skyView(), '보기 방식') + '<span class="tsep"></span>' : ''}${seg('sphoto', [['jan', '1월 사진', '--a'], ['jul', '7월 사진', '--b'], ['blink', '번갈아 보기'], ['overlay', '겹쳐 보기']], st.photo || 'jan', '사진 보기')}`;
   const panel = `<section class="pg" id="sPick"></section>
     <section class="pg"><div class="pg-row"><h2 class="pg-title">기록: 연주 시차와 거리</h2><button class="linkbtn" id="sClr">${icon('trash')}지우기</button></div><div id="sTable"></div></section>
@@ -8680,21 +9609,23 @@ function applySkyView() {
         L.view3d = sky3d.o; sky3d.o.attach(host, L);
       } catch (e) { console.warn('3D 거리 보기를 열지 못해 사진으로 보여 줘요.', e); sky3d.o = null; L.view3d = null; host.classList.remove('is-3d'); L.noSvg = false; L.draw(); const sg = $('[data-sview]'); if (sg) { const g = sg.closest('.seg'); if (g.nextElementSibling && g.nextElementSibling.classList.contains('tsep')) g.nextElementSibling.remove(); g.remove(); } return; }
     } else if (sky3d.o) sky3d.o.detach();
-    host.classList.toggle('is-3d', on); L.noSvg = on; if (!on) L.draw(); fitSave();
+    host.classList.toggle('is-3d', on); L.noSvg = on; if (!on) L.draw();
   }
   pressSeg('sview', on ? '3d' : 'photo');
 }
 const artP4 = () => ART.P4 ? '<span class="art-p4" aria-hidden="true"></span>' : '';
 function renderSkyPick() {
   const L = cur.lab, el = $('#sPick'); if (!el) return;
+  $('.bench>.nearAction.pair')?.remove();
   if (L.s.mode === 'gaia') {
-    el.innerHTML = `<div class="pg-row"><h2 class="pg-title">별 재기 — 가이아가 6개월 간격으로 찍은 사진</h2></div>
+    el.innerHTML = `<div class="pg-row"><h2 class="pg-title">별 재기 — 6개월 간격의 모의 사진</h2></div>
       <div class="pair"><button class="btn" data-smeas="A">${icon('rec')}<span>별 A 재기</span></button><button class="btn" data-smeas="B">${icon('rec')}<span>별 B 재기</span></button></div>
       <p class="help">‘겹쳐 보기’에서 1월(파랑 고리)과 7월(주황 고리) 사이의 각을 재요. 먼 별들은 움직이지 않아요.</p>`;
   } else {
     el.innerHTML = `<div class="pg-row${ART.P4 ? ' art-row' : ''}"><h2 class="pg-title">별 고르기</h2>${artP4()}</div><div class="starlist">${STARS.map(s => `<button class="starbtn" data-sstar="${s.id}" aria-pressed="${L.s.star === s.id}" style="--c:var(${s.col})"><span class="sd"></span><b>${s.name.replace(/\(.*\)/, '')}</b><small>${s.con}</small>${records.sky[s.id] ? `<svg class="ok" viewBox="0 0 24 24" aria-label="기록함" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONS.check}</svg>` : ''}</button>`).join('')}</div>
       <button class="btn primary wide" data-smeas="star" style="margin-top:10px">${icon('rec')}<span>이 별의 연주 시차 재기</span></button>`;
   }
+  placeControl();
 }
 function syncSky() {
   const L = cur.lab, s = L.s;
@@ -8900,7 +9831,7 @@ function openModal(title, body, o = {}) {
   const d = $('#modal'); modalReturn = document.activeElement;
   $('#modalTitle').textContent = title; $('#modalBody').innerHTML = body;
   d.classList.toggle('wide', !!o.wide);
-  if (!d.open) d.showModal();
+  if (!d.open) d.showModal(); $('#modalBody').scrollTop=0;
   o.onOpen && o.onOpen();
 }
 function closeModal() { const d = $('#modal'); if (d.open) d.close(); }
@@ -8921,7 +9852,7 @@ function openTheory(card) {
 function openHelp() {
   const body = `<div class="help-doc">${artBanner()}
     <h3>이렇게 써요</h3>
-    <ol><li><b>일상 속 시차</b> — ‘A 자리’·‘B 자리’를 누르거나 위에서 본 그림의 사람을 끌어 자리를 옮겨요. ‘번갈아 보기’를 누르면 A와 B 사이를 오가며 보여 줘요. 선생님(표지판)을 끌거나 거리 손잡이로 멀리·가까이 옮겨 보세요.</li>
+    <ol><li><b>일상 속 시차</b> — ‘A 자리’·‘B 자리’를 누르거나 위에서 본 그림의 사람을 끌어 자리를 옮겨요. ‘번갈아 보기’를 누르면 A와 B 사이를 오가며 보여 줘요. 선생님이나 표지판을 위아래로 끌어 거리를 바꾸세요. 거리는 A와 B의 중점에서 물체까지 잰 값이에요. 칠판은 몸통이나 머리에 가려지는 폭이 낱말의 절반 이상일 때 그 낱말을 가린 것으로 표시해요. 초기화는 지금 연 실험에만 적용돼요.</li>
     <li><b>시차 측정 판</b> — (가)·(나)를 고르고, 왼쪽·오른쪽 구멍으로 본 자리를 표시한 뒤 선을 긋고 각도기로 시차를 재어 기록해요. ‘(다) 옮기기’로 별 모형을 어디든 옮겨 볼 수 있어요.</li>
     <li><b>연주 시차</b> — 지구를 끌거나 ‘공전’으로 돌려 보고, A(1월)·B(7월)에서 관측해 시차와 연주 시차를 확인해요. ‘실제 거리로 보기’는 태양 다음으로 가까운 별의 실제 거리로 바꿔 보여 줘요.${can3d() ? ' ‘3D’ 보기에서는 빈 곳을 끌어 장면을 돌려 보고, ‘지구에서’를 누르면 지구를 따라가며 별 X가 먼 별들 사이에서 옮겨 가는 모습을 볼 수 있어요.' : ''}</li>
     <li><b>거리 비교</b> — 1월·7월 사진을 번갈아 보거나 겹쳐 보고 ‘재기’로 연주 시차를 기록해요. 밝은 별 8개의 거리도 견주어 보세요.${canSky3d() ? ' ‘3D 거리’ 보기에서는 별들을 실제 거리 비율로 세운 모습을 돌려 보며 지구에서 별까지의 거리를 견주고, 잰 별에는 거리가 나타나요. ‘지구에서’를 누르면 사진처럼 지구에서 본 하늘이 되고, 1월·7월을 바꾸면 가까운 별일수록 많이 옮겨 가요. 별을 누르면 그 별을 골라요.' : ''}</li>
@@ -8939,12 +9870,12 @@ function openHelp() {
     ${canSky3d() ? '<li>3D 거리 보기: 지구에서 별까지의 거리는 실제 비율(1 pc 단위)이에요. 별들이 보이는 방향은 한 화면에 들어오게 모아 그렸고(실제 하늘의 방향과 다름), 태양(가운데)·지구와 지구 공전 궤도는 아주 크게 그렸어요 — 실제 1 AU는 1 pc의 약 20만분의 1이에요. 가이아 사진의 먼 별들은 실제로는 훨씬 더 멀어요.</li>' : ''}
     <li>밝은 별의 연주 시차는 히파르코스·가이아 관측값이에요 — 프록시마 센타우리 0.768″, 시리우스 0.379″, 알타이르 0.195″, 베가 0.130″, 아크투루스 0.089″, 알데바란 0.049″, 스피카 0.013″, 북극성 0.0075″. 1 pc = 연주 시차 1″인 별까지의 거리 ≈ 3.26광년.</li></ul>
     <h3>기록과 개인정보</h3>
-    <p>정보는 서버로 전송되지 않아요. 기본적으로 현재 브라우저 세션에서만 사용하며, ‘이 기기에서 이어하기’를 선택한 경우에만 이 기기에 저장됩니다. 테마 설정만 이 기기에 남아요.</p>
-    <div class="dialog-actions start"><button class="btn" id="swapStudent">${icon('reset')}<span>학생 바꾸기</span></button><button class="btn ghost" id="wipeAll">${icon('trash')}<span>모든 데이터 초기화</span></button></div>
+    <p>정보는 서버로 전송되지 않아요. 기본적으로 현재 브라우저 세션에서만 사용하며, ‘이 기기에서 이어하기’를 선택한 경우에만 이 기기에 저장됩니다. 테마와 2D·3D 보기 설정은 이 기기에 남아요.</p>
+    <div class="dialog-actions start"><button class="btn" id="swapStudent">${icon('reset')}<span>학생 바꾸기</span></button><button class="btn ghost" id="wipeAll">${icon('trash')}<span>학습 기록 지우기</span></button></div>
     <h3>출처와 제작</h3>
-    <p>중학교 과학 2 교과서(2022 개정 교육과정)의 ‘별까지의 거리 · 연주 시차’ 단원 — 탐구·해 보기·스스로 확인하기 내용을 바탕으로 새로 구성했어요. 성취기준 [9과15-01]. 가이아 활동의 원자료: 유럽 우주국(esa.int).</p>
+    <p>중학교 과학 2 교과서(2022 개정 교육과정)의 ‘별까지의 거리 · 연주 시차’ 단원 — 탐구·해 보기·스스로 확인하기 내용을 바탕으로 새로 구성했어요. 성취기준 [9과15-01]. 별 A와 B의 사진은 가이아 관측 원리를 설명하는 수업용 모형이에요.</p>
     <p class="brandblock">🧪 송쌤과학 (Song Ssaem Science)<br>ⓒ 2026 송세호 | 아주중학교<br>📺 YouTube: <a href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 유튜브 채널 (새 창)">@songsamscience</a>  📷 Instagram: <a href="${CHANNELS.ig}" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 인스타그램 (새 창)">@songsamscience</a><br>⚠ 무단 복제·상업적 이용 금지</p>
-    <p class="ver-line">버전 v${APP_VERSION} · ${APP_DATE}</p></div>`;
+    <p class="ver-line">버전 ${APP_VERSION} · ${APP_DATE}</p></div>`;
   openModal('도움말', body, { wide: true, onOpen: () => { $('#swapStudent').onclick = () => confirmWipe(true); $('#wipeAll').onclick = () => confirmWipe(false); } });
 }
 function learnSummary() {
@@ -8963,7 +9894,7 @@ function learnSummary() {
 }
 function confirmWipe(swap) {
   const items = learnSummary();
-  openModal(swap ? '다음 학생으로 넘길까요?' : '모든 데이터를 초기화할까요?', `<p>${swap ? '다음 항목을 지우고 다음 학생이 처음부터 시작할 수 있게 해요.' : '저장된 학습 기록을 모두 지워요. 잠긴 답안이 있으면 잠금도 함께 풀려요.'}</p>
+  openModal(swap ? '다음 학생으로 넘길까요?' : '현재 학습 기록을 지울까요?', `<p>${swap ? '다음 항목을 지우고 다음 학생이 처음부터 시작할 수 있게 해요.' : '저장된 학습 기록을 모두 지워요. 잠긴 답안이 있으면 잠금도 함께 풀려요.'}</p>
     <ul class="wipe-list">${items.map(x => `<li>${x}</li>`).join('')}</ul><p class="help">테마 설정은 그대로 남아요. 실험대는 처음 상태로 돌아가요.${student.keep ? ' ‘이 기기에서 이어하기’로 남긴 기록은 그 학생의 것이라 지우지 않고, 이 화면에서만 떼어 내요.' : ''}</p>
     <div class="dialog-actions"><button class="btn" data-close>취소</button><button class="btn primary" id="wipeYes">${swap ? '기록을 지우고 다음 학생으로' : '모두 지우기'}</button></div>`, {
     onOpen: () => {
@@ -8972,6 +9903,8 @@ function confirmWipe(swap) {
         records = emptyRecords(); answers = {}; revisions = {}; locks = {}; hints = {}; seen = {}; mcq = null; mcq = newMcq(false);
         student = { sid: '', name: '', asked: false, keep: false }; hideOffer();
         Object.keys(minis).forEach(k => delete minis[k]); Object.keys(keep).forEach(k => delete keep[k]); cur = { lab: null, id: null };
+        clearTimeout(mirror.t);window.__lastCapture=null;
+        if(swap){try{history.replaceState(null,'','#every')}catch{}}
         closeModal(); go(swap ? 'every' : S.screen);
         toast(swap ? '다음 학생이 시작할 수 있어요' : '모든 학습 기록을 지웠어요');
       };
@@ -9005,8 +9938,8 @@ function askStudent(purpose, cb) {
       };
       $('#sidOk').onclick = () => done(true);
       const nn = $('#noName'); if (nn) nn.onclick = () => done(false);
-      ['#sidIn', '#nameIn'].forEach(s => $(s).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(true); } }));
-      setTimeout(() => $('#sidIn').focus(), 30);
+      ['#sidIn', '#nameIn'].forEach(s => $(s).addEventListener('keydown', e => { if (!e.isComposing && e.keyCode!==229 && e.key === 'Enter') { e.preventDefault(); done(true); } }));
+      setTimeout(() => $('#sidIn')?.focus(), 30);
     },
   });
 }
@@ -9046,6 +9979,7 @@ function wrapText(ctx, text, maxW) {
 async function capture() {
   if (!isBench() || !cur.lab) return;
   const btn = $('#saveBtn'); if (!btn || btn.getAttribute('aria-busy') === 'true') return;
+  const capturedAt=new Date();
   askStudent('png', async () => {
     btn.setAttribute('aria-busy', 'true');
     const slow = setTimeout(() => toast('결과 이미지를 만드는 중이에요…'), 700);
@@ -9062,7 +9996,17 @@ async function capture() {
         const g = document.createElementNS(NS, 'g'); ['transform', 'opacity', 'style', 'clip-path'].forEach(k => { const v = u.getAttribute(k); if (v != null) g.setAttribute(k, v); });
         const im = src.cloneNode(true); im.removeAttribute('id'); g.appendChild(im); u.replaceWith(g);
       });
-      const vb = svg.viewBox.baseVal, k0 = Math.min(2400, Math.max(1200, vb.width * 2)) / vb.width;
+      if(L.frame){
+        const m=clone.querySelector('#ev-map'), lift=L.frame.y>0?98:0;
+        m.setAttribute('transform','translate(0 '+(-lift)+')');
+        const title=document.createElementNS(NS,'text');
+        title.setAttribute('x',16);title.setAttribute('y',L.frame.y+30);
+        title.setAttribute('fill',T('--text-1'));title.setAttribute('font-size',15);
+        title.setAttribute('font-weight',700);title.textContent='위에서 본 모습 · '+L.S.name;
+        m.appendChild(title);
+        if(lift)clone.setAttribute('viewBox','0 0 '+L.W+' '+(L.H-lift));
+      }
+      const vb = clone.viewBox.baseVal, k0 = Math.min(2400, Math.max(1200, vb.width * 2)) / vb.width;
       const outW = Math.round(vb.width * k0), outH = Math.round(vb.height * k0);
       clone.setAttribute('width', outW); clone.setAttribute('height', outH); clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
       const css = getComputedStyle(document.documentElement), tok = n => css.getPropertyValue(n).trim();
@@ -9090,12 +10034,12 @@ async function capture() {
       } else { ctx.drawImage(img, 0, 0, outW, outH); URL.revokeObjectURL(url); }
       ctx.fillStyle = tok('--line-2'); ctx.fillRect(0, outH, outW, Math.max(1, k));
       let y = outH + pad + 14 * k;
-      ctx.fillStyle = tok('--text-2'); ctx.font = `600 ${font(14 * k)}`; ctx.fillText('실험 결과 · 송쌤과학 가상실험실', pad, y);
+      ctx.fillStyle = tok('--text-2'); ctx.font = `600 ${font(14 * k)}`; ctx.fillText(`실험 결과 · 송쌤과학 가상실험실  버전 ${APP_VERSION}`, pad, y);
       y += 30 * k; ctx.fillStyle = tok('--text-1'); ctx.font = `800 ${font(22 * k)}`; ctx.fillText(`${LAB_TITLE} — ${title}`, pad, y);
       ctx.font = `500 ${font(17 * k)}`; ctx.fillStyle = tok('--text-1');
       for (const l of condL) { y += 26 * k; ctx.fillText(l, pad, y); }
       ctx.fillStyle = tok('--text-2'); for (const l of stateL) { y += 26 * k; ctx.fillText(l, pad, y); }
-      const now = new Date(), p2 = n => String(n).padStart(2, '0');
+      const now = capturedAt, p2 = n => String(n).padStart(2, '0');
       const stamp = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`;
       ctx.textAlign = 'right'; let ry = outH + pad + 14 * k; const rx = outW - pad;
       ctx.fillStyle = tok('--text-1'); ctx.font = `700 ${font(17 * k)}`;
@@ -9107,8 +10051,8 @@ async function capture() {
       const fname = [LAB_FILE, '실험결과', student.sid, student.name, stampF].filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]/g, '') + '.png';
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-      if (!REDUCED) { const f = document.createElement('div'); f.className = 'shutter'; $('#stage').appendChild(f); setTimeout(() => f.remove(), 340); }
-      clearTimeout(slow); toast(`실험 결과를 PNG로 저장했어요 — ${fname}`);
+      if (!REDUCED && btn.isConnected) { const f = document.createElement('div'); f.className = 'shutter'; $('#stage').appendChild(f); setTimeout(() => f.remove(), 340); }
+      clearTimeout(slow); toast('PNG 다운로드를 요청했어요. 브라우저의 다운로드 목록을 확인하세요.');
       window.__lastCapture = { fname, w: cv.width, h: cv.height, url: cv.toDataURL('image/png') };
     } catch (e) {
       clearTimeout(slow); console.error(e);
@@ -9128,6 +10072,7 @@ function openReport() {
       <label class="check"><input type="checkbox" id="opMcq" ${nm ? 'checked' : 'disabled'}> 확인 문제 결과${nm ? ` (${nm}문제 풂)` : ' (아직 풀지 않았어요)'}</label>
       <label class="check"><input type="checkbox" id="opAns" checked ${hasAns ? '' : 'disabled'}> 탐구 질문 답안${hasAns ? '' : ' (아직 쓴 답안이 없어요)'}</label>
       <label class="check"><input type="checkbox" id="opModel"> 모범 답안 함께 인쇄</label></fieldset>
+    <p class="help" id="noReport" hidden>인쇄할 기록이나 답안을 선택하세요. 기록이 없으면 아래에서 빈 학습지를 인쇄할 수 있어요.</p>
     <div class="dialog-actions"><button class="btn primary" id="rpPrint">${icon('report')}<span>학습 리포트 인쇄(PDF로 저장)</span></button></div>
     <fieldset class="opts"><legend>빈 학습지 — 수업 전에 나눠 줄 때</legend><label class="check"><input type="checkbox" id="opTeacher"> 교사용(정답지 포함)</label></fieldset>
     <div class="dialog-actions"><button class="btn" id="wsPrint">${icon('clip')}<span>빈 학습지 인쇄</span></button></div>`, {
@@ -9143,8 +10088,11 @@ function openReport() {
           },
         });
       };
+      $('#rpPrint').disabled=!hasRecords()&&!hasAns&&!nm;
+      $('#noReport').hidden=!$('#rpPrint').disabled;
       $('#rpPrint').onclick = () => {
         const o = { rec: !!($('#opRec') && $('#opRec').checked), mcq: $('#opMcq').checked && !$('#opMcq').disabled, ans: $('#opAns').checked && !$('#opAns').disabled, model: $('#opModel').checked };
+        if (!o.rec && !o.mcq && !o.ans){toast('인쇄할 기록이나 답안을 선택하세요.'); $('#noReport').hidden=false;return;}
         // 저장 이름: 주제_학번_이름_YYYY-MM-DD(.pdf) — 날짜는 인쇄를 누른 순간의 기기 날짜, 머리글 날짜와 같은 값
         closeModal(); askStudent('report', () => { o.day = todayStr(); printDoc(() => reportHtml(o), `${LAB_FILE}_${student.sid}_${student.name}_${o.day}`); });
       };
@@ -9224,7 +10172,18 @@ function bind() {
   document.addEventListener('click', e => {
     const t = e.target.closest('button, summary, a'); if (!t) return;
     const d = t.dataset;
-    if (d.go) { go(d.go); return; }
+    if (d.go) {
+      if (d.go===S.screen) return;
+      try { if (!location.hash) history.replaceState(null,'','#'+S.screen); history.pushState(null,'','#'+d.go); } catch {}
+      go(d.go); $('#rail [aria-current]').focus({preventScroll:true}); return;
+    }
+    if(t.id==='resetLab') {
+      const id=S.screen;
+      if(id==='every') labAct(L=>{L.goTo('A');L.setD(L.S.d.def);L.s.lines=true;L.s.view='now'});
+      else { saveLab(); delete keep[id]; cur.lab=null; go(id); }
+      $('#resetLab').focus({preventScroll:true});
+      toast('현재 실험만 처음 상태로 돌렸어요. 기록과 답안은 유지돼요.');return;
+    }
     if (t.hasAttribute('data-close')) { closeModal(); return; }
     if (d.theory) { openTheory(d.theory); return; }
     if (t.id === 'saveBtn') { capture(); return; }
@@ -9232,7 +10191,7 @@ function bind() {
     if (d.escene) { labAct(L => L.setScene(d.escene)); return; }
     if (d.ego) { labAct(L => L.goTo(d.ego)); return; }
     if (t.id === 'eWalk') { labAct(L => L.toggleWalk()); return; }
-    if (d.eview) { labAct(L => { L.s.view = d.eview; }); return; }
+    if (d.eview) { labAct(L => { L.s.walk=false; L.s.view = d.eview==='pair' && L.s.view==='pair' && matchMedia('(max-width:1050px)').matches?'now':d.eview; }); return; }
     // ② 시차 측정 판
     if (d.bmodel) { labAct(L => L.select(d.bmodel)); return; }
     if (d.beye) { labAct(L => L.setEye(d.beye)); return; }
@@ -9299,11 +10258,11 @@ function bind() {
   });
   document.addEventListener('keydown', e => {
     const t = e.target;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.isComposing || e.keyCode===229 || e.ctrlKey || e.metaKey || e.altKey) return;
     if (t.matches && t.matches('input:not([type=checkbox]):not([type=range]), textarea, select, [contenteditable]')) return;
     if ($('#modal').open || $('#drawer').open) return;
     const k = e.key.toLowerCase(), L = cur.lab, sc = S.screen;
-    if (k === 'f') { e.preventDefault(); toggleFull(); }
+    if(k==='escape' && document.body.classList.contains('zoomLab')) toggleFull(); else if (k === 'f') { e.preventDefault(); toggleFull(); }
     else if (k === 'd') toggleTheme();
     else if (k === 'h') openHelp();
     else if (k === 'r') openReport();
@@ -9325,6 +10284,7 @@ function bind() {
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   });
   document.addEventListener('toggle', e => { const c = e.target; if (c.classList && c.classList.contains('qcard') && c.open) openMini(c.dataset.q); }, true);
+  window.addEventListener('blur',()=>cur.lab?._up());
   document.addEventListener('fullscreenchange', syncFull);
 }
 
@@ -9339,16 +10299,17 @@ const HASH_OPT = {
   sky: { gaia: L => L.setMode('gaia'), bright: L => L.setMode('bright'), jan: L => L.setPhoto('jan'), jul: L => L.setPhoto('jul'), blink: L => L.setPhoto('blink'), overlay: L => L.setPhoto('overlay') },
 };
 function applyHash(force) {
-  const parts = decodeURIComponent(location.hash.replace(/^#/, '')).split(/[\/&,]+/).filter(Boolean);
-  if (!parts.length) { if (force) go(S.screen); return; }
+  let fragment;try{fragment=decodeURIComponent(location.hash.slice(1))}catch{fragment='every'}
+  const parts = fragment.split(/[\/&,]+/).filter(Boolean);
+  if (!parts.length) {go(force?S.screen:'every');return;}
   if (parts.includes('clean')) LabDemo.clean(true);
   const demo = parts[0] === 'demo' ? DEMO_BY[parts[1]] : null;
-  const scr = demo ? demo.screen : (parts.find(p => SCREEN_BY[p]) || S.screen);
+  const scr = demo ? demo.screen : (parts.find(p => Object.hasOwn(SCREEN_BY,p)) || 'every');
   if (force || scr !== S.screen || !cur.lab) go(scr);
   if (demo) { setTimeout(() => LabDemo.play(demo.id), 600); return; }
   if (scr === 'mcq') { const n = parts.map(p => p.replace(/^q=/, '')).find(p => /^\d+$/.test(p)); if (n) mcqGo(+n - 1); return; }   // #mcq/3(또는 #mcq&q=3) = 3번 문항
   const L = cur.lab, opt = HASH_OPT[scr]; if (!L || !opt) return;
-  parts.forEach(p => { if (opt[p]) labAct(opt[p]); else if (scr === 'sky' && STAR_BY[p]) { labAct(L2 => { L2.setMode('bright'); L2.setStar(p); }); } });
+  parts.forEach(p => { if (Object.hasOwn(opt,p)) labAct(opt[p]); else if (scr === 'sky' && Object.hasOwn(STAR_BY,p)) { labAct(L2 => { L2.setMode('bright'); L2.setStar(p); }); } });
   if (scr === 'orbit') {
     // 보기 방식: view=3d · view=2d(또는 3d · 2d · flat) — 이 기기의 기억은 바꾸지 않는다. 3D 시점: tilt · top · earth
     const v = parts.map(p => p.replace(/^view=/, '')).find(p => ['3d', '2d', 'flat'].includes(p));
@@ -9423,7 +10384,7 @@ const LabDemo = (() => {
   const toClient = (L, p) => { const r = L.svg.getBoundingClientRect(); return [r.left + p[0] * r.width / L.W, r.top + p[1] * r.height / L.H]; };
   const until = async (fn, id, max = 15000) => { const t0 = performance.now(); while (!fn()) { alive(id); if (performance.now() - t0 > max) break; await new Promise(r => setTimeout(r, 50)); } };
   /* 시나리오 = setup(바로 맞추는 처음 상태 — 버튼 처리와 같은 실험대 함수) + act(손가락 점이 보이게 하나씩 누르는 조작) */
-  const everySetup = (sc, view) => L => { L.setScene(sc); L.s.view = view; L.s.lines = true; L.s.walk = false; L.goTo('A'); };
+  const everySetup = (sc, view) => L => { L.setScene(sc); L.s.lines = true; L.goTo('A'); L.s.view = view; };
   const orbitSetup = (showY, m) => L => { if (L.s.real) L.setReal(false); L.z = 0; L.s.play = false; L.target = null; L.pend = null; L.s.showY = showY; L.clearObs(); L.setM(m); };
   const SCRIPT = {
     walk: {
@@ -9532,7 +10493,7 @@ function loop(ts) {
   try {
     const L = cur.lab;
     if (L) {
-      if (L.step(dt) || L.dirty) L.draw();
+      if (!$('#modal').open && !$('#drawer').open && (L.step(dt) || L.dirty)) L.draw();
       panelT += dt; if (panelDirty || panelT > .15) { panelT = 0; panelDirty = false; syncPanel(); }
     } else if (S.screen === 'quiz') {
       for (const [qid, m] of Object.entries(minis)) {
@@ -9558,17 +10519,35 @@ function init() {
   $('#spriteDefs').innerHTML = `<linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--ig-1)"/><stop offset=".35" stop-color="var(--ig-2)"/><stop offset=".65" stop-color="var(--ig-3)"/><stop offset="1" stop-color="var(--ig-4)"/></linearGradient>`;
   $('#yt').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.yt}</svg>`;
   $('#ig').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.ig}</svg>`;
-  $('#brandIc').innerHTML = icon('flask');
+  $('#brandIc').innerHTML = `<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="19" cy="21" r="12.6" fill="#62e5e6"/><path d="M8 27Q19 31 31 15A12.8 12.8 0 0 1 8 27" fill="#359eed"/><ellipse transform="rotate(-30 19 21)" cx="19" cy="21" rx="20.3" ry="5.5" stroke="var(--surface-1)" stroke-width="4.6"/><ellipse transform="rotate(-30 19 21)" cx="19" cy="21" rx="20.3" ry="5.5" stroke="var(--text-1)" stroke-width="1.9"/><path d="M7 17Q11 6 23 9L25 11 9 21Z" fill="#62e5e6"/><path d="M31 1l1.5 4.5L37 7l-4.5 1.5L31 13l-1.5-4.5L25 7l4.5-1.5Z" fill="#ffc665"/></svg>`;
   $('#bookBtn').innerHTML = icon('book'); $('#helpBtn').innerHTML = icon('help'); $('#reportBtn').innerHTML = icon('report');
+  $('#bookBtn').insertAdjacentHTML('beforeend','<span>이론</span>');
+  $('#reportBtn').insertAdjacentHTML('beforeend','<span>학습 리포트</span>');
+  $('#helpBtn').insertAdjacentHTML('beforeend','<span>도움말</span>');
+  const menu=$('#otherTools'), extra=$('#extras'), small=matchMedia('(max-width:520px)');
+  const dismiss=()=>menu.setAttribute('aria-expanded','false');
+  menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true'));
+  document.addEventListener('click',e=>{
+    if (menu.contains(e.target)||($('#unitNav').contains(e.target)&&small.matches)) return;
+    if (small.matches&&extra.contains(e.target)) menu.focus({preventScroll:true});
+    dismiss();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true' && !$('.unav-btn[aria-expanded=true]')){
+      dismiss();menu.focus();e.stopImmediatePropagation();
+    }
+  },true);
+  document.addEventListener('focusin',e=>{if(!e.target.closest('#extras,#otherTools,.unav-pop'))dismiss()});
+  small.addEventListener?.('change',dismiss);
   $('#dHelp').insertAdjacentHTML('afterbegin', icon('help')); $('#dReport').insertAdjacentHTML('afterbegin', icon('report'));
   $('#closeModal').innerHTML = icon('x'); $('#closeDrawer').innerHTML = icon('x');
-  $('#ver').textContent = `v${APP_VERSION}`;
+  $('#ver').textContent = `버전 ${APP_VERSION}`;
   if (window.UnitNav) UnitNav.mount($('#unitNav'), { current: 'parallax' });     // 8단원 실험 사이 이동 메뉴(공용)
   applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   syncFull(); bind(); applyHash(true);
   // 지난 기록을 불러올지 고르기 전에 새로고침했으면 한 번 더 묻는다(그동안 사본은 그대로 둔다)
   if (student.keepPending && student.sid && hasLearn(oldCopy(student.sid))) offerKept(student.sid);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cur.lab) { fitSave(); cur.lab.draw(); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cur.lab) { cur.lab.draw(); } });
   requestAnimationFrame(loop);
 }
 init();
