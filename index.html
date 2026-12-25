@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.50">
+<meta name="version" content="2.60">
 <meta name="description" content="교실 자리 옮기기·캠핑장 걷기로 시차를 몸으로 느끼고, 시차 측정 판으로 거리와 시차의 관계를 재고, 지구 공전 모형과 6개월 간격 별 사진으로 연주 시차를 구해 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 연주 시차와 별까지의 거리">
 <meta property="og:description" content="관측 위치가 바뀌면 가까운 물체만 먼 배경 위에서 옮겨 보여요. 시차를 재고, 연주 시차로 별까지의 거리를 비교해요">
 <meta name="theme-color" id="metaTheme" content="#0e1524">
-<title>송쌤과학 가상실험실 | 연주 시차와 별까지의 거리 · 버전 2.50</title>
+<title>송쌤과학 가상실험실 | 연주 시차와 별까지의 거리 · 버전 2.60</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1524'/%3E%3Cpath d='M12 54 32 20 52 54' fill='none' stroke='%2362bdf0' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M52 54 32 20' fill='none' stroke='%23f2ac48' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='17' r='7' fill='%23ffe9a8'/%3E%3C/svg%3E">
 <script>(function(){try{var t=localStorage.getItem('ssv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style>
@@ -186,7 +186,7 @@ main{position:relative;overflow:auto;padding:10px 16px 14px;min-width:0;outline:
 .o3d-earth svg{display:block}
 .o3d-earth span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 12px/1 var(--font-ui);color:#f2f8ff;text-shadow:0 0 3px rgba(0,20,50,.8),0 1px 2px rgba(0,20,50,.8);white-space:nowrap}
 @media (max-width:600px){.o3d-earth span{bottom:5px}}
-@media (min-width:601px){.o3d.is-follow .o3d-note{bottom:42px}}   /* 지구 호 위로 */
+@media (min-width:601px){.o3d.is-follow .o3d-note{bottom:42px}}.o3d.is-follow .s3d-reset{bottom:42px}@media (max-width:600px){.o3d.is-follow .s3d-reset{bottom:30px}}   /* 지구 호 위로 */
 .o3d.is-follow .s3d-canvas{cursor:default}
 .o3d.is-follow .s3d-hint{opacity:0}                 /* ‘지구에서’ 시점은 끌어서 돌리지 않으므로 안내 문구를 거둔다 */
 .o3d .s3d-hint{bottom:14px}
@@ -561,7 +561,7 @@ dialog.drawer.sheet{--lift:0px}
   /* 연주 시차 도구줄: 지구 위치 막대는 한 줄을 다 써서 손가락으로 옮기기 쉽게 */
   .rng.month{flex:1 1 180px}
   .rng.month input{flex:1;width:auto;min-width:0}
-  .o3d-note{left:14px;top:50px;bottom:auto}          /* 좁은 화면: 아래 가운데 안내 문구와 겹치지 않게 시점 단추 아래로 */
+  .o3d-note{left:14px;top:62px;bottom:auto}          /* 좁은 화면: 아래 가운데 안내 문구와 겹치지 않게 시점 단추 아래로 */
   .panel-foot{bottom:calc(62px + env(safe-area-inset-bottom))}
   .quiz-list{padding:0 8px 8px}
   .mcq-in{padding:0 8px}
@@ -729,8 +729,8 @@ body{letter-spacing:-.018em;font-synthesis:weight}
 .rail button[aria-current=page]::after{display:none}
 .rail button:hover:not([aria-current]){background:var(--surface-2)}
 .rail .rn{display:none}
-.rail button:nth-child(5){margin-top:20px}
-.rail button:nth-child(5)::before{content:'';position:absolute;top:-14px;left:10%;right:10%;height:1px;background:var(--line-1)}
+.rail button:nth-child(6){margin-top:20px}
+.rail button:nth-child(6)::before{content:'';position:absolute;top:-14px;left:10%;right:10%;height:1px;background:var(--line-1)}
 main{padding:20px clamp(16px,2vw,40px) 22px}
 .lab{gap:18px;max-width:1920px;margin:auto}
 .lab-head{display:flex;gap:12px 18px;align-items:center}
@@ -824,8 +824,8 @@ main{padding:20px clamp(16px,2vw,40px) 22px}
 .zoomLab main{padding:10px}
 .zoomLab .goal{display:none}
 @media(min-width:861px) and (max-height:650px){
- .rail{padding:6px;gap:2px}.rail button{min-height:58px;gap:3px}.rail button:nth-child(5){margin-top:14px}
- .rail button:nth-child(5)::before{top:-8px}
+ .rail{padding:6px;gap:2px}.rail button{min-height:58px;gap:3px}.rail button:nth-child(6){margin-top:14px}
+ .rail button:nth-child(6)::before{top:-8px}
 }
 @media(min-width:861px) and (max-height:740px){
  :root{--top-h:56px} main{padding:10px 16px}.lab,.bench,.work{gap:10px}
@@ -871,8 +871,8 @@ main{padding:20px clamp(16px,2vw,40px) 22px}
  .utilities{gap:0}.top-title{font-size:15px}.brand .vdiv{display:none}
  .appbody{display:block;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
  .rail,.keep-on .rail{position:fixed;inset:auto 0 0;height:auto;z-index:25;flex-direction:row;gap:3px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line-1)}
- .rail button,.rail button:nth-child(5){flex:1;min-height:54px;gap:3px;padding:4px 0;margin:0;font-size:12px;border-radius:11px}
- .rail button svg.ic{width:21px;height:21px}.rail button:nth-child(5)::before{display:none}
+ .rail button,.rail button:nth-child(6){flex:1;min-height:54px;gap:3px;padding:4px 0;margin:0;font-size:12px;border-radius:11px}
+ .rail button svg.ic{width:21px;height:21px}.rail button:nth-child(6)::before{display:none}
  main{padding:14px}.lab-head,.toolbar{padding:0}
  .lab{gap:12px}.lab-every{grid-template-rows:auto auto auto}
  .experiment{height:530px}.experiment.stack{height:calc(min(64vw - 18px,320px) + 76px + 340px + var(--deck))}
@@ -1096,8 +1096,8 @@ main{padding:20px clamp(16px,2vw,40px) 22px}
  .rail{padding:12px 6px;gap:4px}
  .rail button{min-height:clamp(58px,9vh,82px);padding:5px 0;gap:5px;font-size:13px}
  .rail button svg.ic{width:23px;height:23px}
- .rail button:nth-child(5){margin-top:16px}
- .rail button:nth-child(5)::before{top:-11px}
+ .rail button:nth-child(6){margin-top:16px}
+ .rail button:nth-child(6)::before{top:-11px}
  .lab-every{grid-template-rows:auto minmax(350px,1fr) auto}
  .lab:not(.lab-every):has(.work){grid-template-rows:auto minmax(366px,1fr)}
  .lab-head .heading{display:flex;align-items:center;gap:6px 15px}
@@ -1189,7 +1189,7 @@ main{padding:20px clamp(16px,2vw,40px) 22px}
  .topbar .utilities{display:flex}
  .appbody{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
  .rail,.keep-on .rail{padding:3px 4px calc(3px + env(safe-area-inset-bottom));gap:2px}
- .rail button,.rail button:nth-child(5){min-height:50px;gap:2px;padding:2px 0}
+ .rail button,.rail button:nth-child(6){min-height:50px;gap:2px;padding:2px 0}
  .rail button svg.ic{width:20px;height:20px}
  main{padding:9px 10px 12px}
  .lab{gap:8px}
@@ -1307,6 +1307,50 @@ main{padding:20px clamp(16px,2vw,40px) 22px}
 }
 .unav-pop:not(.is-open){pointer-events:none}
 
+/* ── v2.60 시차 사냥: 문제 줄 → 사진 단추 → 사진 → 결과 줄(다음 판) · 오른쪽은 내 별과 시차 막대 ── */
+.hunt-ask{display:flex;align-items:center;gap:12px;margin:0;min-height:40px;font-size:clamp(17px,1.5vw,25px);line-height:1.4;font-weight:600;letter-spacing:-.02em;color:var(--text-1)}
+.hunt-ask .no{flex:none;display:grid;place-items:center;min-width:62px;height:34px;padding:0 10px;border-radius:17px;background:var(--accent-soft);color:var(--accent);font-size:15px;font-weight:800;letter-spacing:0}
+.hunt-ask b{font-weight:800;color:var(--accent)}
+.lab-hunt .scene{cursor:default}.lab-hunt .scene.is-over{cursor:pointer}
+.lab-hunt .scene:focus{outline:none}.lab-hunt .scene:focus-visible{outline:3px solid var(--focus);outline-offset:-4px;border-radius:inherit}
+.lab-hunt .toolbar .hunt-seg button{min-height:44px}.hunt-seg button:disabled{opacity:.45;cursor:not-allowed}
+.hunt-foot{display:flex;align-items:stretch;gap:10px;min-height:68px}
+.hunt-foot .status{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;font-size:clamp(15px,1.1vw,19px)}
+.hunt-foot .status.is-ok::before{background:var(--ok)}.hunt-foot .status.is-bad::before{background:var(--danger)}
+.hunt-acts{display:flex;gap:8px}.hunt-acts:empty{display:none}
+.hunt-acts .btn{min-height:52px;padding:0 18px;font-size:clamp(15px,1.1vw,19px)}
+.lab-hunt.is-end .toolbar{display:none}.lab-hunt.is-end .stage{order:1}            /* 끝 화면: 배운 것·다시 하기를 그림 위로(아래쪽에 뜨는 도장 카드에 가리지 않게) */
+.hunt-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.hunt-cells li{display:grid;justify-items:center;gap:5px;padding:8px 2px;border:1px solid var(--line-1);border-radius:10px;font-size:14px;font-weight:600;color:var(--text-2)}
+.hunt-cells li.now{border-color:var(--accent);color:var(--accent);font-weight:800}
+.hss{display:flex}.hs{width:16px;height:16px;fill:none;stroke:var(--line-2);stroke-width:1.8;stroke-linejoin:round}.hs.on{fill:var(--accent);stroke:var(--accent)}
+.hbar{display:grid;grid-template-columns:46px minmax(0,1fr) 50px;align-items:center;gap:8px;min-height:27px;font-size:14px;color:var(--text-2)}
+.hbar .tr{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}.hbar .tr i{display:block;height:100%;border-radius:5px;background:var(--px)}
+.hbar b{color:var(--px);font-weight:800;text-align:right}
+@media screen and (max-width:860px){:root{--unav-card-b:70px}}   /* 도장 카드가 아래 탭 줄을 덮지 않게 */
+@media screen and (min-width:861px) and (max-height:660px){.rail button{min-height:52px}.rail button:nth-child(6){margin-top:12px}.keep-on .rail button{min-height:49px;padding-block:2px;gap:3px}}
+@media screen and (min-width:644px) and (max-width:860px) and (min-height:501px){.distance{gap:6px;padding-inline:8px;font-size:13px}.distance output{font-size:16px;min-width:2.8em}.distance input{min-width:48px}}   /* 거리 값이 칸을 넘지 않게 */
+@media screen and (max-width:860px){
+ .lab-hunt .bench .stage{max-height:clamp(250px,calc(100dvh - 330px),560px)}
+ .hunt-ask{font-size:17px;min-height:36px;gap:10px}
+ .lab-hunt .toolbar .hunt-seg{flex:1 1 100%;flex-wrap:nowrap}
+}
+@media screen and (max-width:430px){
+ .hunt-seg .mo{display:none}.hunt-foot{flex-wrap:wrap}.hunt-foot .status{flex:1 1 100%}.hunt-acts{flex:1 1 100%}.hunt-acts .btn{flex:1}
+ .hunt-ask .no{min-width:52px;font-size:14px;padding:0 6px}
+ .lab-hunt .goal{display:none}
+}
+@media screen and (max-width:365px){
+ .rail,.keep-on .rail{gap:0;padding-inline:2px}                               /* 7칸: 한 칸 45 px 남짓 */
+ .hunt-ask{font-size:16px}.o3d .s3d-label.num,.o3d .s3d-label.big{font-size:13px}.qfig text{font-size:20px}.qfig .f-note{font-size:17px}
+}
+@media screen and (max-height:500px) and (min-width:666px) and (max-width:860px){   /* 가로로 든 휴대폰: 사진 왼쪽 · 문제와 단추 오른쪽 */
+ .lab-hunt .bench{display:grid;grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:auto auto 1fr;align-items:start;gap:8px 10px}
+ .lab-hunt .bench .stage{grid-area:1/1/4/2;aspect-ratio:auto;max-height:none;height:max(226px,calc(100dvh - 118px))}
+ .lab-hunt .toolbar .hunt-seg{display:grid;grid-template-columns:1fr 1fr}.hunt-seg .mo{display:none}
+ .hunt-ask{font-size:16px}.hunt-foot,.hunt-acts{flex-wrap:wrap}.hunt-foot .status,.hunt-acts{flex:1 1 100%}.hunt-acts .btn{flex:1;min-height:46px;padding:0 8px}
+}
+@media screen and (max-width:600px){.lab-quiz .lab-head>*{grid-column:1/-1}.lab-quiz .lab-head h1{white-space:nowrap}}
 </style>
 <style>
 @media screen {
@@ -1323,7 +1367,7 @@ main{padding:20px clamp(16px,2vw,40px) 22px}
 <header class="topbar">
   <div class="brand">
     <span class="brandmark" id="brandIc" aria-hidden="true"></span>
-    <span class="word">송쌤과학<span class="ver" id="ver">버전 2.50</span></span>
+    <span class="word">송쌤과학<span class="ver" id="ver">버전 2.60</span></span>
     <span class="vdiv" aria-hidden="true"></span>
     <a class="social" id="yt" href="https://www.youtube.com/@songsamscience" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 유튜브 채널 (새 창)" title="YouTube @songsamscience (새 창)"></a>
     <a class="social" id="ig" href="https://www.instagram.com/songsamscience/" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 인스타그램 (새 창)" title="Instagram @songsamscience (새 창)"></a>
@@ -6356,20 +6400,25 @@ void main() {
   global.Stage3D = Stage3D;
 })(window);
 
-/* unitnav.js — 8단원 「별과 우주」 실험실 사이 이동 메뉴 (다섯 실험실 공용, 스타일 포함)
-   UnitNav.mount(자리, { current: 'parallax' | 'brightness' | 'color' | 'galaxy' | 'expansion' })
-   - 머리줄의 단추 하나 → 실험 5개 + 실험 모음 목록. 다른 실험은 새 창으로 연다(쓰던 답안·기록을 잃지 않게).
-   - 색은 실험실 토큰(--surface-1·--line-2·--text-1 …)을 그대로 쓰고, 없으면 --unav-*로 덮어쓴다. */
+/* unitnav.js v2 — 8단원 「별과 우주」 실험실 사이 이동 메뉴 + 탐험 여권(도장) (여섯 실험실 공용, 스타일 포함)
+   UnitNav.mount(자리, { current: 'parallax' | 'brightness' | 'color' | 'galaxy' | 'expansion' | 'lux' })
+   - 머리줄의 단추 하나 → 실험 6개 + 실험 모음 목록. 다른 실험은 새 창으로 연다(쓰던 답안·기록을 잃지 않게).
+   - 색은 실험실 토큰(--surface-1·--line-2·--text-1 …)을 그대로 쓰고, 없으면 --unav-*로 덮어쓴다.
+   UnitNav.stamp('parallax')  도장 미션을 끝냈을 때 한 번 부른다. 처음 받는 도장이면 축하 카드를 띄우고 true를 돌려준다.
+   UnitNav.stamps()           { 실험 id: '2026-12-25' }  ·  UnitNav.clearStamps() 모두 지우기
+   - 도장은 이 기기의 브라우저에만 남는다(localStorage 'ssv-u8-stamps' — 이름·학번은 담지 않음). 같은 주소(songsamscience.github.io)의 실험실끼리 함께 쓴다. */
 (function (global) {
   'use strict';
   const BASE = 'https://songsamscience.github.io/';
   const LABS = [
-    { id: 'parallax', name: '연주 시차', sub: '시차로 별까지의 거리 알아내기', url: BASE + 'parallax-lab/' },
-    { id: 'brightness', name: '별의 밝기', sub: '거리에 따른 밝기 · 겉보기 등급과 절대 등급', url: BASE + 'star-brightness-lab/' },
-    { id: 'color', name: '별의 색', sub: '별의 색과 표면 온도', url: BASE + 'star-color-lab/' },
-    { id: 'galaxy', name: '우리 은하', sub: '우리 은하의 모양과 성단 · 성운', url: BASE + 'milky-way-lab/' },
-    { id: 'expansion', name: '우주 팽창', sub: '풍선 모형으로 보는 팽창하는 우주', url: BASE + 'expansion-lab/' }
+    { id: 'parallax', name: '연주 시차', sub: '시차로 별까지의 거리 알아내기', mission: '「시차 사냥」 끝내기', url: BASE + 'parallax-lab/' },
+    { id: 'brightness', name: '별의 밝기', sub: '거리에 따른 밝기 · 겉보기 등급과 절대 등급', mission: '「별빛 카드 대결」 끝내기', url: BASE + 'star-brightness-lab/' },
+    { id: 'color', name: '별의 색', sub: '별의 색과 표면 온도', mission: '「별빛 온도 맞추기」 끝내기', url: BASE + 'star-color-lab/' },
+    { id: 'galaxy', name: '우리 은하', sub: '우리 은하의 모양과 성단 · 성운', mission: '「내 생일 밤하늘 카드」 만들기', url: BASE + 'milky-way-lab/' },
+    { id: 'expansion', name: '우주 팽창', sub: '풍선 모형으로 보는 팽창하는 우주', mission: '「예상하고 부풀리기」 끝내기', url: BASE + 'expansion-lab/' },
+    { id: 'lux', name: '조도계', sub: '카메라로 빛의 밝기 재기', mission: '세 거리 이상에서 밝기 재기', url: BASE + 'lux-meter/' }
   ];
+  const KEY = 'ssv-u8-stamps';
   const HUB = BASE + 'Stars-and-Universe-Experiments-Collection/';
   const CSS = `
 .unav{position:relative;display:inline-flex}
@@ -6398,32 +6447,86 @@ void main() {
 .unav-now{font-size:12px;font-weight:600;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
 .unav-sep{height:1px;margin:6px 8px;background:var(--unav-line,var(--line-1,rgba(150,180,255,.16)))}
 .unav-hub .unav-n{border-style:dashed}
+.unav-n.is-st{position:relative;border-color:var(--unav-stamp,#e8a72c);color:var(--unav-stamp,#e8a72c);transform:rotate(-8deg)}
+.unav-n.is-st::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px solid currentColor;opacity:.55}
+.unav-item[aria-current="page"] .unav-n.is-st{background:transparent;color:var(--unav-stamp,#e8a72c);border-color:var(--unav-stamp,#e8a72c)}
+.unav-n.is-st svg{width:14px;height:14px;fill:currentColor;stroke:none;color:inherit}
+.unav-head .unav-cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
+.unav-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 10px 6px;font-size:12px;line-height:1.4;color:var(--unav-fg2,var(--text-3,#8d9bb0))}
+.unav-clr{position:relative;border:0;background:none;padding:4px 2px;font:600 12px/1.3 var(--font-ui,inherit);color:var(--unav-fg2,var(--text-2,#b3bfd0));text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.unav-clr::before{content:"";position:absolute;inset:-9px -6px}
+.unav-clr:focus-visible,.unav-card a:focus-visible,.unav-card button:focus-visible{outline:2px solid var(--focus,#9be7d9);outline-offset:2px}
+.unav-card{position:fixed;z-index:95;left:50%;bottom:calc(var(--unav-card-b,18px) + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 24px));transform:translateX(-50%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 12px 14px 16px;border-radius:var(--r-3,14px);border:1px solid var(--unav-line2,var(--line-2,rgba(150,180,255,.3)));background:var(--unav-bg,var(--surface-1,#0e1524));color:var(--unav-fg,var(--text-1,#e9eef6));box-shadow:0 18px 48px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.2);font-family:var(--font-ui,inherit);animation:unavCard .32s cubic-bezier(.2,.8,.3,1)}
+.unav-card .st{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid var(--unav-stamp,#e8a72c);color:var(--unav-stamp,#e8a72c);position:relative;transform:rotate(-10deg);animation:unavStamp .46s .12s cubic-bezier(.2,1.5,.4,1) both}
+.unav-card .st::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed currentColor;opacity:.7}
+.unav-card .st svg{width:28px;height:28px;fill:currentColor}
+.unav-card b{display:block;font-size:15px;font-weight:800;line-height:1.35}
+.unav-card p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
+.unav-card a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.unav-card button{align-self:start;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--unav-fg2,var(--text-2,#b3bfd0));cursor:pointer;position:relative}
+.unav-card button::before{content:"";position:absolute;inset:-4px}
+.unav-card button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@keyframes unavCard{from{opacity:0;transform:translate(-50%,16px)}}
+@keyframes unavStamp{from{opacity:0;transform:rotate(14deg) scale(1.7)}}
 @media (max-width:860px){.unav-btn .unav-tx{display:none}.unav-btn{padding:0 7px}}
 @media (max-width:380px){.unav-btn .unav-cv{display:none}.unav-btn{padding:0 6px}}
-@media (prefers-reduced-motion:reduce){.unav-pop,.unav-btn,.unav-cv{transition:none}}
-@media print{.unav{display:none}}`;
+@media (prefers-reduced-motion:reduce){.unav-pop,.unav-btn,.unav-cv{transition:none}.unav-card,.unav-card .st{animation:none}}
+@media print{.unav,.unav-card,.unav-pop{display:none}}`;
   const IC = {
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/><circle cx="19.4" cy="7.2" r="1.1" fill="currentColor" stroke="none"/></svg>',
     cv: '<svg class="unav-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>',
     home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* ── 탐험 여권(도장) ── */
+  const css = () => { if (!document.getElementById('unav-css')) { const st = document.createElement('style'); st.id = 'unav-css'; st.textContent = CSS; document.head.appendChild(st); } };
+  const stamps = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'), s = {}; LABS.forEach(l => { if (o && o.s && typeof o.s[l.id] === 'string') s[l.id] = o.s[l.id]; }); return s; } catch (e) { return {}; } };
+  const saveStamps = s => { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, s })); return true; } catch (e) { return false; } };
+  const redraws = [];
+  const redraw = () => redraws.forEach(f => f());
+  function clearStamps() { saveStamps({}); redraw(); }
+  let card = null, cardT = 0;
+  function closeCard() { clearTimeout(cardT); if (card) { card.remove(); card = null; } }
+  function stamp(id, o = {}) {
+    const lab = LABS.find(l => l.id === id), s = stamps(); if (!lab || s[id]) return false;
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    s[id] = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    saveStamps(s); redraw(); if (o.silent) return true;
+    css(); closeCard();
+    const n = Object.keys(s).length, all = n === LABS.length;
+    card = document.createElement('div'); card.className = 'unav-card'; card.setAttribute('role', 'status');
+    card.innerHTML = '<span class="st">' + IC.star + '</span><div><b>' + (all ? '도장 여섯 개를 다 모았어요!' : '「' + esc(lab.name) + '」 도장을 받았어요!') + '</b><p>별과 우주 탐험 여권 ' + n + '/' + LABS.length + ' · <a href="' + HUB + '#passport" target="_blank" rel="noopener">' + (all ? '탐험 증서 받기' : '여권 보기') + '</a></p></div><button type="button" aria-label="닫기">' + IC.x + '</button>';
+    card.querySelector('button').addEventListener('click', closeCard);
+    document.body.appendChild(card); cardT = setTimeout(closeCard, all ? 14000 : 8000);
+    return true;
+  }
+  global.addEventListener('storage', e => { if (e.key === KEY) redraw(); });   /* 다른 창에서 받은 도장도 바로 보이게 */
+
   function mount(host, o = {}) {
     if (!host) return null;
-    if (!document.getElementById('unav-css')) { const st = document.createElement('style'); st.id = 'unav-css'; st.textContent = CSS; document.head.appendChild(st); }
+    css();
     const cur = o.current, wrap = document.createElement('div'); wrap.className = 'unav';
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'unav-btn'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
     btn.title = '8단원 별과 우주 — 다른 실험으로 이동'; btn.setAttribute('aria-label', '8단원 별과 우주, 다른 실험으로 이동');
     btn.innerHTML = IC.grid + '<span class="unav-tx">' + esc(o.label || '8단원 실험') + '</span>' + IC.cv;
     const pop = document.createElement('div'); pop.className = 'unav-pop'; pop.hidden = true; pop.setAttribute('role', 'menu'); pop.setAttribute('aria-label', '8단원 별과 우주 실험');
-    pop.innerHTML = '<div class="unav-head"><b>별과 우주</b><span>중2 · 8단원 실험 5개</span></div>' +
-      LABS.map((l, i) => l.id === cur
-        ? '<div class="unav-item" role="menuitem" aria-current="page" tabindex="-1"><span class="unav-n">' + (i + 1) + '</span><span class="unav-t"><b>' + esc(l.name) + '</b><span>' + esc(l.sub) + '</span></span><span class="unav-now">지금 화면</span></div>'
-        : '<a class="unav-item" role="menuitem" tabindex="-1" href="' + l.url + '" target="_blank" rel="noopener"><span class="unav-n">' + (i + 1) + '</span><span class="unav-t"><b>' + esc(l.name) + '</b><span>' + esc(l.sub) + '</span></span>' + IC.out + '</a>').join('') +
-      '<div class="unav-sep" role="separator"></div>' +
-      '<a class="unav-item unav-hub" role="menuitem" tabindex="-1" href="' + HUB + '" target="_blank" rel="noopener"><span class="unav-n">' + IC.home + '</span><span class="unav-t"><b>실험 모음</b><span>별과 우주 실험 한눈에 보기</span></span>' + IC.out + '</a>';
+    const draw = () => {
+      const got = stamps(), n = Object.keys(got).length;
+      const num = (l, i) => got[l.id] ? '<span class="unav-n is-st" title="' + got[l.id] + '에 받은 도장">' + IC.star + '</span>' : '<span class="unav-n">' + (i + 1) + '</span>';
+      const txt = l => '<span class="unav-t"><b>' + esc(l.name) + '</b><span>' + (got[l.id] ? '도장 받음 · ' + esc(l.sub) : '도장: ' + esc(l.mission)) + '</span></span>';
+      pop.innerHTML = '<div class="unav-head"><b>별과 우주</b><span>중2 · 8단원 실험 ' + LABS.length + '개</span><span class="unav-cnt">도장 ' + n + '/' + LABS.length + '</span></div>' +
+        LABS.map((l, i) => l.id === cur
+          ? '<div class="unav-item" role="menuitem" aria-current="page" tabindex="-1">' + num(l, i) + txt(l) + '<span class="unav-now">지금 화면</span></div>'
+          : '<a class="unav-item" role="menuitem" tabindex="-1" href="' + l.url + '" target="_blank" rel="noopener">' + num(l, i) + txt(l) + IC.out + '</a>').join('') +
+        '<div class="unav-sep" role="separator"></div>' +
+        '<a class="unav-item unav-hub" role="menuitem" tabindex="-1" href="' + HUB + '" target="_blank" rel="noopener"><span class="unav-n">' + IC.home + '</span><span class="unav-t"><b>실험 모음</b><span>별과 우주 실험 한눈에 보기</span></span>' + IC.out + '</a>' +
+        (n ? '<div class="unav-foot"><span>도장은 이 기기에만 남아요.</span><button type="button" class="unav-clr">도장 지우기</button></div>' : '');
+    };
+    draw(); redraws.push(draw);
     wrap.appendChild(btn); host.appendChild(wrap); document.body.appendChild(pop);
     const items = () => [...pop.querySelectorAll('.unav-item')];
     let open = false, timer = 0;
@@ -6454,21 +6557,27 @@ void main() {
       else if (e.key === 'Tab') hide();
       if (/^[a-zA-Z0-9 ]$/.test(e.key)) e.stopPropagation(); /* 실험실 단축키(D·F·R·숫자)가 메뉴 안에서 눌리지 않게 */
     });
-    pop.addEventListener('click', e => { if (e.target.closest('a')) hide(); });
+    pop.addEventListener('click', e => {
+      if (e.target.closest('a')) { hide(); return; }
+      const c = e.target.closest('.unav-clr'); if (!c) return;
+      if (c.dataset.sure) { clearStamps(); (items()[0] || btn).focus(); } else { c.dataset.sure = '1'; c.textContent = '한 번 더 누르면 지워요'; }
+    });
     document.addEventListener('pointerdown', e => { if (open && !pop.contains(e.target) && !wrap.contains(e.target)) hide(); }, true);
     document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hide(true); } }, true); /* 마우스로 연 뒤에도 Esc로 닫힌다 */
     global.addEventListener('resize', () => { if (open) place(); });
     global.addEventListener('blur', () => hide());
     return { el: wrap, button: btn, pop, show, hide, isOpen: () => open };
   }
-  global.UnitNav = { mount, LABS, HUB };
+  global.UnitNav = { mount, stamp, stamps, clearStamps, LABS, HUB };
 })(window);
 
 </script>
 <script>
 /* ═════════════════ 공통: 도구 · 색 토큰 · 시차 과학 값 · 장면 바탕 ═════════════════ */
 'use strict';
-const APP_VERSION = '2.50', APP_DATE = '2026-12-20';
+/* 구형 아이패드(iPadOS 15)·크롬 98 이하에는 roundRect가 없다 → 모서리가 각진 네모로 대신 그린다(없으면 3D 화면의 결과 저장이 멈춤 — vendor/stage3d.js가 쓴다) */
+if (typeof CanvasRenderingContext2D === 'function' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+const APP_VERSION = '2.60', APP_DATE = '2026-12-25';
 /* 그림 자리(build.py가 assets/P*.webp의 크기·맞춤 값을 채움 — 그림이 없으면 빈 객체) */
 const ART = {"P3": {"w": 1536, "h": 1024}, "P4": {"w": 240, "h": 139}, "P5": {"w": 960, "h": 638}};
 const LAB_NAME = '연주 시차와 별까지의 거리';
@@ -6686,7 +6795,10 @@ const boardWords = (() => {
       const ws = l.words.map(w => cv.measureText(w).width * k);
       const total = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
       let x = -total / 2;
-      return { z: l.z, total, words: l.words.map((w, i) => { const r = { w, x0: x, x1: x + ws[i] }; x += ws[i] + sp; return r; }) };
+      return { z: l.z, total, words: l.words.map((w, i) => {
+        const at = n => x + cv.measureText(w.slice(0, n)).width * k, r = { w, x0: x, x1: x + ws[i], ch: [...w].map((c, j) => ({ c, x0: at(j), x1: at(j + 1) })) };
+        x += ws[i] + sp; return r;
+      }) };
     });
     return (f.cache = cache);
   };
@@ -6774,15 +6886,22 @@ class EverydayLab extends Scene {
   parallax() { const S = this.S; return PX.angleAt(this.objPt(), [S.A, 0], [S.B, 0]); }
   landX(ox) { return PX.hitY([ox, 0], this.objPt(), this.S.bgY); }
   shiftOnBg() { return Math.abs(this.landX(this.S.A) - this.landX(this.S.B)); }
-  /* 교실: ox 자리에서 선생님이 가리는 칠판 낱말 */
+  /* 교실: ox 자리에서 선생님이 가리는 칠판 글자(v2.60) — 그림(personArt)의 머리와 어깨·팔 자리를 칠판까지 이어 보아
+     글자 넓이의 절반 이상이 덮이면 가린 글자다. 잇닿은 글자는 한 묶음으로 적는다(‘리’ · ‘있을’ · ‘떻게 알’) */
   hidden(ox) {
-    const S = this.S, d = this.d, k = S.bgY / d, bw = boardWords();
-    const body = [ox + (-.23 - ox) * k, ox + (.23 - ox) * k], head = [ox + (-.11 - ox) * k, ox + (.11 - ox) * k];
-    const zBody = S.eyeZ + (1.45 - S.eyeZ) * k, zHead = S.eyeZ + (1.7 - S.eyeZ) * k;
-    const out = [];
-    for (const l of bw) for (const w of l.words) {
-      const cover = (iv) => Math.max(0, Math.min(w.x1, iv[1]) - Math.max(w.x0, iv[0])) / (w.x1 - w.x0);
-      if ((l.z < zBody && cover(body) >= .5) || (l.z < zHead && cover(head) >= .5)) out.push(w.w);
+    const S = this.S, k = S.bgY / this.d, X = x => ox + (x - ox) * k, Z = z => S.eyeZ + (z - S.eyeZ) * k, half = .12, out = [];
+    const body = [[-.12, .12, 1.43, 1.735], [-.285, .285, .95, 1.39]].map(([x0, x1, z0, z1]) => [X(x0), X(x1), Z(z0), Z(z1)]);
+    const lap = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+    for (const l of boardWords()) {
+      let run = ''; const cut = () => { if (/[가-힣]/.test(run)) out.push(run.trim()); run = ''; };
+      l.words.forEach((w, i) => {
+        if (i && run) run += ' ';
+        for (const g of w.ch) {
+          const on = body.reduce((s, p) => s + lap(g.x0, g.x1, p[0], p[1]) * lap(l.z - half, l.z + half, p[2], p[3]), 0);
+          if (on >= .5 * (g.x1 - g.x0) * 2 * half) run += g.c; else cut();
+        }
+      });
+      cut();
     }
     return out;
   }
@@ -6795,12 +6914,12 @@ class EverydayLab extends Scene {
     if (x > CAMP_VAN.x1) return '캠핑카보다 오른쪽';
     return '텐트와 캠핑카 사이';
   }
-  /* 교실: ‘어떻게’ ‘알’을 가려요 / 가리고 */
+  /* 교실: ‘리’와 ‘있을’을 가려요 / 가리고 */
   hideClause(ox, end) {
     const h = this.hidden(ox);
     if (!h.length) return end ? '칠판 글씨를 가리지 않아요' : '칠판 글씨를 가리지 않고';
-    const last = h[h.length - 1];
-    return h.map(w => `‘${w}’`).join(' ') + josa(last, '을', '를') + (end ? ' 가려요' : ' 가리고');
+    const q = h.map(w => `‘${w}’`), n = h.length;
+    return (n > 1 ? q.slice(0, -1).join(', ') + josa(h[n - 2], '과', '와') + ' ' : '') + q[n - 1] + josa(h[n - 1], '을', '를') + (end ? ' 가려요' : ' 가리고');
   }
   whereText(ox) { return this.s.scene === 'class' ? this.hideClause(ox, true) : this.campWhere(ox) + '에 보여요'; }
   posName(ox) { const S = this.S; if (Math.abs(ox - S.A) < .06) return 'A ' + S.where; if (Math.abs(ox - S.B) < .06) return 'B ' + S.where; return Math.abs(ox) < .05 ? `지금 ${S.where}(A와 B의 한가운데)` : `지금 ${S.where}(가운데에서 ${ox < 0 ? '왼쪽' : '오른쪽'} ${f1(Math.abs(ox))} m)`; }
@@ -7967,6 +8086,7 @@ class Orbit3D {
       label: '지구 공전과 연주 시차 3D 장면 — 태양 둘레를 도는 지구, 별 X와 별 Y, 아주 멀리 있는 별들이 붙은 벽',
       fov: this.fov0, near: .02, far: 1600, view: this.views.tilt, minR: 3.5, maxR: 44, minPhi: 2, maxPhi: 88,
       onResize: () => this.fit(), onFrame: () => { if (this.cam === 'follow') this.follow(); return false; },
+      onBeforeRender: () => this.sunTag(), onAfterRender: () => this.tidy(),
     });
     /* 공용 Stage3D 우회(vendor는 그대로 둠): 그리기 고리 안(트윈·onFrame)에서 이름표를 옮기거나 invalidate()를 부르면 _kick()이 rAF를 하나 더 예약하고,
        고리 끝에서 또 예약해 프레임마다 두 배로 불어난다(화면이 멎음). 고리 안에서는 예약을 미룬다 — 바뀐 것은 같은 프레임에 그려진다 */
@@ -8044,7 +8164,7 @@ class Orbit3D {
 
     /* 이름표(HTML) */
     const lb = (t, o) => st.label(t, o);
-    this.lbSun = lb('태양', { pos: V(0, 0, 0), cls: 'dim', anchor: 'right', dx: 16 });
+    this.lbSun = lb('태양', { pos: V(0, 0, 0), anchor: 'bottom', dy: 2 });
     this.lbE = lb('지구', { anchor: 'top', dy: -5 });
     this.lbX = lb('별 X', { cls: 'big', anchor: 'right', dx: 15, dy: -1 }); this.lbY = lb('별 Y', { cls: 'big', anchor: 'right', dx: 12, dy: -1, pos: V(0, 0, -ORB.dY) });
     this.lbA = lb('A · 1월', { cls: 'num a', pos: V(1.33, 0, .2), anchor: 'right' }); this.lbB = lb('B · 7월', { cls: 'num b', pos: V(-1.33, 0, .2), anchor: 'left' });
@@ -8104,7 +8224,7 @@ class Orbit3D {
   fit() {
     const st = this.st; if (!st || !st.w || st.w < 8 || st.h < 8) return;
     const nar = st.w / st.h < 1.05, wxf = nar ? 3.45 : 4.15, zb = -ORB.band;
-    const m = { x: 1 - 2 * 14 / st.w, t: 1 - 2 * (st.w <= 600 ? 92 : 66) / st.h, b: 1 - 2 * 42 / st.h };   // 위: 시점 단추(좁은 화면은 그 아래 ‘확대 모형’ 글까지) · 아래: 처음 시점 단추
+    const m = { x: 1 - 2 * 14 / st.w, t: 1 - 2 * (st.w < 340 ? 98 : st.w <= 600 ? 106 : 66) / st.h, b: 1 - 2 * 42 / st.h };   // 위: 시점 단추(좁은 화면은 그 아래 ‘확대 모형’ 글까지) · 아래: 처음 시점 단추
     const wallPts = [[-wxf, O3.wy0, zb], [wxf, O3.wy0, zb], [-wxf, O3.wy1, zb], [wxf, O3.wy1, zb]];
     /* 표적(바라보는 점)을 앞뒤로 옮겨 가며 가장 가까이 들어오는 자리를 고른다 — 위·아래 여백이 고르게 남는다 */
     const best = (base, y, pts) => { let out = null; for (let tz = -1.6; tz >= -3.8; tz -= .2) { const v = Object.assign({}, base, { target: [0, y, tz] }); v.r = this.fitR(v, pts, m); if (!out || v.r < out.r - 1e-3) out = v; } return out; };
@@ -8163,6 +8283,18 @@ class Orbit3D {
     st.controls.target.copy(cam.position).add(this._f.set(0, 0, -D).applyQuaternion(cam.quaternion));
     this.arcAt(st.w / 2 - ox * Math.min(k, 1));
   }
+  /* 태양 이름표(v2.60): 어느 시점에서나 태양 바로 아래(카메라의 아래쪽)에 둔다 — 밝은 빛에 글자가 묻히지 않게 */
+  sunTag() {
+    const st = this.st; if (!st || !this.lbSun || !this.sun) return;
+    st.camera.updateMatrixWorld(); const e = st.camera.matrixWorld.elements, r = O3.sunR * this.sun.scale.x * (this.lbSun.anchor === 'top' ? -1.3 : 1.3);
+    this.lbSun.pos.set(-e[4] * r, -e[5] * r, -e[6] * r);
+    /* 태양이 화면 가장자리에 걸리면 이름표를 안쪽으로 당기고, 태양이 화면을 벗어나면 감춘다(휴대폰 ‘지구에서’의 8월·10월 무렵 글자가 잘리지 않게) */
+    const v = (this._sv || (this._sv = this.lbSun.pos.clone())).copy(this.lbSun.pos).project(st.camera), px = (v.x * .5 + .5) * st.w, el = this.lbSun.el;
+    if (!this._sunHw) this._sunHw = el.offsetWidth / 2; const m = (this._sunHw || 16) + 4;
+    this.lbSun.dx = Math.max(m, Math.min(st.w - m, px)) - px; el.style.opacity = px < -4 || px > st.w + 4 ? '0' : '';
+  }
+  /* 겹치는 이름표 거두기(앞에 적은 것이 먼저) — 좁은 무대나 장면을 돌린 각도에서 글자가 포개지지 않게 */
+  tidy() { if (this.lbAnn && this.st) this.st.declutter([this.lbX, this.lbPar, this.lbAnn, this.lbX1, this.lbX2, this.lbSun, this.lbE, this.lbA, this.lbB, this.lbY, this.lbY1, this.lbY2, this.lbApr, this.lbOct, this.lbWall], -3); }
   /* 무대 맨 아래 지구 호: 가운데(봉우리)를 카메라 축이 화면에 오는 가로 자리(지구 바로 위)에 둔다 */
   arcGeom() { const w = this.st.w, W = Math.round(w * 1.6), H = w <= 600 ? 22 : 30; return { W, H, d: `M0 ${H + 2}L0 ${H}Q${W / 2} ${-H + 2} ${W} ${H}L${W} ${H + 2}Z` }; }
   arcAt(cx) {
@@ -8188,8 +8320,15 @@ class Orbit3D {
     }
     const narrowStage=L.W<465||L.H<355;
     this.lbApr.show(k<.5&&!narrowStage); this.lbOct.show(k<.5&&!narrowStage);
-    this.lbSun.anchor=narrowStage?'bottom':'right';
-    this.lbSun.dx=narrowStage?0:16; this.lbSun.dy=narrowStage?22:0;
+    /* 별 X 이름표: ‘지구에서’ 시점에서는 별 Y와 한 줄에 겹치지 않게 별 아래로(태양이 별 X 앞에 올 때는 별 위로), 좁은 무대에서는 두 시선 사이인 별 위로 */
+    const tiny = L.W < 340, sunNear = E[1] < 0 && Math.abs(E[0] / E[1] + E[0] / (X[1] - E[1])) < .24, xa0 = k >= .5 ? (sunNear ? 'top' : 'bottom') : narrowStage ? 'top' : 'right';
+    this.lbX.anchor = xa0; this.lbX.dx = xa0 === 'right' ? 15 : 0; this.lbX.dy = xa0 === 'bottom' ? 13 : xa0 === 'right' ? -1 : k >= .5 ? (tiny ? -28 : -38) : -8;
+    /* 태양 이름표는 아래, 낮은 무대의 ‘지구에서’ 시점에서만 위(아래 단추·안내 글과 겹치지 않게) */
+    this.lbSun.anchor = k >= .5 && !sunNear && L.H < 320 ? 'top' : 'bottom'; this.lbSun.dy = this.lbSun.anchor === 'top' ? -2 : 2;
+    /* 좁은 무대의 10월 무렵: 지구 이름표를 지구 아래로(태양 이름표와 겹치지 않게) */
+    const low = narrowStage && ez > .75; this.lbE.anchor = low ? 'bottom' : 'top'; this.lbE.dy = low ? 4 : -5; if (low) this.lbE.at(ex, 0, ez + O3.eR * es * 1.2);
+    if (tiny !== this._tiny) { this._tiny = tiny; this.lbA.set(tiny ? 'A' : 'A · 1월'); this.lbB.set(tiny ? 'B' : 'B · 7월'); }
+    this.lbWall.dy = !tiny ? -2 : k >= .5 ? 24 : 6;                                     // 아주 좁은 무대: 위쪽 안내 글과 겹치지 않게
     this.sX.position.set(0, 0, xz); this.lbX.at(0, 0, xz); this.sY.visible = showY; this.lbY.show(showY);
     /* 지금 시선과 벽 위의 자리 */
     const hx = L.appX(E, X); put(this.lCur, [ex, 0, ez, 0, 0, xz]); put(this.lCurB, [0, 0, xz, hx, 0, zb]); this.hCur.position.x = hx;
@@ -8215,7 +8354,8 @@ class Orbit3D {
       for (let i = 0; i <= 12; i++) { const t = al * i / 12; a2.push(r2 * Math.sin(t), 0, xz + r2 * Math.cos(t)); }
       put(this.arc, a1); put(this.arc2, a2); put(this.lAxis, [0, 0, xz, 0, 0, 0]);
       const t = al + .42, rr = r1 + .2, t1 = `시차 ${fmtAngle(p)}`, t2 = `연주 시차 ${fmtAngle(p / 2)}`;
-      if (this.lbPar.text !== t1) this.lbPar.set(t1); if (this.lbAnn.text !== t2) this.lbAnn.set(t2);
+      const p1 = tiny ? t1.replace(/^.*시차 /, '') : t1, p2 = tiny ? t2.replace(/^.*시차 /, '') : t2;      // 아주 좁은 무대는 각만(색이 호와 같고, 아래 결과 줄에 이름이 나온다)
+      if (this.lbPar.text !== p1) this.lbPar.set(p1); if (this.lbAnn.text !== p2) this.lbAnn.set(p2);
       this.lbPar.at(-rr * Math.sin(t), 0, xz + rr * Math.cos(t)); this.lbAnn.at(rr * Math.sin(t), 0, xz + rr * Math.cos(t));
     }
     this.st.invalidate();
@@ -8375,7 +8515,7 @@ class SkyLab extends Scene {
     h += `<circle${A({ cx, cy, r, fill: 'none', stroke: T('--orbit'), 'stroke-dasharray': '2 3' })}/><circle${A({ cx, cy, r: 6, fill: `url(#${P}-sun)` })}/>`;
     [['jan', 1, '--a-glow', '1월'], ['jul', -1, '--b-glow', '7월']].forEach(([id, dx, c, t]) => {
       const on = show === id || show === 'overlay', ex = cx + dx * r;
-      h += `<circle${A({ cx: ex, cy, r: on ? 6 : 4, fill: T(c), 'fill-opacity': on ? 1 : .35 })}/>` + label(ex + dx * 2, cy + 18, t, { fill: T(c), cls: 't12' });
+      h += `<circle${A({ cx: ex, cy, r: on ? 6 : 4, fill: T(c), 'fill-opacity': on ? 1 : .35 })}/>` + label(ex + dx * 2, cy + 18, t, { fill: T(c), halo: T('--stage-chip-bg'), cls: 't12' });
     });
     if (!this.mini && s > 100) h += label(x0 + s / 2, y0 + s + 16, '관측 위치(비율 다름)', { fill: T('--on-stage-2'), cls: 't12' });
     else if (this.mini) h += label(x0, y0 + s + 16, '관측 위치(비율 다름)', { anchor: 'start', fill: T('--on-stage-2'), halo: T('--space-0'), cls: 't12' });
@@ -8388,8 +8528,8 @@ class SkyLab extends Scene {
       if (show === 'overlay') return { obs: `두 사진을 겹치면 먼 별들은 그대로이고 별 A와 별 B만 옮겨 가 있어요.`, ex: ts.filter(t => this.s.meas[t.id]).map(t => `${t.name} ${fx(this.measured(t), 2)}″`).join(' · ') || '재기를 눌러 옮겨 간 각을 재어 보세요' };
       return { obs: `${show === 'jan' ? '(가) 1월' : '(나) 7월'} 사진이에요. ${this.s.photo === 'blink' ? '번갈아 보면 먼 별들은 멈춰 있고 별 A·B만 움직여요.' : '‘번갈아 보기’로 두 사진을 비교해 보세요.'}`, ex: '' };
     }
-    const t = ts[0], v = this.measured(t), st = STAR_BY[t.id];
-    if (show === 'overlay') return { obs: v == null ? `${st.name}은(는) 1월과 7월 사이에 거의 옮겨 가지 않아 연주 시차를 재기 어려워요.` : `${st.name}은(는) 1월과 7월 사이에 ${fx(v, 2)}″ 옮겨 갔어요. 연주 시차는 그 절반인 ${fx(v / 2, 3)}″예요.`, ex: st.note };
+    const t = ts[0], v = this.measured(t), st = STAR_BY[t.id], eun = josa(st.name.replace(/\(.*\)/, ''), '은', '는');
+    if (show === 'overlay') return { obs: v == null ? `${st.name}${eun} 1월과 7월 사이에 거의 옮겨 가지 않아 연주 시차를 재기 어려워요.` : `${st.name}${eun} 1월과 7월 사이에 ${fx(v, 2)}″ 옮겨 갔어요. 연주 시차는 그 절반인 ${fx(v / 2, 3)}″예요.`, ex: st.note };
     return { obs: `${st.name}(${st.con})의 ${show === 'jan' ? '1월' : '7월'} 사진이에요.`, ex: st.note };
   }
   status() {
@@ -8618,11 +8758,12 @@ class Sky3D {
   }
   fit() {
     const st = this.st; if (!st || !st.w || st.w < 8 || st.h < 8 || !this.lab) return;
+    this.lbFar.dy = st.w <= 600 ? 20 : -4;                // 좁은 무대: 위쪽 안내 글과 겹치지 않게 별 무리 안쪽으로
     const rad = Stage3D.rad, list = S3.rings[this.ringId()], R = list[list.length - 1], pts = [[0, 0, 0], [S3.Ro, 0, 0], [-S3.Ro, 0, 0], [0, 0, S3.Ro]];
     for (let a = S3.fan[0]; a <= S3.fan[1]; a += 10) pts.push([R * Math.cos(rad(a)), 0, R * Math.sin(rad(a))]);
     for (const s of this.set()) if (s.d <= R * 1.02) pts.push([s.pos.x, s.pos.y, s.pos.z]);
     if (this.gaia) { const f = S3.gaiaFar, w = f * Math.tan(rad(14)), h = f * Math.tan(rad(7)); pts.push([-w, h, -f], [w, h, -f], [-w, -h, -f], [w, -h, -f]); }   // 먼 별 무리는 가운데만 넣어 맞춘다(별 A·B가 크게 보이게)
-    const m = { x: 1 - 2 * 34 / st.w, t: 1 - 2 * (st.w <= 600 ? 92 : 58) / st.h, b: 1 - 2 * 48 / st.h };
+    const m = { x: 1 - 2 * 34 / st.w, t: 1 - 2 * (st.w <= 600 ? 106 : 58) / st.h, b: 1 - 2 * 48 / st.h };
     /* 표적을 앞뒤로 옮겨 가며 맞춘 뒤, 가장 가까이 들어오는 자리 가운데 위아래 여백이 고른 자리를 고른다 */
     const best = base => {
       const cs = []; for (let f = .1; f <= .801; f += .05) { const v = Object.assign({}, base, { target: [0, 0, -R * f] }); v.r = this.fitR(v, pts, m); v.c = this.vc(v, pts, m); cs.push(v); }
@@ -8782,8 +8923,8 @@ class Sky3D {
     }
     const st = STAR_BY[s.star], r = rec(st.id), nm = st.name.replace(/\(.*\)/, ''), out = st.pc > S3.rings[this.ringId()].slice(-1)[0] ? ' · ‘150 pc까지’를 누르면 보여요' : '';
     if (!r) return { obs: `${nm}의 연주 시차를 재면 지구에서 ${nm}까지의 거리가 나타나요.`, ex: `고리 한 칸 ${step} pc${out}` };
-    if (r.p == null) return { obs: `${nm}은(는) 연주 시차가 너무 작아 지상에서 재기 어려워요. 실제로는 ${distTxt(r)}(${lyTxt(r)}) 떨어져 있어요.`, ex: `고리 한 칸 ${step} pc${out}` };
-    return { obs: `지구에서 ${nm}까지는 ${distTxt(r)}(${lyTxt(r)})예요. 연주 시차가 ${fx(r.p, 3)}″이니 거리 = 1 ÷ ${fx(r.p, 3)} pc예요.`, ex: `고리 한 칸 ${step} pc · 다른 별을 눌러 거리를 견주어 보세요${out}` };
+    if (r.p == null) return { obs: `${nm}${josa(nm, '은', '는')} 연주 시차가 너무 작아 지상에서 재기 어려워요. 실제로는 ${distTxt(r)}(${lyTxt(r)}) 떨어져 있어요.`, ex: `고리 한 칸 ${step} pc${out}` };
+    return { obs: `${nm}의 연주 시차는 ${fx(r.p, 3)}″이고, 지구에서 ${nm}까지는 ${distTxt(r)}(${lyTxt(r)})예요. 연주 시차가 작은 별일수록 멀리 있어요.`, ex: `고리 한 칸 ${step} pc · 다른 별을 눌러 거리를 견주어 보세요${out}` };
   }
   viewName() { return ({ tilt: '비스듬히', top: '위에서', earth: '지구에서' })[this.mode] || '비스듬히'; }
 
@@ -8814,6 +8955,242 @@ class Sky3D {
       x.shadowColor = 'rgba(0,20,50,.8)'; x.shadowBlur = 3; x.fillText(sp.textContent, g.W / 2, g.H - (st.w <= 600 ? 5 : 8)); x.restore();
     }
     return c;
+  }
+}
+
+/* ═══════════ ⑤ 시차 사냥(v2.60) — 6개월 간격 모의 사진 두 장을 견주어 자리가 바뀐 별 찾기 ═══════════
+   과학 약속은 ④ 거리 비교(SkyLab)와 같다: 사진 가로 2.4″(SKY.fov), 가까운 별은 1월 사진에서 왼쪽(−p) · 7월 사진에서 오른쪽(+p)에 찍힌다.
+   sh = 두 사진에서 자리가 바뀐 각 = 시차(″). 배경 별은 아주 멀어 sh = 0(두 사진에서 같은 자리).
+   별 자리는 판마다 새로 뽑는다 — u·v = 사진 안 자리(0~1), m = 밝기(클수록 밝음), top = 가장 밝은 배경 별(4판).
+   화면 짜기(문제·결과 줄·내 별)는 app.js buildHunt/syncHunt, 여기에는 사진 그리기와 놀이 규칙만 둔다. */
+const HUNT = {
+  blink: .7,                                       // 번갈아 보기 간격(초)
+  max: .6,                                         // 시차 막대의 끝(″)
+  /* n: 배경 별 수[좁은 무대, 넓은 무대] · mv: 자리가 바뀌는 별의 시차 범위(″) · seq: 차례로 누르기 · still: 사진 A로 시작 */
+  rounds: [
+    { n: [25, 26], mv: [[.36, .58]], ask: '두 사진에서 <b>자리가 바뀐 별</b>을 찾아 눌러 보세요.',
+      ok: '맞아요! 이 별만 자리가 바뀌었어요. 먼 별들은 두 사진에서 자리가 같아요.' },
+    { n: [30, 38], mv: [[.12, .17]], ask: '이번 별은 자리가 <b>조금만</b> 바뀌었어요. 자리가 바뀐 별을 찾아보세요.',
+      ok: '맞아요! 앞에서 찾은 별보다 시차가 작으니 지구에서 더 먼 별이에요.' },
+    { n: [26, 32], mv: [[.4, .52], [.15, .22]], ask: '별 두 개의 자리가 바뀌었어요. <b>지구에서 더 가까운 별</b>을 눌러 보세요.',
+      ok: '맞아요! 자리가 더 많이 바뀐 별이 시차가 크고, 지구에서 더 가까워요.' },
+    { n: [27, 34], mv: [[.24, .32]], top: 1, still: 1, ask: '별마다 밝기가 달라요. <b>지구에서 가장 가까운 별</b>을 눌러 보세요.',
+      ok: '맞아요! 어둡게 보여도 자리가 바뀐 이 별이 가까워요. 가장 밝은 별은 자리가 그대로라 더 먼 별이에요.' },
+    { n: [25, 30], mv: [[.48, .58], [.28, .34], [.12, .17]], seq: 1, ask: '별 세 개의 자리가 바뀌었어요. <b>지구에서 가까운 별부터 차례로</b> 눌러 보세요.',
+      ok: '맞아요! 자리가 많이 바뀐 차례가 지구에서 가까운 차례예요.' },
+  ],
+  sum: '두 사진에서 자리가 많이 바뀐 별일수록 시차가 크고, 지구에서 가까운 별이에요.',
+};
+
+class HuntLab extends Scene {
+  constructor(host, o = {}) {
+    super(host, o);
+    this.s = o.state && Array.isArray(o.state.got) ? o.state
+      : { round: 0, phase: 'play', photo: REDUCED ? 'A' : 'blink', tries: 0, got: [], found: [], stars: [], order: [], msg: null, all: false, ar: 0, w: 0 };
+    this.t = 0; this.burst = null; this.hover = -1; this.cur = -1; this.keys = false;
+    const v = this.svg; v.setAttribute('role', 'application'); v.setAttribute('tabindex', '0');
+    /* 누르기는 click으로 받는다 — 손가락으로 쪽을 밀어 올릴 때 별이 눌리지 않게 */
+    v.addEventListener('click', e => { if (this.s.phase !== 'play') return; this.keys = false; const i = this.near(this.pt(e)); if (i >= 0) this.pick(i); this.dirty = true; });
+    v.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') this.over(this.s.phase === 'play' ? this.near(this.pt(e), true) : -1); });
+    v.addEventListener('pointerleave', () => this.over(-1));
+    v.addEventListener('blur', () => { if (this.keys) { this.keys = false; this.dirty = true; } });
+    this.build();
+  }
+  build() {
+    const P = this.P, g = (id, c, c2) => `<radialGradient id="${P}-${id}"><stop offset="0" stop-color="${T(c)}"/><stop offset=".3" stop-color="${T(c)}" stop-opacity=".7"/><stop offset="1" stop-color="${T(c2 || c)}" stop-opacity="0"/></radialGradient>`;
+    this.svg.innerHTML = `<defs>${g('st', '--star-1', '--bgstar')}${g('sa', '--a-glow')}${g('sb', '--b-glow')}${g('sun', '--sun-1', '--sun-3')}
+      <radialGradient id="${P}-deep" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="${T('--space-2')}" stop-opacity=".55"/><stop offset=".6" stop-color="${T('--space-2')}" stop-opacity="0"/><stop offset="1" stop-color="${T('--space-0')}" stop-opacity=".6"/></radialGradient>
+      </defs><rect id="${P}-back"/><rect id="${P}-veil"/><g id="${P}-ph"></g><g id="${P}-in"></g>`;
+    this.gPh = this.svg.querySelector(`#${P}-ph`); this.gIn = this.svg.querySelector(`#${P}-in`);
+  }
+  refreshDefs() { this.build(); this.layout(); }
+  layout() {
+    const W = this.W, H = this.H, s = this.s; this.kas = W / SKY.fov;                                         // px per ″
+    [['back', T('--space-0')], ['veil', `url(#${this.P}-deep)`]].forEach(([id, fill]) => Object.entries({ x: 0, y: 0, width: W, height: H, fill }).forEach(([a, v]) => this.svg.querySelector(`#${this.P}-${id}`).setAttribute(a, v)));
+    if (s.phase === 'end') return;
+    if (!s.stars.length) this.deal();
+    else if (Math.abs(Math.log(W / H / s.ar)) > .4 || W < s.w * .7) this.spread();                            // 화면을 돌리거나 크게 줄이면 같은 별들의 자리만 다시 뽑는다(별끼리 붙지 않게)
+  }
+  /* ── 새 판의 별 ── */
+  deal() {
+    const s = this.s, r = HUNT.rounds[s.round], R = Math.random;
+    const mv = r.mv.map(([a, b]) => ({ sh: Math.round((a + R() * (b - a)) * 100) / 100, m: r.top ? .2 + R() * .14 : .35 + R() * .4 }));
+    const bg = Array.from({ length: r.n[this.W < 560 ? 0 : 1] - (r.top ? 1 : 0) }, () => ({ sh: 0, m: .12 + R() * .74 }));
+    if (r.top) bg.push({ sh: 0, m: 2.1, top: 1 });
+    s.stars = mv.concat(bg);
+    for (let i = s.stars.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [s.stars[i], s.stars[j]] = [s.stars[j], s.stars[i]]; }
+    this.spread();
+  }
+  /* 별 자리 뽑기: 별끼리(자리가 바뀌는 별은 두 자리를 이은 길까지), 사진 이름표·눈금 값·작은 공전 그림과 겹치지 않게. 못 놓으면 사이를 조금씩 좁힌다 */
+  spread() {
+    const W = this.W, H = this.H, st = this.s.stars, box = this.boxes(), ed = clamp(Math.min(W, H) * .07, 20, 34);
+    const seq = st.map((q, i) => i).sort((a, b) => st[b].sh - st[a].sh);
+    let d = Math.min(50, .84 * Math.sqrt(.6 * W * H / st.length));
+    for (let turn = 0; turn < 60; turn++, d *= .95) {
+      const put = [];
+      for (const i of seq) {
+        const h = st[i].sh * this.kas / 2; let at = null;
+        for (let n = 0; n < 240 && !at; n++) {
+          const x = ed + h + Math.random() * (W - 2 * (ed + h)), y = ed + Math.random() * (H - 2 * ed);
+          if (box.some(b => x + h > b[0] - 16 && x - h < b[2] + 16 && y > b[1] - 16 && y < b[3] + 16)) continue;
+          if (put.some(p => { const gx = Math.max(0, Math.abs(p.x - x) - p.h - h), gy = Math.abs(p.y - y); return p.h && h ? gx < 74 && gy < Math.min(70, d * 1.6) : Math.hypot(gx, gy) < d; })) continue;
+          at = { x, y, h };
+        }
+        if (!at) break;
+        put.push(at); st[i].u = at.x / W; st[i].v = at.y / H;
+      }
+      if (put.length === st.length) break;
+    }
+    this.s.ar = W / H; this.s.w = W;
+  }
+  inset() { const s = Math.round(clamp(this.H * .26, 74, 112)), cap = s > 96; return { s, cap, x: 12, y: this.H - s - (cap ? 30 : 12) }; }
+  boxes() { const n = this.inset(); return [[8, 8, 158, 40], [this.W - 128, 8, this.W - 8, 34], [n.x, n.y, n.x + n.s, n.y + n.s + (n.cap ? 20 : 0)]]; }
+  /* ── 자리 ── */
+  shown() { return this.s.photo === 'blink' ? (Math.floor(this.t / HUNT.blink) % 2 ? 'B' : 'A') : this.s.photo; }
+  pos(i, ph) { const q = this.s.stars[i], h = q.sh / 2 * this.kas; return [q.u * this.W + (ph === 'B' ? h : ph === 'A' ? -h : 0), q.v * this.H]; }
+  spots(i) { const sh = this.shown(); return this.s.stars[i].sh && sh === 'overlay' ? [this.pos(i, 'A'), this.pos(i, 'B')] : [this.pos(i, sh)]; }
+  /* 누른 곳에서 가장 가까운 별. 번갈아 보는 동안에는 막 옮겨 간 자리를 눌러도 그 별로 친다(only: 지금 보이는 자리만) */
+  near(p, only) {
+    const both = !only && this.s.photo === 'blink'; let best = -1, bd = clamp(this.W * .045, 26, 36);
+    this.s.stars.forEach((q, i) => { for (const [x, y] of both && q.sh ? [this.pos(i, 'A'), this.pos(i, 'B')] : this.spots(i)) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } } });
+    return best;
+  }
+  over(i) { if (i === this.hover) return; this.hover = i; this.svg.classList.toggle('is-over', i >= 0); this.dirty = true; }
+  total() { return this.s.got.reduce((a, b) => a + (b || 0), 0); }
+  /* ── 조작 ── */
+  setPhoto(p) { const s = this.s; if (s.phase === 'end' || (p === 'overlay' && s.phase === 'play' && !s.tries)) return; s.photo = p; this.t = 0; this.dirty = true; }
+  pick(i, key) {
+    const s = this.s, r = HUNT.rounds[s.round], q = s.stars[i]; if (s.phase !== 'play') return;
+    const mv = s.stars.map((x, j) => j).filter(j => s.stars[j].sh).sort((a, b) => s.stars[b].sh - s.stars[a].sh);     // 시차가 큰(가까운) 차례
+    if (s.order.includes(i)) s.msg = { k: '', t: '이미 고른 별이에요. 남은 별을 찾아보세요.' };
+    else if (i === mv[s.order.length]) {
+      s.order.push(i); if (!REDUCED) this.burst = { i, t: 0 };
+      if (s.order.length < mv.length && r.seq) s.msg = { k: 'ok', t: s.order.length === 1 ? '맞아요! 이제 남은 두 별 가운데 더 가까운 별을 눌러 보세요.' : '맞아요! 이제 마지막 별을 눌러 보세요.' };
+      else {
+        const n = Math.max(1, 3 - s.tries); s.got[s.round] = n; s.phase = 'done'; s.photo = 'overlay';
+        mv.forEach((j, o) => s.found.push({ r: s.round, o: mv.length > 1 ? o : -1, sh: s.stars[j].sh }));
+        s.msg = { k: 'ok', t: r.ok, x: `별 ${n}개를 받았어요.` };
+      }
+    } else {
+      if (!q.miss) s.tries++;                                                    // 같은 별을 다시 눌러도 더 깎지 않는다
+      if (!q.sh || !r.seq) q.miss = 1;
+      s.msg = { k: 'bad', t: q.top ? '밝게 보인다고 가까운 별은 아니에요. 두 사진에서 자리가 바뀌었는지 봐요.'
+        : !q.sh ? '이 별은 두 사진에서 자리가 같아요. 아주 먼 별이에요.'
+          : r.seq ? '이 별보다 자리가 더 많이 바뀐 별이 남아 있어요.' : '이 별도 자리가 바뀌었지만 조금만 바뀌었어요. 더 많이 바뀐 별이 있어요.',
+      x: s.tries === 1 ? '이제 ‘겹쳐 보기’도 쓸 수 있어요. 다시 골라 보세요.' : '다시 골라 보세요.' };
+    }
+    this.dirty = true; if (this.onPicked) this.onPicked(s.phase === 'done', key);
+  }
+  next() {
+    const s = this.s; if (s.phase !== 'done' || s.round >= HUNT.rounds.length - 1) return;
+    s.round++; Object.assign(s, { phase: 'play', photo: REDUCED || HUNT.rounds[s.round].still ? 'A' : 'blink', tries: 0, stars: [], order: [], msg: null });
+    this.t = 0; this.burst = null; this.hover = this.cur = -1; this.deal(); this.dirty = true;
+  }
+  finish(all) { Object.assign(this.s, { phase: 'end', all: !!all, stars: [], order: [], msg: null }); this.burst = null; this.over(-1); this.cur = -1; this.dirty = true; }
+  /* 자판: 화살표 = 그 방향의 가까운 별로, Enter = 고르기(Space·A·B는 app.js 단축키) */
+  _key(e) {
+    const s = this.s, D = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (s.phase !== 'play') return;
+    if (e.key === 'Enter' && this.cur >= 0) { e.preventDefault(); this.pick(this.cur, true); }
+    if (!D) return;
+    e.preventDefault(); e.stopPropagation(); this.keys = true; this.dirty = true;
+    const at = this.cur >= 0 ? this.spots(this.cur)[0] : [this.W / 2, this.H / 2]; let best = -1, bs = 1e9;
+    s.stars.forEach((q, i) => { if (i === this.cur) return; const [x, y] = this.spots(i)[0], go = (x - at[0]) * D[0] + (y - at[1]) * D[1], off = Math.abs((x - at[0]) * D[1]) + Math.abs((y - at[1]) * D[0]); const sc = Math.hypot(go, off) + (off > go ? 1e4 : 0); if (go > 3 && sc < bs) { bs = sc; best = i; } });
+    if (best >= 0) this.cur = best;
+  }
+  step(dt) {
+    let ch = this.dirty; const s = this.s;
+    if (s.photo === 'blink' && s.phase !== 'end') { const a = this.shown(); this.t += dt; if (a !== this.shown()) ch = true; }
+    if (this.burst) { this.burst.t += dt; if (this.burst.t > .9) this.burst = null; ch = true; }
+    return ch;
+  }
+  /* ── 그리기 ── */
+  draw() {
+    this.dirty = false; const s = this.s, end = s.phase === 'end';
+    this.gPh.innerHTML = end ? this.drawEnd() : this.drawPhoto(); this.gIn.innerHTML = end ? '' : this.drawInset();
+    const l = end ? (this.s.found.length ? '찾은 별을 시차가 큰 차례로 모은 그림. ' + this.s.found.slice().sort((a, b) => b.sh - a.sh).map(q => `${q.r + 1}판 ${fx(q.sh, 2)}초`).join(', ') + '. 시차가 큰 별일수록 지구에서 가까워요.' : '찾은 별이 아직 없는 그림') : '모의 사진 — 화살표로 별을 옮겨 가고 Enter로 골라요. Space는 번갈아 보기, A와 B는 사진 바꾸기예요';
+    if (this.svg.getAttribute('aria-label') !== l) this.svg.setAttribute('aria-label', l);
+  }
+  tw(t, fs) { return [...t].reduce((a, c) => a + (/[가-힣①-⑨]/.test(c) ? fs : c === ' ' ? fs * .3 : fs * .6), 0); }
+  blob(x, y, m, tint, op = 1) {
+    const r = (1.3 + m * 1.9) * clamp(this.W / 760, .95, 1.7), b = Math.min(1, m), at = { cx: f1(x), cy: f1(y) };
+    return `<circle${A({ ...at, r: f1(r * (m > 1 ? 4.4 : 3.1)), fill: `url(#${this.P}-${tint || 'st'})`, 'fill-opacity': fx((.5 + b * .4) * op, 2) })}/><circle${A({ ...at, r: f1(r), fill: T(tint === 'sa' ? '--a-glow' : tint === 'sb' ? '--b-glow' : '--star-1'), 'fill-opacity': fx((.72 + b * .28) * op, 2) })}/>`;
+  }
+  ring(x, y, r, col, o = {}) { return `<circle${A({ cx: f1(x), cy: f1(y), r, fill: 'none', stroke: T(col), 'stroke-width': o.w || 2, 'stroke-dasharray': o.dash, 'stroke-opacity': o.op })}/>`; }
+  txt(x, y, t, o) { return label(x, y, t, Object.assign({ fill: T('--on-stage-1'), halo: T('--space-0'), cls: 't13' }, o)); }
+  /* 두 자리를 잇는 화살표와 시차 값 — 별 아래에 두고, 다른 글자·그림에 걸리면 위로 */
+  arrow(xa, xb, by, hd) { const c = T('--px-glow'); hd = Math.min(hd || 9, (xb - xa) * .6); return `<path d="M${f1(xa)} ${f1(by)}H${f1(xb - hd)}" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M${f1(xb)} ${f1(by)}l${f1(-hd)} -5v10z" fill="${c}"/>`; }
+  bracket(i, t) {
+    const [xa, y] = this.pos(i, 'A'), xb = this.pos(i, 'B')[0], mx = (xa + xb) / 2, half = Math.max((xb - xa) / 2, this.tw(t, 15) / 2) + 4;
+    const hit = up => { const a = up ? y - 48 : y + 16, b = up ? y - 16 : y + 48; return a < 4 || b > this.H - 4 || this.boxes().some(q => mx + half > q[0] && mx - half < q[2] && b > q[1] && a < q[3]); };
+    const up = hit(false) && !hit(true), v = up ? -1 : 1, by = y + 25 * v, c = T('--px-glow');
+    return `<path d="M${f1(xa)} ${f1(y + 13 * v)}V${f1(by)}M${f1(xb)} ${f1(y + 13 * v)}V${f1(by)}" stroke="${c}" stroke-width="1.4" stroke-opacity=".7"/>` + this.arrow(xa, xb, by) + this.txt(mx, up ? by - 9 : by + 19, t, { fill: c, cls: 't15 num' });
+  }
+  drawPhoto() {
+    const W = this.W, H = this.H, s = this.s, k = this.kas, P = this.P, show = this.shown(), done = s.phase === 'done', dim = done && show === 'overlay';
+    const g = k * .1 >= 24 ? .1 : .2, col = T('--space-grid'), ln = (x1, y1, x2, y2, big) => `<line${A({ x1: f1(x1), y1: f1(y1), x2: f1(x2), y2: f1(y2), stroke: col, 'stroke-opacity': big ? .8 : .38, 'stroke-width': big ? 1 : .7 })}/>`;
+    let h = '';
+    for (let i = -Math.floor(W / 2 / k / g); i * g * k <= W / 2; i++) h += ln(W / 2 + i * g * k, 0, W / 2 + i * g * k, H, !i);
+    for (let i = -Math.floor(H / 2 / k / g); i * g * k <= H / 2; i++) h += ln(0, H / 2 + i * g * k, W, H / 2 + i * g * k, !i);
+    /* 별 — 겹쳐 보기에서는 자리가 바뀐 별만 1월 파랑 · 7월 주황 두 점으로 갈라져 보인다 */
+    s.stars.forEach((q, i) => {
+      const at = this.spots(i), two = at.length > 1, no = s.order.indexOf(i);
+      if (done && q.sh) at.forEach(([x, y]) => { h += `<circle${A({ cx: f1(x), cy: f1(y), r: 26, fill: `url(#${P}-st)`, 'fill-opacity': .22 })}/>`; });
+      at.forEach(([x, y], n) => {
+        h += this.blob(x, y, q.m, two ? (n ? 'sb' : 'sa') : '', dim && !q.sh ? .45 : 1);
+        if (q.miss && !dim) h += this.ring(x, y, q.top ? 22 : 13, '--on-stage-2', { dash: '3 4', w: 1.6 });
+        if (done && q.sh) h += this.ring(x, y, 12, two ? (n ? '--b-glow' : '--a-glow') : show === 'B' ? '--b-glow' : '--a-glow');
+        else if (no >= 0) h += this.ring(x, y, 14, '--on-stage-1') + this.txt(x + 17, y - 10, '①②③'[no], { cls: 't15' });
+      });
+    });
+    const mark = (i, r, o) => { if (i >= 0 && s.stars[i]) this.spots(i).forEach(([x, y]) => { h += this.ring(x, y, (s.stars[i].top ? 10 : 0) + r, '--on-stage-1', o); }); };
+    if (s.phase === 'play') { mark(this.hover, 16, { op: .55, w: 1.6 }); if (this.keys) mark(this.cur, 18, { w: 2.6 }); }
+    if (dim) s.stars.map((q, i) => i).filter(i => s.stars[i].sh).sort((a, b) => s.stars[b].sh - s.stars[a].sh).forEach((i, n, all) => { h += this.bracket(i, `${all.length > 2 ? '①②③'[n] + ' ' : ''}${fx(s.stars[i].sh, 2)}″`); });
+    if (this.burst && s.stars[this.burst.i]) { const u = clamp(this.burst.t / .9, 0, 1), e = 1 - Math.pow(1 - u, 3); this.spots(this.burst.i).forEach(([x, y]) => { h += `<circle${A({ cx: f1(x), cy: f1(y), r: f1(14 + 58 * e), fill: `url(#${P}-st)`, 'fill-opacity': fx(.7 * (1 - u), 2) })}/>` + this.ring(x, y, f1(12 + 44 * e), '--on-stage-1', { op: fx(.8 * (1 - u), 2) }); }); }
+    /* 사진 이름표 · 눈금 값 */
+    const [t, dot] = { A: ['사진 A · 1월', '--a-glow'], B: ['사진 B · 7월', '--b-glow'], overlay: ['두 사진 겹쳐 보기', ''] }[show];
+    h += `<rect${A({ x: 10, y: 10, width: f1(this.tw(t, 13) + (dot ? 38 : 26)), height: 28, rx: 14, fill: T('--stage-chip-bg'), 'fill-opacity': .9 })}/>` + (dot ? `<circle${A({ cx: 24, cy: 24, r: 5, fill: T(dot) })}/>` : '');
+    h += label(dot ? 35 : 22, 29, t, { anchor: 'start', fill: T('--on-stage-1'), cls: 't13' });
+    return h + this.txt(W - 12, 28, `눈금 한 칸 = ${g}″`, { anchor: 'end', fill: T('--on-stage-2'), cls: 't12' });
+  }
+  /* 지구의 자리(작은 공전 그림, 비율은 실제와 다름) — ④와 같은 약속: A 1월 오른쪽 · B 7월 왼쪽 */
+  drawInset() {
+    const { s, cap, x, y } = this.inset(), cx = x + s / 2, cy = y + s * .56, r = s * .31, ry = r * .4, show = this.shown(), c2 = T('--on-stage-2');
+    let h = `<rect${A({ x, y, width: s, height: s, rx: 10, fill: T('--stage-chip-bg'), 'fill-opacity': .88 })}/><line${A({ x1: cx, y1: cy - ry - 3, x2: cx, y2: y + 15, stroke: c2, 'stroke-dasharray': '2 3' })}/><path d="M${cx - 4} ${y + 17}l4 -7 4 7z" fill="${c2}"/>`;
+    h += label(cx + 9, y + 19, '별', { anchor: 'start', fill: c2, cls: 't12' });
+    h += `<ellipse${A({ cx, cy, rx: r, ry, fill: 'none', stroke: T('--orbit'), 'stroke-dasharray': '2 3' })}/><circle${A({ cx, cy, r: 8, fill: `url(#${this.P}-sun)` })}/><circle${A({ cx, cy, r: 3.6, fill: T('--sun-1') })}/>`;
+    [['A', 1, '--a-glow', '1월'], ['B', -1, '--b-glow', '7월']].forEach(([id, dx, c, mo]) => {
+      const on = show === id || show === 'overlay', ex = cx + dx * r;
+      h += `<circle${A({ cx: ex, cy, r: on ? 6 : 4, fill: T(c), 'fill-opacity': on ? 1 : .4 })}/>` + label(ex + dx * 2, cy + ry + 18, cap ? `${id} ${mo}` : id, { fill: T(c), cls: 't12' });
+    });
+    return cap ? h + this.txt(x, y + s + 17, '관측 위치(비율 다름)', { anchor: 'start', fill: c2, cls: 't12' }) : h;
+  }
+  /* 끝 화면: 찾은 별을 시차가 큰(가까운) 차례로 — 사진에서와 같은 화살표 */
+  drawEnd() {
+    const W = this.W, H = this.H, f = this.s.found.slice().sort((a, b) => b.sh - a.sh), nar = W < 520, c2 = T('--on-stage-2');
+    if (!f.length) return this.txt(W / 2, H / 2 + 5, '찾은 별이 여기에 시차가 큰 차례로 모여요.', { fill: c2 });
+    const top = nar ? 42 : 56, gap = Math.min(58, (H - top - (nar ? 10 : 18)) / f.length), y = i => top + gap * (i + .5), xl = nar ? 40 : 76, x0 = nar ? 84 : 150, K = (W - x0 - (nar ? 88 : 140)) / HUNT.max;
+    let h = this.txt(W / 2, nar ? 26 : 34, '내가 찾은 별 — 시차가 큰 차례', { cls: 't15' });
+    if (f.length > 1) h += `<path d="M${xl} ${f1(y(0) + 13)}V${f1(y(f.length - 1) - 21)}" stroke="${c2}" stroke-width="1.4" stroke-dasharray="3 4"/><path d="M${xl} ${f1(y(f.length - 1) - 13)}l-5 -9h10z" fill="${c2}"/>` + this.txt(xl, y(f.length - 1) + 5, '먼 별');
+    h += this.txt(xl, y(0) + 5, '가까운 별');
+    h += this.txt(x0, y(0) - (nar ? 14 : 17), 'A 1월', { fill: T('--a-glow'), cls: 't12' }) + this.txt(x0 + f[0].sh * K, y(0) - (nar ? 14 : 17), 'B 7월', { fill: T('--b-glow'), cls: 't12' });      // 두 동그라미가 어느 사진의 자리인지
+    f.forEach((q, i) => {
+      const Y = y(i), xb = x0 + q.sh * K;
+      h += this.blob(x0, Y, .6, 'sa') + this.blob(xb, Y, .6, 'sb') + this.ring(x0, Y, 9, '--a-glow') + this.ring(xb, Y, 9, '--b-glow') + (xb - x0 > 26 ? this.arrow(x0 + 11, xb - 11, Y, 8) : '');
+      h += this.txt(xb + 16, Y + 5, `${fx(q.sh, 2)}″`, { anchor: 'start', fill: T('--px-glow'), cls: 't15 num' }) + this.txt(xb + 60, Y + 5, `${q.r + 1}판`, { anchor: 'start', fill: c2, cls: 't12' });
+    });
+    return h;
+  }
+  /* ── 글로 읽는 상태(결과 줄 · 결과 저장) ── */
+  observe() {
+    const s = this.s, r = HUNT.rounds[s.round];
+    if (s.phase === 'end') return { k: s.all ? 'ok' : '', obs: s.all || s.found.length > 1 ? HUNT.sum : s.found.length ? '별을 하나 찾았어요. 다시 하면 새 사진으로 시작해요.' : '아직 찾은 별이 없어요. 다시 하면 새 사진으로 시작해요.', ex: s.all ? '다시 하면 별의 자리가 새로 바뀌어요.' : s.found.length > 1 ? `${s.got.length}판까지 했어요.` : '' };
+    if (s.msg) return { k: s.msg.k, obs: s.msg.t, ex: s.msg.x || '' };
+    return s.round ? { k: '', obs: '두 사진을 견주어 보고 별을 눌러 보세요.', ex: r.still ? '‘번갈아 보기’를 누르면 사진 A와 B가 번갈아 나와요.' : '' }
+      : { k: '', obs: '사진 A와 B를 번갈아 보며 자리가 바뀐 별을 찾아요.', ex: '한 번에 맞히면 별 3개, 두 번째는 2개, 그다음은 1개를 받아요.' };
+  }
+  status() {
+    const s = this.s, o = this.observe(), end = s.phase === 'end';
+    return { cond: end ? `모의 사진 ${s.got.length}판 · 찾은 별 ${s.found.length}개 · 내 별 ${this.total()} / ${HUNT.rounds.length * 3}개` : `모의 사진 ${s.round + 1}판 · 보기: ${({ A: '사진 A(1월)', B: '사진 B(7월)', blink: '번갈아 보기', overlay: '겹쳐 보기' })[s.photo]} · 내 별 ${this.total()}개`, state: o.obs + (o.ex ? ' ' + o.ex : '') };
   }
 }
 
@@ -9121,6 +9498,7 @@ const ICONS = {
   navBoard: '<rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M6 8h.01M9 8h.01M12 8h.01M15 8h.01M18 8h.01"/><path d="M8.5 19.5 12 12.5l3.5 7"/>',
   navOrbit: '<ellipse cx="12" cy="16" rx="8" ry="3.4"/><circle cx="12" cy="16" r="1.8"/><path d="M12 3.2l.9 2 2.2.3-1.6 1.5.4 2.2-1.9-1-1.9 1 .4-2.2-1.6-1.5 2.2-.3z"/>',
   navSky: '<rect x="3" y="3.5" width="18" height="17" rx="2"/><circle cx="9" cy="10" r="1.6"/><circle cx="14.5" cy="10" r="1.6"/><path d="M9 14.5h5.5M9 13v3M14.5 13v3" /><path d="M6 6.5h.01M17.5 16.5h.01M6.5 17h.01"/>',
+  navHunt: '<circle cx="12" cy="12" r="7.4"/><path d="M12 2.4v4.2M12 17.4v4.2M2.4 12h4.2M17.4 12h4.2"/><path class="fill" d="M12 8.7l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/>',   // 시차 사냥(v2.60): 조준원 안의 별
   navQuiz: '<path d="M4.5 19.5h4l10-10-4-4-10 10Z"/><path d="m13 7 4 4"/>',
   navMcq: '<path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.6 6.5 1.4 1.4 2.4-2.8M3.6 12l1.4 1.4 2.4-2.8"/><circle cx="5.4" cy="17.5" r="1.5"/>',   // 확인 문제(실험실 2의 객관식 아이콘)
   yt: '<path class="yt-body" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8A27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8Z"/><path class="yt-play" d="M10 15.3V8.7l5.6 3.3Z"/>',
@@ -9259,6 +9637,7 @@ const SCREENS = [
   { id: 'board', label: '시차 측정판', short: '측정판', icon: 'navBoard', title: '거리와 시차 측정', goal: '두 구멍에서 본 별의 위치를 표시하고 시차를 재 보세요.' },
   { id: 'orbit', label: '연주 시차', short: '공전', icon: 'navOrbit', title: '지구의 공전과 연주 시차', goal: '1월과 7월에 관측한 별의 위치를 비교해 보세요.' },
   { id: 'sky', label: '거리 비교', short: '비교', icon: 'navSky', title: '별까지의 거리 비교', goal: '6개월간 옮겨 보인 각으로 더 가까운 별을 찾아보세요.' },
+  { id: 'hunt', label: '시차 사냥', short: '사냥', icon: 'navHunt', title: '시차 사냥', goal: '1월과 7월에 찍은 두 사진을 견주어 자리가 바뀐 별을 찾아보세요.' },
   { id: 'mcq', label: '확인 문제', short: '문제', icon: 'navMcq', title: '확인 문제', goal: '' },
   { id: 'quiz', label: '탐구 질문', short: '질문', icon: 'navQuiz', title: '탐구 질문', goal: '' },
 ];
@@ -9275,7 +9654,7 @@ function go(id) {
   if (sky3d.o) sky3d.o.detach();
   S.screen = id; store.set('ui', S); renderRail();
   cur = { lab: null, id: null };
-  ({ every: buildEvery, board: buildBoard, orbit: buildOrbit, sky: buildSky, mcq: buildMcq, quiz: buildQuiz })[id]();
+  ({ every: buildEvery, board: buildBoard, orbit: buildOrbit, sky: buildSky, hunt: buildHunt, mcq: buildMcq, quiz: buildQuiz })[id]();
   $('#main').scrollTop = 0;
   if(matchMedia('(max-width:860px)').matches) window.scrollTo(0,0);
   const chosen=$('#rail [aria-current]');
@@ -9313,10 +9692,10 @@ function labShell(id, o) {
   const sc=SCREEN_BY[id];
   return `<section class="lab lab-${id}">
     <header class="lab-head"><div class="heading"><h1>${sc.title}</h1><p class="goal">${sc.goal}</p></div>${o.headExtra||''}${actionBar()}</header>
-    <div class="work"><div class="bench">
+    <div class="work"><div class="bench">${o.lead||''}
         <div class="toolbar" role="group" aria-label="실험 조작">${o.tools}</div>
         <div class="stage${o.space?' space':''}" id="stage" style="--ar:${o.ar}"></div>
-        <p class="status" id="status" aria-live="polite"></p>
+        ${o.foot||'<p class="status" id="status" aria-live="polite"></p>'}
       </div>
       <aside class="panel" aria-label="관측 노트"><div class="panel-scroll" id="panelScroll">${o.panel}</div></aside>
     </div></section>`;
@@ -9697,6 +10076,54 @@ function saveMcq() {
 }
 const mcqQ = id => MCQ.find(q => q.id === id);
 const unitNb = s => String(s).replace(/(\d) (mm|cm|pc|AU)(?![A-Za-z])/g, '$1\u00a0$2');   // 그릴 때만: 「62 mm」·「1 pc」의 수와 단위가 줄 끝에서 갈라지지 않게(문항 글은 그대로)
+/* ═══════════ ⑤ 시차 사냥(v2.60) — 놀이 규칙·사진은 hunt.js, 여기는 화면 짜기 ═══════════ */
+const HUNT_KEY = 'hunt';                                                       // 이 수업에서 가장 많이 받은 별 { best, n } — 학습 기록(LEARN_KEYS)이 아니라 이 창에만 둔다
+const huntStars = n => `<span class="hss" aria-hidden="true">${[1, 2, 3].map(i => `<svg class="hs${i <= n ? ' on' : ''}" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>`).join('')}</span>`;
+function buildHunt() {
+  const mo = t => `<span class="mo">${t}</span>`;
+  const tools = seg('hphoto', [['A', '<span>사진 A' + mo(' · 1월') + '</span>', '--a'], ['B', '<span>사진 B' + mo(' · 7월') + '</span>', '--b'], ['blink', '번갈아 보기'], ['overlay', '겹쳐 보기']], '', '사진 보기', 'hunt-seg');
+  const panel = `<section class="pg"><div class="pg-row"><h2 class="pg-title">내 별 <b class="num" id="hSum"></b></h2><button class="linkbtn" id="hQuit">그만하기</button></div>
+      <ol class="hunt-cells" id="hCells"></ol><p class="help" id="hBest" hidden></p></section>
+    <section class="pg"><h2 class="pg-title">찾은 별의 시차</h2><div id="hBars"></div></section>
+    <section class="pg"><p class="help">실제 별의 연주 시차는 1″(1°의 3600분의 1)보다 작아요. 그래서 하늘을 아주 크게 확대한 모의 사진으로 보여 줘요.</p></section>`;
+  $('#main').innerHTML = labShell('hunt', { tools, panel, space: true, ar: '1 / 1', lead: '<p class="hunt-ask" id="hAsk" aria-live="polite"></p>',
+    foot: '<div class="hunt-foot"><p class="status" id="status" aria-live="polite"></p><div class="hunt-acts" id="hActs"></div></div>' });
+  const L = mountLab('hunt', (h, s) => new HuntLab(h, { id: 'ht', state: s }));
+  L.onPicked = (done, key) => { syncHunt(); if (done && key) $('#hNext').focus({ preventScroll: true }); huntSee('.hunt-foot'); };
+  syncHunt();
+}
+function syncHunt() {
+  const L = cur.lab, s = L.s, R = HUNT.rounds, end = s.phase === 'end', sum = L.total(), sig = JSON.stringify([s.round, s.phase, s.photo, s.tries, s.order, s.msg, s.got]);
+  if (L.sig === sig) return; L.sig = sig;
+  const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } };
+  pressSeg('hphoto', s.photo); $('.lab-hunt').classList.toggle('is-end', end);
+  const ov = $('[data-hphoto=overlay]'); ov.disabled = s.phase === 'play' && !s.tries; ov.title = ov.disabled ? '한 번 틀리면 쓸 수 있어요' : '두 사진을 겹쳐 보기';
+  put($('#hAsk'), end ? `<span class="no">결과</span><span>내 별 <b class="num">${sum}</b>개를 모았어요.</span>` : `<span class="no num">${s.round + 1} / ${R.length}</span><span>${R[s.round].ask}</span>`);
+  const o = L.observe(); setStatus(o); $('#status').classList.toggle('is-ok', o.k === 'ok'); $('#status').classList.toggle('is-bad', o.k === 'bad');
+  put($('#hActs'), end ? `<button class="btn primary" id="hNext">${icon('reset')}<span>다시 하기</span></button><button class="btn" data-go="mcq">확인 문제로</button>`
+    : s.phase === 'done' ? `<button class="btn primary" id="hNext"><span>${s.round < R.length - 1 ? '다음 판' : '결과 보기'}</span>${icon('chevron')}</button>` : '');
+  setT($('#hSum'), `${sum} / ${R.length * 3}`); $('#hQuit').hidden = end;
+  put($('#hCells'), R.map((r, i) => `<li class="${!end && i === s.round ? 'now' : ''}" aria-label="${i + 1}판 ${s.got[i] ? `별 ${s.got[i]}개` : '아직'}"><span>${i + 1}판</span>${huntStars(s.got[i] || 0)}</li>`).join(''));
+  put($('#hBars'), s.found.length ? s.found.map(q => `<div class="hbar"><span>${q.r + 1}판${q.o >= 0 ? ' ' + '①②③'[q.o] : ''}</span><span class="tr"><i style="width:${Math.round(q.sh / HUNT.max * 100)}%"></i></span><b class="num">${fx(q.sh, 2)}″</b></div>`).join('') + '<p class="help">막대가 길수록 시차가 크고, 지구에서 가까운 별이에요.</p>'
+    : '<p class="help">별을 찾으면 두 사진에서 자리가 바뀐 각(시차)이 막대로 나타나요.</p>');
+  const b = store.get(HUNT_KEY, null); $('#hBest').hidden = !b; if (b) setT($('#hBest'), `지금까지 가장 많이 모은 별: ${b.best}개`);
+}
+function huntNext(key) {
+  const L = cur.lab, s = L.s;
+  if (s.phase === 'end') { delete keep.hunt; cur.lab = null; go('hunt'); }
+  else if (s.phase === 'done' && s.round === HUNT.rounds.length - 1) {
+    const b = store.get(HUNT_KEY, null) || { best: 0, n: 0 }; store.set(HUNT_KEY, { best: Math.max(b.best, L.total()), n: b.n + 1 });
+    labAct(L2 => L2.finish(true)); if (window.UnitNav) UnitNav.stamp('parallax');          // 다섯 판을 모두 마치면 단원 여권 도장(부품이 한 번만 찍고 축하 카드를 띄운다)
+  } else labAct(L2 => L2.next());
+  if (key) (cur.lab.s.phase === 'end' ? $('#hNext') : cur.lab.svg).focus({ preventScroll: true });
+  huntSee('#hAsk');
+}
+/* 좁은 화면: 결과 줄이나 새 문제가 위 막대·아래 내비에 가리면 보이는 자리까지 쪽을 옮긴다 */
+function huntSee(sel) {
+  const el = $(sel); if (!el || !slimLab.matches) return;
+  const r = el.getBoundingClientRect(), nav = $('#rail').getBoundingClientRect().top, lo = (nav > innerHeight / 2 ? nav : innerHeight) - 8, hi = Math.max(0, $('.topbar').getBoundingClientRect().bottom) + 8;
+  const dy = r.top < hi ? r.top - hi : r.bottom > lo ? r.bottom - lo : 0; if (dy) window.scrollBy({ top: dy, behavior: REDUCED ? 'auto' : 'smooth' });
+}
 function buildMcq() {
   const total = mcq.order.length, right = mcq.order.filter(id => mcq.ans[id] != null && mcq.ans[id] === mcqQ(id).a).length;
   const dots = mcq.order.map((id, i) => {
@@ -9852,14 +10279,15 @@ function openTheory(card) {
 function openHelp() {
   const body = `<div class="help-doc">${artBanner()}
     <h3>이렇게 써요</h3>
-    <ol><li><b>일상 속 시차</b> — ‘A 자리’·‘B 자리’를 누르거나 위에서 본 그림의 사람을 끌어 자리를 옮겨요. ‘번갈아 보기’를 누르면 A와 B 사이를 오가며 보여 줘요. 선생님이나 표지판을 위아래로 끌어 거리를 바꾸세요. 거리는 A와 B의 중점에서 물체까지 잰 값이에요. 칠판은 몸통이나 머리에 가려지는 폭이 낱말의 절반 이상일 때 그 낱말을 가린 것으로 표시해요. 초기화는 지금 연 실험에만 적용돼요.</li>
+    <ol><li><b>일상 속 시차</b> — ‘A 자리’·‘B 자리’를 누르거나 위에서 본 그림의 사람을 끌어 자리를 옮겨요. ‘번갈아 보기’를 누르면 A와 B 사이를 오가며 보여 줘요. 선생님이나 표지판을 위아래로 끌어 거리를 바꾸세요. 거리는 A와 B의 중점에서 물체까지 잰 값이에요. 칠판 글씨는 글자의 절반 이상이 선생님의 머리나 몸에 가려질 때 그 글자를 가린 것으로 적어요. 초기화는 지금 연 실험에만 적용돼요.</li>
     <li><b>시차 측정 판</b> — (가)·(나)를 고르고, 왼쪽·오른쪽 구멍으로 본 자리를 표시한 뒤 선을 긋고 각도기로 시차를 재어 기록해요. ‘(다) 옮기기’로 별 모형을 어디든 옮겨 볼 수 있어요.</li>
     <li><b>연주 시차</b> — 지구를 끌거나 ‘공전’으로 돌려 보고, A(1월)·B(7월)에서 관측해 시차와 연주 시차를 확인해요. ‘실제 거리로 보기’는 태양 다음으로 가까운 별의 실제 거리로 바꿔 보여 줘요.${can3d() ? ' ‘3D’ 보기에서는 빈 곳을 끌어 장면을 돌려 보고, ‘지구에서’를 누르면 지구를 따라가며 별 X가 먼 별들 사이에서 옮겨 가는 모습을 볼 수 있어요.' : ''}</li>
     <li><b>거리 비교</b> — 1월·7월 사진을 번갈아 보거나 겹쳐 보고 ‘재기’로 연주 시차를 기록해요. 밝은 별 8개의 거리도 견주어 보세요.${canSky3d() ? ' ‘3D 거리’ 보기에서는 별들을 실제 거리 비율로 세운 모습을 돌려 보며 지구에서 별까지의 거리를 견주고, 잰 별에는 거리가 나타나요. ‘지구에서’를 누르면 사진처럼 지구에서 본 하늘이 되고, 1월·7월을 바꾸면 가까운 별일수록 많이 옮겨 가요. 별을 누르면 그 별을 골라요.' : ''}</li>
+    <li><b>시차 사냥</b> — 1월과 7월에 찍은 모의 사진 두 장을 번갈아 보며 자리가 바뀐 별을 찾는 다섯 판 놀이예요. 한 번에 맞히면 별 3개, 두 번째는 2개, 그다음은 1개를 받아요. 틀리면 ‘겹쳐 보기’도 쓸 수 있어요.</li>
     <li><b>확인 문제</b> — 객관식 10문제예요. 보기를 누르면 바로 채점하고 해설을 보여 줘요.</li>
     <li><b>탐구 질문</b> — 간이 실험을 해 보고 내 문장으로 답해요. 모범 답안을 열면 처음 답안 잠금 · 아래에 다시 쓰기.</li></ol>
     <h3>단축키</h3>
-    <p class="keys"><kbd>F</kbd> 전체화면(나가기: <kbd>Esc</kbd>) · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험 화면) · <kbd>Space</kbd> 번갈아 보기·공전 켜고 끄기 · <kbd>A</kbd>/<kbd>B</kbd> A·B 자리(일상 속 시차) · 끌 수 있는 것에 <kbd>Tab</kbd>으로 옮겨 간 뒤 화살표로 움직이기${can3d() ? ' · 3D 장면: 화살표로 돌리기 · <kbd>+</kbd>/<kbd>−</kbd> 확대·축소 · <kbd>Home</kbd> 처음 시점(‘지구에서’ 시점에서는 화살표로 지구 옮기기)' : ''} · 확인 문제: <kbd>1</kbd>~<kbd>5</kbd> 보기 고르기</p>
+    <p class="keys"><kbd>F</kbd> 전체화면(나가기: <kbd>Esc</kbd>) · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험 화면) · <kbd>Space</kbd> 번갈아 보기·공전 켜고 끄기 · <kbd>A</kbd>/<kbd>B</kbd> A·B 자리(일상 속 시차)·사진 A·B(시차 사냥) · 끌 수 있는 것에 <kbd>Tab</kbd>으로 옮겨 간 뒤 화살표로 움직이기${can3d() ? ' · 3D 장면: 화살표로 돌리기 · <kbd>+</kbd>/<kbd>−</kbd> 확대·축소 · <kbd>Home</kbd> 처음 시점(‘지구에서’ 시점에서는 화살표로 지구 옮기기)' : ''} · 시차 사냥: 사진에서 화살표로 별 옮겨 가기, <kbd>Enter</kbd> 고르기 · 확인 문제: <kbd>1</kbd>~<kbd>5</kbd> 보기 고르기</p>
     <h3>결과 저장</h3>
     <p>실험 화면 오른쪽 위 ‘결과 저장’(<kbd>C</kbd>)을 누르면 지금 보이는 장면과 조건·결과가 담긴 PNG 한 장이 기기의 다운로드 폴더에 저장돼요(iPad는 저장 확인 창이 떠요).</p>
     <h3>모형의 조건과 한계</h3>
@@ -9867,6 +10295,7 @@ function openHelp() {
     <li>시차 측정 판: 구멍 사이 80 mm, 구멍에서 번호 눈금까지 180 mm, 별 모형 (가) 128 mm · (나) 62 mm. 각도기는 1° 단위로 읽어요.</li>
     <li>연주 시차 화면은 별을 태양–지구 거리의 1.4~4.4배에 둔 <b>확대 모형</b>이에요. 실제로 태양 다음으로 가까운 별도 약 27만 배 떨어져 있어 시차가 1.54″(연주 시차 0.77″)밖에 되지 않아요 — ‘실제 거리로 보기’에서 확인할 수 있어요. 별은 지구 공전 궤도면 위에 있다고 두어 좌우로만 오가요.${can3d() ? ' 3D 보기의 ‘아주 멀리 있는 별들 쪽’ 판은 먼 별들이 보이는 방향을 나타낸 것이고, 실제로 그 자리에 벽이 있는 것은 아니에요. 태양·지구·별의 크기도 보기 쉽게 키워 그렸어요.' : ''}</li>
     <li>6개월 간격 사진: 사진의 가로는 2.4″, 눈금 한 칸은 0.1″예요. 1월과 7월 사이에 별이 옮겨 간 각(시차)을 0.01″ 단위로 읽고, 0.02″보다 작으면 재기 어렵다고 두었어요(지상 관측 정밀도 약 0.01″를 바탕으로 한 교육용 기준). 별 자체의 움직임(고유 운동)은 빼고 연주 시차만 나타냈어요. 별 A·B는 교과서 활동을 위한 가상의 별이에요.</li>
+    <li>시차 사냥: 사진의 크기는 위와 같은 2.4″이고, 별은 모두 가상의 별이에요. 배경 별들은 아주 멀어 두 사진에서 자리가 같다고 두었어요. 실제 배경 별도 아주 조금은 움직이지만 너무 작아 보이지 않아요.</li>
     ${canSky3d() ? '<li>3D 거리 보기: 지구에서 별까지의 거리는 실제 비율(1 pc 단위)이에요. 별들이 보이는 방향은 한 화면에 들어오게 모아 그렸고(실제 하늘의 방향과 다름), 태양(가운데)·지구와 지구 공전 궤도는 아주 크게 그렸어요 — 실제 1 AU는 1 pc의 약 20만분의 1이에요. 가이아 사진의 먼 별들은 실제로는 훨씬 더 멀어요.</li>' : ''}
     <li>밝은 별의 연주 시차는 히파르코스·가이아 관측값이에요 — 프록시마 센타우리 0.768″, 시리우스 0.379″, 알타이르 0.195″, 베가 0.130″, 아크투루스 0.089″, 알데바란 0.049″, 스피카 0.013″, 북극성 0.0075″. 1 pc = 연주 시차 1″인 별까지의 거리 ≈ 3.26광년.</li></ul>
     <h3>기록과 개인정보</h3>
@@ -9899,7 +10328,7 @@ function confirmWipe(swap) {
     <div class="dialog-actions"><button class="btn" data-close>취소</button><button class="btn primary" id="wipeYes">${swap ? '기록을 지우고 다음 학생으로' : '모두 지우기'}</button></div>`, {
     onOpen: () => {
       $('#wipeYes').onclick = () => {
-        LEARN_KEYS.forEach(k => store.del(k)); store.del('student');
+        LEARN_KEYS.forEach(k => store.del(k)); store.del('student'); store.del(HUNT_KEY);
         records = emptyRecords(); answers = {}; revisions = {}; locks = {}; hints = {}; seen = {}; mcq = null; mcq = newMcq(false);
         student = { sid: '', name: '', asked: false, keep: false }; hideOffer();
         Object.keys(minis).forEach(k => delete minis[k]); Object.keys(keep).forEach(k => delete keep[k]); cur = { lab: null, id: null };
@@ -10167,6 +10596,7 @@ function syncPanel() {
   else if (S.screen === 'board') syncBoard();
   else if (S.screen === 'orbit') syncOrbit();
   else if (S.screen === 'sky') syncSky();
+  else if (S.screen === 'hunt') syncHunt();
 }
 function bind() {
   document.addEventListener('click', e => {
@@ -10215,6 +10645,10 @@ function bind() {
     if (d.sstar) { labAct(L => L.setStar(d.sstar)); return; }
     if (d.smeas) { measSky(d.smeas); return; }
     if (t.id === 'sClr') { const old = records.sky; records.sky = {}; store.set('records', records); renderSkyTable(); renderSkyPick(); toast('기록을 지웠어요.', { action: '되돌리기', onAction: () => { records.sky = old; store.set('records', records); renderSkyTable(); renderSkyPick(); } }); return; }
+    // ⑤ 시차 사냥
+    if (d.hphoto) { labAct(L => L.setPhoto(d.hphoto)); return; }
+    if (t.id === 'hNext') { huntNext(e.detail === 0); return; }
+    if (t.id === 'hQuit') { labAct(L => L.finish(false)); huntSee('#hAsk'); return; }
     // 확인 문제
     if (d.opt != null && t.closest('ol.opts')) { pickOpt(+d.opt); return; }
     if (t.id === 'mcqNext') { mcqGo(mcq.cur + 1); return; }
@@ -10268,6 +10702,7 @@ function bind() {
     else if (k === 'r') openReport();
     else if (k === 'c' && isBench()) capture();
     else if (sc === 'every' && (k === 'a' || k === 'b')) labAct(L2 => L2.goTo(k.toUpperCase()));
+    else if (sc === 'hunt' && (k === 'a' || k === 'b')) labAct(L2 => L2.setPhoto(k.toUpperCase()));
     // v2.1.1: 단원 이동 메뉴가 펼쳐져 있으면 숫자 키로 그 뒤에 가려진 보기를 고르지 않음
     else if (sc === 'mcq' && /^[1-5]$/.test(e.key) && !document.querySelector('.unav-btn[aria-expanded="true"]')) {                 // 확인 문제: 숫자 키로 보기 고르기(입력 칸·창·서랍이 열려 있으면 위에서 이미 걸러짐)
       if (!mcq.done) { const id = mcq.order[mcq.cur]; if (mcq.ans[id] == null) { e.preventDefault(); pickOpt(mcq.perm[id][+e.key - 1]); } }
@@ -10276,6 +10711,7 @@ function bind() {
       if (sc === 'every') { e.preventDefault(); labAct(L2 => L2.toggleWalk()); }
       else if (sc === 'orbit') { e.preventDefault(); labAct(L2 => L2.togglePlay()); }
       else if (sc === 'sky') { e.preventDefault(); labAct(L2 => L2.setPhoto(L2.s.photo === 'blink' ? 'jan' : 'blink')); }
+      else if (sc === 'hunt') { e.preventDefault(); labAct(L2 => L2.setPhoto(L2.s.photo === 'blink' ? 'A' : 'blink')); }
       else if (sc === 'board') { e.preventDefault(); labAct(L2 => L2.setEye('blink')); }
     }
   });
@@ -10289,7 +10725,7 @@ function bind() {
 }
 
 /* ═══════════ 시연·녹화용: 주소 해시 · window.LabDemo ═══════════
-   해시: #every · #every/camp · #every/class/pair · #board/na · #orbit · #orbit/play · #sky · #sky/bright/sirius · #mcq · #mcq/3(3번 문항) · #quiz
+   해시: #every · #every/camp · #every/class/pair · #board/na · #orbit · #orbit/play · #sky · #sky/bright/sirius · #hunt(시차 사냥) · #mcq · #mcq/3(3번 문항) · #quiz
    덧붙임: /clean(채널 줄·내비 숨김) · #demo/<시나리오>(그 화면을 열고 재생) — 예: #demo/walk/clean
    시나리오는 버튼 click()·입력 input·장면 손잡이 PointerEvent로 움직여 학생이 누를 때와 같은 코드를 지난다. */
 const HASH_OPT = {
@@ -10297,6 +10733,7 @@ const HASH_OPT = {
   board: { ga: L => L.select('ga'), na: L => L.select('na'), da: L => L.select('da'), blink: L => { if (!L.s.blink) L.setEye('blink'); } },
   orbit: { play: L => { if (!L.s.play) L.togglePlay(); }, noY: L => { L.s.showY = false; }, real: L => L.setReal(true) },
   sky: { gaia: L => L.setMode('gaia'), bright: L => L.setMode('bright'), jan: L => L.setPhoto('jan'), jul: L => L.setPhoto('jul'), blink: L => L.setPhoto('blink'), overlay: L => L.setPhoto('overlay') },
+  hunt: { A: L => L.setPhoto('A'), B: L => L.setPhoto('B'), blink: L => L.setPhoto('blink') },
 };
 function applyHash(force) {
   let fragment;try{fragment=decodeURIComponent(location.hash.slice(1))}catch{fragment='every'}
